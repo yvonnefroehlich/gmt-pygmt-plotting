@@ -1,7 +1,7 @@
 # #############################################################################
 # Colorwheel for cyclic colormaps created with PyGMT
 # - Scientific colour maps by Fabio Crameri: batlowO, romaO, bamO, brocO, corkO, vikO
-#   >>> Between SCM 8.0.1 and 9.0.0 the direction of bamO and brocO has changed <<<
+#   >>> Between SCM 8.0.1 and 9.0.0 the directions of bamO and brocO have changed <<<
 #   https://www.fabiocrameri.ch/colourmaps/
 #   https://doi.org/10.5281/zenodo.8409685 (8.0.1)
 #   https://doi.org/10.5281/zenodo.24343380 (9.0.0)
@@ -13,7 +13,6 @@
 # >>> Check how measuring the angle is defined in your dataset <<<
 # Use the perspective parameter to take this into consideration
 # See also the example at the end of this script
-#
 # -----------------------------------------------------------------------------
 # History
 # - Created: 2024/05/15
