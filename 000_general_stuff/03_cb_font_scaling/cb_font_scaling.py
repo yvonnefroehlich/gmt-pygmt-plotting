@@ -3,7 +3,7 @@
 # Automatic scaling relatively to the colorbar length
 # - For GMT 6.5.0 - 6.6.0: Use the scaling factor to revert it manually
 # - For GMT >= 6.7.0: Use -H to turn it off
-#   For PyGMT >= 0.20.0: Use alias no_font_scaling instead
+#   For PyGMT >= 0.20.0: Use alias "no_font_scaling" instead
 #   Please note besides the auto-scaling of the font also updates regarding the
 #   the frame thickness and the tick lengths of the colorbar were made. These
 #   are also revert via -H or no_font_scaling
@@ -17,7 +17,7 @@
 # - Updated: 2025/08/26 - Include annotations
 # - Updated: 2025/10/01 - Adjust specific fontsize default parameters
 # - Updated: 2026/11/29 - Include -H for GMT >= 6.7.0 or 
-#                         no_font_scaling for PyGMT >= 0.20.0
+#                         "no_font_scaling" for PyGMT >= 0.20.0
 #                         Be more accurate with the terms "width" and "length"
 # -----------------------------------------------------------------------------
 # Versions
