@@ -114,7 +114,7 @@ fig = pygmt.Figure()
 fig.basemap(region=[-5, 5, -1, 1], projection="X12.5c/4c", frame=0)
 
 fig.shift_origin(xshift="0.4c", yshift="2.1c")
-for cmap in ["batlowO_SCM9.cpt", "romaO", "bamO", "brocO", "corkO", "vikO", "phase"]:
+for cmap in ["batlowO_SCM900.cpt", "romaO", "bamO", "brocO", "corkO", "vikO", "phase"]:
     # anti-clockwise from horizontal
     colorwheel(
         cmap=cmap,
@@ -137,7 +137,7 @@ for cmap in ["batlowO_SCM9.cpt", "romaO", "bamO", "brocO", "corkO", "vikO", "pha
     fig.colorbar(cmap=True, position="jBC+o0c/-0.5c+w1.1c/0.25c+h", frame=0)
     
     cmap_text = cmap
-    if cmap == "batlowO_SCM9.cpt": cmap_text = "batlowO"
+    if cmap == "batlowO_SCM900.cpt": cmap_text = "batlowO"
     fig.text(x=1, y=2.35, text=cmap_text, no_clip=True)
     
     fig.shift_origin(xshift="1.75c", yshift="1.4c")
