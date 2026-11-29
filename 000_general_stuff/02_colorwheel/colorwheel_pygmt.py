@@ -1,7 +1,7 @@
 # #############################################################################
 # Colorwheel for cyclic colormaps created with PyGMT
 # - Scientific colour maps by Fabio Crameri: batlowO, romaO, bamO, brocO, corkO, vikO
-# >>> Between SCM 8.0.1 and SCM 9.0.0 the direction of bamO abd brocO has changed <<<
+#   >>> Between SCM 8.0.1 and 9.0.0 the direction of bamO and brocO has changed <<<
 #   https://www.fabiocrameri.ch/colourmaps/
 #   https://doi.org/10.5281/zenodo.8409685 (8.0.1)
 #   https://doi.org/10.5281/zenodo.24343380 (9.0.0)
