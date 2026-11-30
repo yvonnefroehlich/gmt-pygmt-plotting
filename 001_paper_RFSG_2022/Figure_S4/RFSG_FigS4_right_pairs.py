@@ -47,8 +47,8 @@ file_pb = "plate_boundaries_Bird_2003.txt"
 # Colors
 color_land = "gray90"
 color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
-color_station_symbol = "255/215/0"  # -> GMT gold
-color_station_label = "162/20/47"  # -> dark red
+color_sta_symbol = "255/215/0"  # recording stations -> GMT gold
+color_sta_label = "162/20/47"  # -> dark red
 color_null = "white"
 
 color_SKS_nodisc = "gray50"
@@ -76,7 +76,7 @@ incols_pp = [7, 8]  # order of input columns, zero-based indexing
 # +g fill color
 # +p outline thickness and color
 # +r rounded edges
-box_standard = "+gwhite@30+p0.8p,black+r"
+box_std = "+gwhite@30+p0.8p,black+r"
 
 # -----------------------------------------------------------------------------
 # Define projection center
@@ -277,7 +277,7 @@ fig.plot(
     x=lon_BFO,
     y=lat_BFO,
     style="i0.3c",  # inverse triangle
-    fill=color_station_symbol,  # before PyGMT 0.8.0 "color"
+    fill=color_sta_symbol,  # before PyGMT 0.8.0 "color"
     pen="1p,black",
 )
 # Add station code
@@ -285,7 +285,7 @@ fig.text(
     x=lon_BFO,
     y=49.020,
     text="BFO",
-    font=f"9p,Helvetica-Bold,{color_station_label}",
+    font=f"9p,Helvetica-Bold,{color_sta_label}",
     offset="0c/0.3c",  # x/y
     fill="white@30",
     clearance="+tO",  # rounded edges of box
@@ -299,7 +299,7 @@ fig.text(
 # +o offset x/y, here in centimeters
 leg_pos_pp = "JLT+jLT+w2.4c+o0c/-0.5c"
 leg_file_pp = "legend_gmt_pairs.txt"
-fig.legend(spec=leg_file_pp, position=leg_pos_pp, box=box_standard)
+fig.legend(spec=leg_file_pp, position=leg_pos_pp, box=box_std)
 
 # Add legend for length of delay time
 leg_pos_dt = "JMT+jLT+o-1.4c/0c"

@@ -154,7 +154,7 @@ color_water = "steelblue"
 
 # Standards
 font = "7p"
-clearance_standard = "0.1c+tO"
+clearance_std = "0.1c+tO"
 
 # -----------------------------------------------------------------------------
 # Region and projections
@@ -208,7 +208,7 @@ for epi_limit in [epi_min, epi_max]:
         font=font,
         fill="white@30",
         pen=f"0.5p,{color_sta}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
         **center_coord,
     )
 
@@ -256,7 +256,7 @@ fig.text(
     font=font,
     fill="white@30",
     pen=f"0.7p,{color_sta}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
     **center_coord,
 )
 

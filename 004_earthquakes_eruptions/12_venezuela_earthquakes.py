@@ -72,7 +72,7 @@ frame_cb_grid = "+lelevation / m"
 
 pos_study_inset = "jTL+w3c+o-0.8c"
 
-box_standard = "+gwhite@30+p0.5p,gray30+r0.1c"
+box_std = "+gwhite@30+p0.5p,gray30+r0.1c"
 
 
 # %%
@@ -128,12 +128,12 @@ fig.text(
 # -----------------------------------------------------------------------------
 # Add colorbar for elevation
 with gmt.config(FONT="12p"):
-    fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_standard)
+    fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Add length scale
 with gmt.config(FONT="5p"):
-    fig.basemap(map_scale=basemap_scale, box=box_standard)
+    fig.basemap(map_scale=basemap_scale, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Inset map of study region

@@ -31,8 +31,8 @@ path_in = "01_in_data"
 path_out = "02_out_figs"
 
 color_hl = "255/90/0"  # highlight -> orange
-box_standard = "+ggray95+p0.1p,gray30+r2p"
-clearance_standard = "0.1c+tO"
+box_std = "+ggray95+p0.1p,gray30+r2p"
+clearance_std = "0.1c+tO"
 
 
 # %%
@@ -101,7 +101,7 @@ for i_month, month in enumerate(months):
     )
 
 with pygmt.config(FONT="8p"):
-    fig.legend(position="jBC+jBC+o0c/0.2c+w9c", box=box_standard)
+    fig.legend(position="jBC+jBC+o0c/0.2c+w9c", box=box_std)
 
 fig.show()
 fig_name = f"SST_{year_min}to{year_max}_curves"
@@ -253,7 +253,7 @@ for month in months:
         offset=(0.2, -0.2),
         fill="white@30",
         font=f"15p,1,{color_hl}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
         no_clip=True,
     )
 

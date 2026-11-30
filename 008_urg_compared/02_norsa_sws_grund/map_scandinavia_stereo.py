@@ -132,8 +132,8 @@ pen_station = "0.1p,gray10"
 add_size_legend = "+S0.12c"
 if status_network=="NO": add_size_legend = "+S0.15c"
 
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
-clearance_standard = "0.1c/0.1c+tO"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
+clearance_std = "0.1c/0.1c+tO"
 
 
 # %%
@@ -376,7 +376,7 @@ for net_tria in net_tria_all:
 # Add legend for networks and tectonic units
 if status_color!="NO" or status_grid=="tectonic":
     with gmt.config(FONT=font):
-        fig.legend(position=leg_pos, box=box_standard)
+        fig.legend(position=leg_pos, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Add stereoplot eps files
@@ -443,7 +443,7 @@ if status_area == "norsa":
                 cmap=True,
                 frame=["xa30f10+lapp. fast pol. dir. @~f@~@-a@- / N@.E"],
                 position="jBL+o0.35c/0.45c+h+w2.5c/0.14c+ml",
-                box=box_standard,
+                box=box_std,
             )
 
     # Add label for observation type and seismological phase
@@ -454,7 +454,7 @@ if status_area == "norsa":
             text=f"{status_phase} | SC | {status_quality}",
             font=f"6p,{color_hl}",
             fill="white@30",
-            clearance=clearance_standard,
+            clearance=clearance_std,
         )
 
 # -----------------------------------------------------------------------------

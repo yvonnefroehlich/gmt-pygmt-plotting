@@ -54,7 +54,7 @@ color_pks = "yellow"
 color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
 color_epi = "gray40@20"
 
-box_standard = "+r2p+gwhite@30+p0.5p"
+box_std = "+r2p+gwhite@30+p0.5p"
 
 
 # %%
@@ -77,7 +77,7 @@ with pygmt.config(FONT="10p"):
 fig.colorbar(
     position="x2.5c/0.85c+w5c/0.25c/BL+h+ef0.2c+ml",
     frame="x1000+ltopography in m",
-    box=box_standard,
+    box=box_std,
 )
 
 fig.show()
@@ -170,7 +170,7 @@ fig.plot(
     **args_pp,
 )
 
-fig.legend(position="x0.25c/0.2c/1.6c/1.5c/BL", box=box_standard)
+fig.legend(position="x0.25c/0.2c/1.6c/1.5c/BL", box=box_std)
 
 fig.show()
 

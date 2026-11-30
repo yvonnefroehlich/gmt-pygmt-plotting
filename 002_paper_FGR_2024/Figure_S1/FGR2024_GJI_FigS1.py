@@ -68,8 +68,8 @@ color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
 cmap_hypo_in = "lajolla"
 hd_max = 500  # hypocentral depth
 
-box_standard = "+gwhite@30+p0.8p,black+r1p"
-clearance_standard = "0.1c/0.1c+tO"
+box_std = "+gwhite@30+p0.8p,black+r1p"
+clearance_std = "0.1c/0.1c+tO"
 
 if orientation == "horizontal":
     nrows_use = 2
@@ -176,7 +176,7 @@ with fig.subplot(
                 font=f"{font_label},{color_hl}",
                 fill="white@30",
                 pen=f"0.8p,{color_hl}",
-                clearance=clearance_standard,
+                clearance=clearance_std,
                 **center_coord,
             )
 
@@ -192,7 +192,7 @@ with gmt.config(FONT="15p"):
 fig.legend(
     spec=f"{path_in}/{leg_mag_file}",
     position="JBL+jBL+w4.5c+o0.6c/-1.2c",
-    box=box_standard,
+    box=box_std,
 )
 
 # -----------------------------------------------------------------------------

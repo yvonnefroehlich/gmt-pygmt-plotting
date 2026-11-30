@@ -67,8 +67,8 @@ color_water = "white"
 color_pb = "216.750/82.875/24.990"  # plate boundaries
 color_sl = "gray60"  # shorelines
 
-box_standard = "+gwhite@30+p0.8p,gray50+r2p"
-clearance_standard = "0.1c+tO"
+box_std = "+gwhite@30+p0.8p,gray50+r2p"
+clearance_std = "0.1c+tO"
 
 # File names
 file_pb = "plate_boundaries_Bird_2003.txt"
@@ -210,7 +210,7 @@ if status_projection == "epi":
         offset="0c/0.4c",
         fill="white@30",
         pen=f"0.8p,{color_hl}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
         font=f"8p,1,{color_hl}",
         **center_coord,
     )
@@ -226,7 +226,7 @@ if status_projection == "epi":
                 offset=f"0c/-{epi_lim * size2dist / 2}c",
                 fill="white@30",
                 pen=f"0.3p,{color_hl}",
-                clearance=clearance_standard,
+                clearance=clearance_std,
                 no_clip=True,
                 **center_coord,
             )
@@ -247,14 +247,14 @@ match status_color:
             fig.colorbar(
                 frame=["xa100+lhypocentral depth", "y+lkm"],
                 position="JBC+o-2.5c/1.1c+w5c/0.3c+h+ml+ef0.2c",
-                box=box_standard,
+                box=box_std,
             )
 
         # Add legend for magnitude size-coding
         fig.legend(
             spec=f"{path_in}/{file_legend}",
             position="JBC+o3c/1.2c+w4c",
-            box=box_standard,
+            box=box_std,
         )
 
         # Add label for time period
@@ -264,7 +264,7 @@ match status_color:
             position="BR",
             offset="-0.6c/-1c",
             pen="0.8p,gray50",
-            clearance=clearance_standard,
+            clearance=clearance_std,
             no_clip=True,
         )
 
@@ -294,7 +294,7 @@ with pygmt.config(MAP_GRID_PEN_PRIMARY="0.1p,gray70"):
 #             position="BR",
 #             offset="-1.6c/-0.95c",
 #             pen="0.8p,gray50",
-#             clearance=clearance_standard,
+#             clearance=clearance_std,
 #             no_clip=True,
 #         )
 
