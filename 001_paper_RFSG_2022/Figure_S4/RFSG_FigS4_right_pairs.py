@@ -48,7 +48,7 @@ file_pb = "plate_boundaries_Bird_2003.txt"
 color_land = "gray90"
 color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_sta_symbol = "255/215/0"  # recording stations -> GMT gold
-color_sta_label = "162/20/47"  # -> dark red
+color_sta_label = "162/20/47"  # -> darkred
 color_null = "white"
 
 color_SKS_nodisc = "gray50"

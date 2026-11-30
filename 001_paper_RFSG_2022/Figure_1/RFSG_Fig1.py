@@ -51,7 +51,7 @@ color_sta = "24/116/205"  # recording stations -> blue
 color_sks = "205/0/0"  # -> red
 color_skks = "238/118/0"  # -> orange
 color_pks = "yellow"
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_epi = "gray40@20"
 
 box_std = "+r2p+gwhite@30+p0.5p"
