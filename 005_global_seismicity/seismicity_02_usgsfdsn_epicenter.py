@@ -135,7 +135,7 @@ df_eq = df_eq_raw[df_eq_raw["magType"].str.contains("mw")]
 # Sort descending by magnitude to avoid overplotting
 df_eq = df_eq.sort_values(by=["mag"], ascending=False)
 
-# Scale hypocentral depth for size-coding
+# Scale magnitude for size-coding
 # >>> If you change the scaling you also have to update the legend file <<<
 df_eq["mag_scaled"] = np.exp(df_eq["mag"] / 1.7) * 0.0035
 
