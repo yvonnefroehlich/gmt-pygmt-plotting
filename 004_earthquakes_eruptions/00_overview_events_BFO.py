@@ -128,7 +128,7 @@ df_events = pd.DataFrame(
             "", " ", "19.0 km", "10-18 km", "26.0 km",
             "10.0 km", "34.8 km", "10.0 km", "21.5 km", "8.0 km",
             "< 20 km", "10.0 km", "10.0 km", "110.3 km", "10.0 km",
-            "99.0 km", " ", "12.6 km", "10 km",
+            "99.0 km", " ", "12.6 km", "10.0 km",
         ],
         "magnitude": [
             "volcano", "volcano", "Mw 5.8", "Mw 6.0-7.8", "Mw 6.9",
