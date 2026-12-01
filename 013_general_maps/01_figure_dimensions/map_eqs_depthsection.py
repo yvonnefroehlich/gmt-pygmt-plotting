@@ -26,7 +26,7 @@ import pygmt
 width_main = 15
 width_depth = 6
 
-box_standard = "+gwhite@30+p0.3p,gray30+r2p"
+box_std = "+gwhite@30+p0.3p,gray30+r2p"
 
 path_out = "02_out_figs"
 

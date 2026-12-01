@@ -32,14 +32,14 @@ dpi_png = 360
 
 # Plotting
 color_hl = "255/90/0"  # highlight -> orange
-box_standard = "+gwhite@30+p0.8p,gray50+r2p"
-clearance_standard = "0.1c+tO"
+box_std = "+gwhite@30+p0.8p,gray50+r2p"
+clearance_std = "0.1c+tO"
 
 args_text = {
     "font": "10p,black",
     "position": "TR",
     "pen": "0.8p,gray50",
-    "clearance": clearance_standard,
+    "clearance": clearance_std,
 }
 
 

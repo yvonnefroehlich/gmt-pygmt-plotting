@@ -93,7 +93,7 @@ color_llpv = "gray10"
 color_llpv = "gray20"
 pattern_llpv = "p8+b+f"
 alpha_ele = 35
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 if ray_groups_str == "KN_KKN_KNN_KKNN":
     pen_pp = "0.01p,gray10"
@@ -461,7 +461,7 @@ if status_lgd == True:
             leg_width = 2.8  # centimeters
         else:
             leg_width = 3.2
-        fig.legend(box=box_standard, position=f"jCL+o0.2c/-1c+w{leg_width}c")
+        fig.legend(box=box_std, position=f"jCL+o0.2c/-1c+w{leg_width}c")
 
 # %%
 # -----------------------------------------------------------------------------

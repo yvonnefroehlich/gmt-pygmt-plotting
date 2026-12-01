@@ -56,7 +56,7 @@ dashed_zoom = "5_2.5:0p"  # dashes
 # line segment length _ gap length : offset from origin; all in point
 
 # Legend
-box_standard = "+gwhite@20+p0.8p,black+r0.1"  # box
+box_std = "+gwhite@20+p0.8p,black+r0.1"  # box
 leg_net_pos = "JCB+jCB+w2.75c"  # position
 
 
@@ -111,7 +111,7 @@ fig.plot(
 
 # -----------------------------------------------------------------------------
 # Add legend
-fig.legend(spec=f"{path_in}/legend_gmt_network.txt", position=leg_net_pos, box=box_standard)
+fig.legend(spec=f"{path_in}/legend_gmt_network.txt", position=leg_net_pos, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Show and save figure

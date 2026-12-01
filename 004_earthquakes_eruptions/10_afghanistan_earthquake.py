@@ -73,7 +73,7 @@ color_water = "steelblue"
 color_river = "steelblue4"
 color_land = "gray70"
 color_sl = "gray30"  # shorelines
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_nb = "black"  # national borders
 color_hl = "255/90/0"  # highlight -> orange
 
@@ -86,7 +86,7 @@ frame_cb_grid = "xa1000f500+lelevation / m"
 
 pos_study_inset = "jTL+w3.5c+o-0.6c"
 
-box_standard = "+gwhite@30+p0.5p,gray30+r0.1c"
+box_std = "+gwhite@30+p0.5p,gray30+r0.1c"
 
 
 # %%
@@ -113,11 +113,11 @@ fig.coast(dcw=f"AF+p1p,{color_hl},2_4")
 
 # -----------------------------------------------------------------------------
 # Add colorbar for elevation
-fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_standard)
+fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_std)
 
 # Add frame and length scale
 with gmt.config(FONT="8p"):
-    fig.basemap(map_scale=basemap_scale, box=box_standard, frame=["af", "wSnE"])
+    fig.basemap(map_scale=basemap_scale, box=box_std, frame=["af", "wSnE"])
 
 # -----------------------------------------------------------------------------
 # Plot earthquake

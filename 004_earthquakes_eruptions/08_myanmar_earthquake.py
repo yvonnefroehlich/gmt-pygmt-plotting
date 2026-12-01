@@ -61,7 +61,7 @@ lat_eq = 22.013  # degrees North
 color_water = "steelblue"
 color_land = "gray70"
 color_sl = "gray30"  # shorelines
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_nb = "gray70"  # national borders
 color_hl = "255/90/0"  # highlight -> orange
 
@@ -74,7 +74,7 @@ pos_study_inset = "jTL+w4.5c+o-1c"
 pos_cb_grid = "JRB+jRB+w5c/0.25c+h+ml+o0.7c+e"
 frame_cb_grid = "xa2500f500+lelevation / m"
 
-box_standard = "+gwhite@30+p0.5p,gray30+r0.1c"
+box_std = "+gwhite@30+p0.5p,gray30+r0.1c"
 
 
 # %%
@@ -145,11 +145,11 @@ fig.text(
 
 # -----------------------------------------------------------------------------
 # Add colorbar for elevation
-fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_standard)
+fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Add length scale
-fig.basemap(map_scale=basemap_scale, box=box_standard)
+fig.basemap(map_scale=basemap_scale, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Inset map of study region

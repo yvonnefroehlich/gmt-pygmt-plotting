@@ -107,10 +107,10 @@ leg_pp_file = "legend_gmt_pp.txt"
 leg_pp_pos = "JRB+jRB+w2.0c+o0.1c/1.5c"
 
 # text
-clearance_standard = "0.1c+tO"
+clearance_std = "0.1c+tO"
 font_sta = f"9.5p,Helvetica-Bold,{color_hl}"
 
-box_standard = "+gwhite@30+p0.8p,black+r2p"
+box_std = "+gwhite@30+p0.8p,black+r2p"
 
 size_stereo = 3.2  # in centimeters
 
@@ -173,7 +173,7 @@ fig.text(
     justify=True,  # read from file
     offset="0.2c",
     fill="white@30",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -186,7 +186,7 @@ fig.text(
     offset="0.3/0.05",
     fill="white@30",
     pen=f"0.8p,{color_URG}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -213,13 +213,13 @@ fig.text(
     justify="TC",
     fill="white@30",
     pen=f"0.8p,{color_URG}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
 # Map frame and map scale
 with gmt.config(MAP_SCALE_HEIGHT="9p"):
-    fig.basemap(frame=["WSne", "a0.5f0.25"], map_scale=basemap_scale, box=box_standard)
+    fig.basemap(frame=["WSne", "a0.5f0.25"], map_scale=basemap_scale, box=box_std)
 
 
 # %%
@@ -288,7 +288,7 @@ for station in stations:
         fill="white@30",
         font=font_sta,
         pen=f"0.8p,{color_hl}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
     )
 
 
@@ -305,7 +305,7 @@ args_label = {
     "font": "8p,Helvetica-Bold,black",
     "fill": "white@30",
     "pen": f"0.8p,{color_hl}",
-    "clearance": clearance_standard,
+    "clearance": clearance_std,
 }
 
 # Layer number change in South-North direction
@@ -323,19 +323,19 @@ fig.text(x=7.7, y=48.235, text="null anomaly", **args_label)
 # %%
 # -----------------------------------------------------------------------------
 # Legends
-fig.legend(spec=f"{path_in}/{leg_pp_file}", position=leg_pp_pos, box=box_standard)
+fig.legend(spec=f"{path_in}/{leg_pp_file}", position=leg_pp_pos, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Colorbars
 with gmt.config(MAP_TICK_LENGTH_PRIMARY="2p", FONT="17p"):
     # elevation
     fig.colorbar(
-        cmap=cmap_ele, frame=cb_ele_label, position=cb_ele_pos, box=box_standard
+        cmap=cmap_ele, frame=cb_ele_label, position=cb_ele_pos, box=box_std
     )
 
     # piercing points
     fig.colorbar(
-        cmap=cmap_phi, frame=cb_phi_label, position=cb_phi_pos, box=box_standard
+        cmap=cmap_phi, frame=cb_phi_label, position=cb_phi_pos, box=box_std
     )
 
 # -----------------------------------------------------------------------------
