@@ -17,13 +17,13 @@
 # #############################################################################
 
 
-import io
-import numpy as np
-import pygmt
-import pandas as pd
 import datetime
-from pygmt.params import Position, Box
+import io
 
+import numpy as np
+import pandas as pd
+import pygmt
+from pygmt.params import Box, Position
 
 # %%
 # -----------------------------------------------------------------------------
@@ -74,12 +74,16 @@ file_pb = "plate_boundaries_Bird_2003_MOD.txt"  # with specific segment headers
 # file_pb = "boundaries_Hasterok_2022.gmt"
 
 # Earthquake data from USGS FDSN service
-df_eq = pd.read_csv(f"{path_in}/epi/catalog_usgsfdsn_20260101to20261231_mw3.5to10.csv", sep="\t")
+df_eq = pd.read_csv(
+    f"{path_in}/epi/catalog_usgsfdsn_20260101to20261231_mw3.5to10.csv", sep="\t"
+)
 for year in range(2016, 2026, 1):
-    df_eq_temp = pd.read_csv(f"{path_in}/epi/catalog_usgsfdsn_{year}0101to{year}1231_mw3.5to10.csv", sep="\t")
+    df_eq_temp = pd.read_csv(
+        f"{path_in}/epi/catalog_usgsfdsn_{year}0101to{year}1231_mw3.5to10.csv", sep="\t"
+    )
     frames = [df_eq, df_eq_temp]
     df_eq = pd.concat(frames, ignore_index=True)
-    
+
 # Sort descending by magnitude to avoid overplotting
 df_eq = df_eq.sort_values(by=["mag"], ascending=False)
 
@@ -100,7 +104,7 @@ fig.basemap(region=region, projection="M12c", frame=["WsNe", True])
 pygmt.makecpt(cmap="SCM/oleron", series=[-4500, 5050], transparency=30)
 fig.grdimage("@earth_relief_30s", cmap=True, shading=True, transparency=30)
 fig.colorbar(frame="x+lElevation / m", position="JBL+jML+w5.5c+o0c/-0.85c+h+ml")
-    
+
 # -----------------------------------------------------------------------------
 # Length scale
 with pygmt.config(FONT="8p"):
@@ -119,17 +123,26 @@ with pygmt.config(FONT="8p"):
 fig.plot(data=f"{path_in}/{file_pb}", pen=f"1p,{color_pb},4_2")
 
 plate_names = [
-    "Cocos Plate", "Nazca Plate", "Panama Plate",
-    "South American Plate", "Caribbean Plate", "North Andes Plate",
+    "Cocos Plate",
+    "Nazca Plate",
+    "Panama Plate",
+    "South American Plate",
+    "Caribbean Plate",
+    "North Andes Plate",
 ]
 plate_lons = [-84, -80.5, -80.5, -73, -77, -76.7]
 plate_lats = [5.5, 4.2, 8.5, 2, 11.8, 2.7]
 plate_angles = [90, 50, 0, 50, 20, 50]
 
 fig.text(
-    text=plate_names, x=plate_lons, y=plate_lats,
-    angle=plate_angles, font="7.5p,1,black",
-    fill="bisque@30", pen=f"0.4p,{color_pb}", clearance=clearance_std,
+    text=plate_names,
+    x=plate_lons,
+    y=plate_lats,
+    angle=plate_angles,
+    font="7.5p,1,black",
+    fill="bisque@30",
+    pen=f"0.4p,{color_pb}",
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -145,12 +158,15 @@ pygmt.makecpt(cmap="SCM/lipari", series=[0, 250], reverse=True)
 # )
 
 fig.plot(
-    x=df_eq["longitude"], y=df_eq["latitude"],
+    x=df_eq["longitude"],
+    y=df_eq["latitude"],
     size=np.exp(df_eq["mag"] / 1.7) * 0.008,
     # fill=df_eq["mag"],
     fill=df_eq["depth"],
     # fill=df_eq["time"],
-    style="cc", pen="0.4p,black", cmap=True,
+    style="cc",
+    pen="0.4p,black",
+    cmap=True,
 )
 fig.colorbar(
     # frame="xa100f10+lmagnitude / km (events 2016 - 2026)",
@@ -163,14 +179,17 @@ fig.colorbar(
 mags = [4.0, 5.0, 6.0, 7.0, 7.5]
 # mags = [4, 5, 6, 7]
 mag_leg = io.StringIO(
-    "\n".join(f"S 0.3 c {np.exp(mag/1.7)*0.008:.2f} white@50 0.6p 0.8 Mw {mag}" for mag in mags)
+    "\n".join(
+        f"S 0.3 c {np.exp(mag / 1.7) * 0.008:.2f} white@50 0.6p 0.8 Mw {mag}"
+        for mag in mags
+    )
 )
 with pygmt.config(FONT="7.5p,black"):
     fig.legend(spec=mag_leg, box=box_std, position="jBL+jBL+w1.9c/1.9c+o0.1c")
 
 # -----------------------------------------------------------------------------
 # Beachball
-focal_mechanism = {"strike": 226, "dip": 72, "rake": 33, "magnitude": 7.4}    
+focal_mechanism = {"strike": 226, "dip": 72, "rake": 33, "magnitude": 7.4}
 
 fig.meca(
     spec=focal_mechanism,
@@ -186,14 +205,17 @@ fig.meca(
     outline="0.8p,black",
 )
 
-for text, yoffset in zip(
-    ["2026 Aug 10", "Mw 7.4", "hd 116 km"],
-    [1.1, 1.7, 2.25]
-):
+for text, yoffset in zip(["2026 Aug 10", "Mw 7.4", "hd 116 km"], [1.1, 1.7, 2.25]):
     fig.text(
-        text=text, x=-69.7, y=7.8, offset=(0, -yoffset), justify="MC",
+        text=text,
+        x=-69.7,
+        y=7.8,
+        offset=(0, -yoffset),
+        justify="MC",
         font="9p,1,black",
-        fill="white@15", pen=f"0.7p,{color_hl}", clearance=clearance_std,
+        fill="white@15",
+        pen=f"0.7p,{color_hl}",
+        clearance=clearance_std,
     )
 
 # -----------------------------------------------------------------------------
@@ -216,7 +238,7 @@ with fig.inset(position="jBR+w3c+o0.05c", clearance=0.1):
     )
     # Mark epicenter
     fig.plot(x=lon_epi, y=lat_epi, style="a0.15c", fill=color_hl, pen="0.01p,black")
-    
+
     fig.basemap(frame="g30")
 
 # -----------------------------------------------------------------------------
