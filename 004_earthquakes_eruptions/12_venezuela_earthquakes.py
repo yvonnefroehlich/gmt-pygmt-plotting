@@ -85,7 +85,7 @@ fig.basemap(region=region, projection=projection_main, frame=["wSnE", "af"])
 # -----------------------------------------------------------------------------
 # Download and plot elevation grid
 fig.grdimage(
-    grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="oleron"
+    grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="SCM/oleron"
 )
 
 # -----------------------------------------------------------------------------

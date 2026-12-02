@@ -33,7 +33,7 @@ region = [7, 15, 45.5, 48]
 fig = pygmt.Figure()
 fig.basemap(region=region, projection="M10c", frame="a1f0.25")
 
-fig.grdimage(grid="@earth_relief_15s", region=region, cmap="oleron")
+fig.grdimage(grid="@earth_relief_15s", region=region, cmap="SCM/oleron")
 
 fig.plot(x=lon_c, y=lat_c, style="c0.25c", pen=f"1p,{color_hl}", fill="white")
 fig.plot(x=lon_c, y=lat_c, style=f"k{path_in}/marker_yf.def/0.55c", fill=color_hl)

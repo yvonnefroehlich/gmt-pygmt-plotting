@@ -68,7 +68,7 @@ fig.plot(data=df_sst[["Year", "J-D"]], fill="lightred@40", M="c+glightblue@40+y0
 # Marke reference year
 fig.vlines(x=1961, pen="1p,pink")
 
-pygmt.makecpt(cmap="acton", series=[0, 14, 1])  # avoid light colors
+pygmt.makecpt(cmap="SCM/acton", series=[0, 14, 1])  # avoid light colors
 
 for i_month, month in enumerate(months):
 
@@ -139,7 +139,7 @@ for month in [
         no_clip=True,
     )
 
-    pygmt.makecpt(cmap="vik", series=[-dSST_lim, dSST_lim])
+    pygmt.makecpt(cmap="SCM/vik", series=[-dSST_lim, dSST_lim])
 
     for i_year, year in enumerate(range(year_min, year_max + 1)):
         diff_sst = float(df_sst[month][i_year])
@@ -181,7 +181,7 @@ for month in [
         frame=0,
     )
 
-    pygmt.makecpt(cmap="vik", series=[-dSST_lim, dSST_lim])
+    pygmt.makecpt(cmap="SCM/vik", series=[-dSST_lim, dSST_lim])
     fig.colorbar(frame=[True, "y+l@~D@~SST / K"])
 
     fig.text(
@@ -225,7 +225,7 @@ fig.basemap(
     frame=0,
 )
 
-pygmt.makecpt(cmap="vik", series=[-dSST_lim, dSST_lim])
+pygmt.makecpt(cmap="SCM/vik", series=[-dSST_lim, dSST_lim])
 
 for month in months:
 

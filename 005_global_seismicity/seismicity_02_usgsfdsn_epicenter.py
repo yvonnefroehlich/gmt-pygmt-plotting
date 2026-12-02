@@ -187,7 +187,7 @@ match status_bg:
     case "plain":
         fig.coast(shorelines=f"1/0.01p,{color_sl}", land=color_land, water=color_water)
     case "elevation":
-        fig.grdimage("@earth_relief", cmap="oleron")
+        fig.grdimage("@earth_relief", cmap="SCM/oleron")
 
 # Plot plate boundaries
 fig.plot(data=f"{path_in}/{file_pb}", pen=f"0.8p,{color_pb}")
@@ -233,7 +233,7 @@ if status_projection == "epi":
 
 # -----------------------------------------------------------------------------
 # Make colormap for hypocentral depth
-pygmt.makecpt(cmap="lajolla", series=[0, 500, 1])
+pygmt.makecpt(cmap="SCM/lajolla", series=[0, 500, 1])
 
 # Plot epicenters
 match status_color:
