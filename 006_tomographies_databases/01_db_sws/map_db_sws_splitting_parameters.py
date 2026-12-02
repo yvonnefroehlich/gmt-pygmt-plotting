@@ -131,7 +131,7 @@ fig.plot(data=f"{path_in}/{file_pb}", pen=f"0.2p,{color_pb}")
 # bars according to phi and dt; nulls as white-filled black-outlined circles
 
 # Make colormap for phi
-gmt.makecpt(cmap="phase", series=[-90, 90], cyclic=True)
+gmt.makecpt(cmap="cmocean/phase", series=[-90, 90], cyclic=True)
 
 # Plot splits
 fig.plot(data=df_split_bar, incols=f"0,1,2,{incols_j}", style="j", cmap=True)
@@ -241,7 +241,7 @@ for ref_id in ref_ids_unique:
                 style="j",
                 fill="gray50",
             )
-        gmt.makecpt(cmap="phase", series=[-90, 90], cyclic=True)
+        gmt.makecpt(cmap="cmocean/phase", series=[-90, 90], cyclic=True)
         fig.plot(
             data=df_split_bar[df_split_bar["ref_id"] == ref_id],
             # incols=f"0,1,2,{incols_j}",
@@ -299,7 +299,7 @@ for ref_id in ref_ids_unique:
 # -----------------------------------------------------------------------------
 lon_step = 10
 
-for cmap in ["phase"]:  # "romaO"
+for cmap in ["SCM/phase"]:  # "romaO"
 
     for lon0 in range(0, 360 + lon_step, lon_step):
 

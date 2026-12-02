@@ -87,7 +87,7 @@ cb_ele_label = "+lelevation / m"
 cb_ele_pos = "JBC+jBC+o-0.4c/0.6c+w4.0c/0.2c+h+ml+ef0.15c"
 
 # fast polarization direction
-cmap_phi_in = "phase"
+cmap_phi_in = "cmocean/phase"
 cmap_phi = f"{path_in}/{cmap_phi_in}_resampled_phi.cpt"
 gmt.makecpt(cmap=cmap_phi_in, output=cmap_phi, series=[-90, 90], cyclic=True)
 cb_phi_label = "a30f10+lsplit app. fast pol. dir. @~f@~@-a@- / N@.E"
