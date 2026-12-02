@@ -438,7 +438,7 @@ if status_area == "norsa":
             MAP_TICK_LENGTH_PRIMARY="3p",
             COLOR_NAN="white",
         ):
-            gmt.makecpt(cmap="cmocean/phase", series=[-90, 90])
+            gmt.makecpt(cmap="phase", series=[-90, 90])
             fig.colorbar(
                 cmap=True,
                 frame=["xa30f10+lapp. fast pol. dir. @~f@~@-a@- / N@.E"],

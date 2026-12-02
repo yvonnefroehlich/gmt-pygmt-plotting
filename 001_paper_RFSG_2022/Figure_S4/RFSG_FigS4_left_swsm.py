@@ -173,7 +173,7 @@ data_K_NN_pp = f"{data_pp_same}K_sp_NN_goodfair.txt"
 data_KK_N_pp = f"{data_pp_same}KK_sp_N_goodfair.txt"
 data_KK_NN_pp = f"{data_pp_same}KK_sp_NN_goodfair.txt"
 
-gmt.makecpt(cmap="cmocean/phase", series=[-90, 90], cyclic=True)
+gmt.makecpt(cmap="phase", series=[-90, 90], cyclic=True)
 
 # null, SKS
 fig.plot(

@@ -106,7 +106,7 @@ for quantity in quantities:
         # Set up colormap for
         match quantity:
             case "phi":
-                gmt.makecpt(series=[-90, 90], cmap="cmocean/phase", cyclic=True)
+                gmt.makecpt(series=[-90, 90], cmap="phase", cyclic=True)
                 cb_afg = "a30f10"
                 cb_label = "@~f@~ / N°E"
                 cb_pos = None

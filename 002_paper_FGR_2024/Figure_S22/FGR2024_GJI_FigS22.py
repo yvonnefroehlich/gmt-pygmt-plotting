@@ -74,7 +74,7 @@ region_lamb = [lon_min_lamb, lon_max_lamb, lat_min_lamb, lat_max_lamb]
 # Create colormaps and colorbars
 
 # fast polarization direction
-cmap_phi_in = "cmocean/phase"
+cmap_phi_in = "phase"
 cmap_phi = f"{path_in}/{cmap_phi_in}_resampled_phi.cpt"
 with gmt.config(COLOR_NAN="white"):
     gmt.makecpt(

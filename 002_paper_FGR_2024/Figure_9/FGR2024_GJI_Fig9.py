@@ -103,7 +103,7 @@ gmt.makecpt(cmap=cmap_ele_in, series=[0, 2000, 10], output=cmap_ele)
 cb_ele_pos = "JBL+jBL+o4.0c/0.6c+w4.5c/0.2c+h+ml+ef0.15c"
 
 # fast polarization direction
-cmap_phi_in = "cmocean/phase"
+cmap_phi_in = "phase"
 cmap_phi = f"{path_in}/{cmap_phi_in}_resampled_phi.cpt"
 with gmt.config(COLOR_NAN="white"):
     gmt.makecpt(
