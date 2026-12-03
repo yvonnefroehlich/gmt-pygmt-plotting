@@ -69,19 +69,19 @@ for i_plot in range(3):
         region = [0, 360, 0, 90]
         frame_map = ["WsNe", "xa30f10+lstrike+u°", "ya10f5+ldip+u°"]
         frame_cb = ["xa30f10+u°", "y+lrake"]
-        gmt.makecpt(cmap="romaO", series=[-180, 180], cyclic=True)
+        gmt.makecpt(cmap="SCM/romaO", series=[-180, 180], cyclic=True)
     elif i_plot == 1:
         columns = ["strike", "rake", "dip"]
         region = [0, 360, -180, 180]
         frame_map = ["WsNe", "xa30f10+lstrike+u°", "ya30f10+lrake+u°"]
         frame_cb = ["xa10f5+u°", "y+ldip"]
-        gmt.makecpt(cmap="navia", series=[0, 90])
+        gmt.makecpt(cmap="SCM/navia", series=[0, 90])
     elif i_plot == 2:
         columns = ["rake", "dip", "strike"]
         region = [-180, 180, 0, 90]
         frame_map = ["WsNe", "xa30f10+lrake+u°", "ya10f5+ldip+u°"]
         frame_cb = ["xa30f10+u°", "y+lstrike"]
-        gmt.makecpt(cmap="romaO", series=[0, 360], cyclic=True)
+        gmt.makecpt(cmap="SCM/romaO", series=[0, 360], cyclic=True)
 
     fig.basemap(region=region, projection="X12c/12c", frame=frame_map)
     if len(df_eq_mag) > 0:

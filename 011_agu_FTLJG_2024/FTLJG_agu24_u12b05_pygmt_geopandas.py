@@ -46,7 +46,7 @@ gdf_airbnb = geopanads.read_file("https://geodacenter.github.io/data-and-lab/dat
 fig = pygmt.Figure()
 fig.basemap(region=[-88, -87.5, 41.62, 42.05], projection="M10c", frame="rltb")
 
-pygmt.makecpt(cmap="bilbao", series=[5000, 95000, 10])
+pygmt.makecpt(cmap="SCM/bilbao", series=[5000, 95000, 10])
 fig.colorbar(frame="xa10000+lpopulation in Chicago", position="jLM+o2c/-1c+w6c+v")
 
 # Plot the polygons with color-coding for the population

@@ -96,7 +96,7 @@ fig.basemap(region=region, projection="M15c", frame=["wSnE", "a1f0.5"])
 
 # -----------------------------------------------------------------------------
 # Download and plot elevation grid
-fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="oleron")
+fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="SCM/oleron")
 
 # -----------------------------------------------------------------------------
 # Plot national borders
