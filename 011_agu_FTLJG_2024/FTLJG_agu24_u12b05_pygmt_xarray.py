@@ -46,7 +46,7 @@ fig = pygmt.Figure()
 fig.basemap(region="g", projection="N10c", frame=True)
 
 # Plot the grid with color-coding for the elevation
-fig.grdimage(grid=da_ele, cmap="oleron")
+fig.grdimage(grid=da_ele, cmap="SCM/oleron")
 fig.colorbar(frame=["xa2000+lelevation", "y+lm"])
 
 fig.show()

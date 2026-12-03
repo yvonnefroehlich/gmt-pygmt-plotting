@@ -71,7 +71,7 @@ lat_eq = 52.512  # degrees North
 color_water = "steelblue"
 color_land = "gray70"
 color_sl = "gray30"  # shorelines
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_nb = "gray70"  # national borders
 color_hl = "255/90/0"  # highlight -> orange
 color_profile = "darkblue"
@@ -85,7 +85,7 @@ pos_study_inset = "jBL+w3.5c+o-0.7c/-2c"
 pos_cb_grid = "JRB+jRB+w5c/0.25c+h+ml+o0.7c+e0.2c"
 frame_cb_grid = "xa2500f500+lelevation / m"
 
-box_standard = "+gwhite@30+p0.5p,gray30+r0.1c"
+box_std = "+gwhite@30+p0.5p,gray30+r0.1c"
 
 
 # %%
@@ -99,7 +99,7 @@ fig.basemap(region=region, projection=projection_main, frame=0)
 
 # -----------------------------------------------------------------------------
 # Download and plot elevation grid
-gmt.makecpt(cmap="oleron", series=[y_min, y_max])
+gmt.makecpt(cmap="SCM/oleron", series=[y_min, y_max])
 fig.grdimage(grid=grid, region=region, cmap=True)
 
 # -----------------------------------------------------------------------------
@@ -118,11 +118,11 @@ fig.vlines(x=lon_eq, pen=f"1p,{color_hl},4_2")
 
 # -----------------------------------------------------------------------------
 # Add colorbar for elevation
-fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_standard)
+fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_std)
 
 # Add length scale
 with gmt.config(FONT="8p"):
-    fig.basemap(map_scale=basemap_scale, box=box_standard)
+    fig.basemap(map_scale=basemap_scale, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Plot earthquake

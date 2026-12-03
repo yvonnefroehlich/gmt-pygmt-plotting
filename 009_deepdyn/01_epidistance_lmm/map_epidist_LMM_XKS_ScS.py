@@ -138,7 +138,7 @@ def sws_lmm_deepdyn(
 
     # -------------------------------------------------------------------------
     # Legend
-    box_standard = "+gwhite@20+p0.1p,gray30+r2p"  # box
+    box_std = "+gwhite@20+p0.1p,gray30+r2p"  # box
     leg_net_pos = "JRB+jRB+w1.01c"  # position
 
     # -------------------------------------------------------------------------
@@ -163,7 +163,7 @@ def sws_lmm_deepdyn(
     color_tag = "magenta"
     color_sta2tag = "purple"
 
-    clearance_standard = "0.03c/0.03c+tO"
+    clearance_std = "0.03c/0.03c+tO"
 
     # -------------------------------------------------------------------------
     # Data
@@ -390,7 +390,7 @@ def sws_lmm_deepdyn(
         text=text,
         font=font,
         fill="white@30",
-        clearance=clearance_standard,
+        clearance=clearance_std,
     )
 
     # -------------------------------------------------------------------------
@@ -415,7 +415,7 @@ def sws_lmm_deepdyn(
             font=font,
             fill="white@30",
             pen=f"0.1p,{color_pen}",
-            clearance=clearance_standard,
+            clearance=clearance_std,
         )
 
     # -------------------------------------------------------------------------
@@ -451,7 +451,7 @@ def sws_lmm_deepdyn(
     fig.legend(
         spec=f"{path_in}/legend_gmt_network.txt",
         position=leg_net_pos,
-        box=box_standard,
+        box=box_std,
     )
 
     # -------------------------------------------------------------------------

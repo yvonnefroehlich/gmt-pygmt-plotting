@@ -116,7 +116,7 @@ for analysis in folders_analysis:
 
 # -----------------------------------------------------------------------------
     # Lowermost mantle (LMM) anisotropy
-    gmt.makecpt(cmap="batlow", series=[0, len(files_areas), 1], transparency=40)
+    gmt.makecpt(cmap="SCM/roma", series=[0, len(files_areas), 1], transparency=40)
 
     for i_area, area in enumerate(files_areas):
         data_use = f"{path_in}/01_aniso/{analysis}/{area}"

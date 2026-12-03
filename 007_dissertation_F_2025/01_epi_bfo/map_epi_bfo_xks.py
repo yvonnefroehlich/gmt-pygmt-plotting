@@ -75,15 +75,15 @@ file_pb = "plate_boundaries_Bird_2003.txt"
 color_sta = "255/215/0"  # recording stations -> GMT gold
 color_land = "gray90"
 color_water = "white"
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_sl = "gray60"  # shorelines
 color_hl = "255/90/0"  # highlight -> orange
 color_epi = "steelblue"
 color_SKS = "205/0/0"  # -> red
 color_SKKS = "238/118/0"  # -> orange
 
-box_standard = "+gwhite@30+p0.8p,gray50+r2p"
-clearance_standard = "0.1c/0.1c+tO"
+box_std = "+gwhite@30+p0.8p,gray50+r2p"
+clearance_std = "0.1c/0.1c+tO"
 
 match proj:
     case "rob":
@@ -161,7 +161,7 @@ if proj == "epi":
             fill="white@30",
             pen=f"0.3p,{color_hl}",
             font="7p",
-            clearance=clearance_standard,
+            clearance=clearance_std,
             **center_coord,
         )
 
@@ -185,7 +185,7 @@ fig.text(
     offset="0c/0.4c",
     fill="white@30",
     pen=f"0.5p,{color_hl}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
     font=f"7p,1,{color_hl}",
     **center_coord,
 )

@@ -68,7 +68,7 @@ color_sl = "darkgray"  # shorelines
 color_land_ortho = "gray70"
 color_sl_ortho = "gray30"
 color_sta = "255/215/0"  # recording stations -> GMT gold
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_hl = "255/90/0"  # highlight -> orange
 
 # -----------------------------------------------------------------------------
@@ -85,8 +85,8 @@ pos_epi_inset = f"JMR+jMR+w{rad_tot}c"
 pos_cb_grid = "JRB+jRB+w5c/0.25c+h+ml+o0.7c+e"
 frame_cb_grid = "+lelevation / m"
 
-box_standard = "+gwhite@30+p0.5p,gray30+r0.1c"
-clearance_standard = "0.1c/0.1c+tO"
+box_std = "+gwhite@30+p0.5p,gray30+r0.1c"
+clearance_std = "0.1c/0.1c+tO"
 
 
 # %%
@@ -100,7 +100,7 @@ fig.basemap(region=region, projection="M15c", frame=["wSnE", "af"])
 
 # -----------------------------------------------------------------------------
 # Download and plot elevation grid
-fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="oleron")
+fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="SCM/oleron")
 
 # -----------------------------------------------------------------------------
 # Plot plate boundaries
@@ -149,11 +149,11 @@ fig.text(
 
 # -----------------------------------------------------------------------------
 # Add colorbar for elevation
-fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_standard)
+fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Add length scale
-fig.basemap(map_scale=basemap_scale, box=box_standard)
+fig.basemap(map_scale=basemap_scale, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Inset map of study region
@@ -236,7 +236,7 @@ with fig.inset(position=pos_epi_inset):
             font="8p,black",
             fill="white@30",
             pen=f"0.5p,{color_sta}",
-            clearance=clearance_standard,
+            clearance=clearance_std,
         )
 
     # -----------------------------------------------------------------------------
@@ -262,7 +262,7 @@ with fig.inset(position=pos_epi_inset):
         font="9p,Helvetica,black",
         fill="white@30",
         pen=f"0.7p,{color_sta}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
     )
 
 # -----------------------------------------------------------------------------

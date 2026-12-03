@@ -97,7 +97,7 @@ for spacing in range(5, 21, 5):  # size of blocks in degrees
 # -----------------------------------------------------------------------------
     # Counts of splits within in each block
     # Creat colormap
-    gmt.makecpt(series=[0, 300, 10], cmap="nuuk", reverse=True)
+    gmt.makecpt(series=[0, 300, 10], cmap="SCM/nuuk", reverse=True)
 
     # Plot grid
     fig.grdimage(grid=grd_swsm_split_bin, region=region, cmap=True, nan_transparent=True)

@@ -26,7 +26,7 @@ import pygmt
 width_main = 15
 width_depth = 6
 
-box_standard = "+gwhite@30+p0.3p,gray30+r2p"
+box_std = "+gwhite@30+p0.3p,gray30+r2p"
 
 path_out = "02_out_figs"
 
@@ -104,7 +104,7 @@ pygmt.config(MAP_GRID_PEN_PRIMARY="0.01p,gray50")
 fig.basemap(region=region_main, projection=projection_main, frame=0)
 
 # Elevation
-pygmt.makecpt(cmap="oleron", series=[-8000, 2500])
+pygmt.makecpt(cmap="SCM/oleron", series=[-8000, 2500])
 fig.grdimage("@earth_relief_30s_g", region=region_main, cmap=True)
 with pygmt.config(FONT="16p"):
     fig.colorbar(
@@ -114,7 +114,7 @@ with pygmt.config(FONT="16p"):
 fig.coast(shorelines="1/0.1p,gray10", frame=["NsWe", "a2f0.5g1"])
 
 # Color-coding hypocenteral depth
-pygmt.makecpt(cmap="lajolla", series=[depth_min, depth_max])
+pygmt.makecpt(cmap="SCM/lajolla", series=[depth_min, depth_max])
 fig.plot(
     x=df_eqs.longitude,
     y=df_eqs.latitude,
@@ -141,7 +141,7 @@ args_dethplot = {
 }
 
 # Color-coding moment magnitude
-pygmt.makecpt(cmap="acton", series=[mag_min, mag_max], reverse=True)
+pygmt.makecpt(cmap="SCM/acton", series=[mag_min, mag_max], reverse=True)
 with pygmt.config(FONT="16p"):
     fig.colorbar(
         position="JRB+w6c/0.3c+h+o0.8c/5.5c", frame="a0.5f0.1+lmoment magnitude"

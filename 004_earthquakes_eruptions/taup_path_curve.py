@@ -132,7 +132,7 @@ def taup_path(
     # -------------------------------------------------------------------------
     # Plotting
     color_hl = "255/90/0"  # highlight -> orange
-    box_standard = "+gwhite+p0.1p,gray30+r2p"
+    box_std = "+gwhite+p0.1p,gray30+r2p"
 
     # Colors for seismological phases
     # Adjust and extend the dictionary for your needs in taup_path.py
@@ -394,7 +394,7 @@ def taup_path(
                 height_legend = 0.4 * len(phases)
                 fig_curve.legend(
                     position=f"JRT+jTL+o0.2/0c+w2c/{height_legend}c",
-                    box=box_standard,
+                    box=box_std,
                 )
 
     # -------------------------------------------------------------------------
@@ -410,7 +410,7 @@ def taup_path(
     # Add legend for phase names and travel times in travel path plot
     # Adjust width and height for your needs (+w)
     if legend_path == True:
-        fig_path.legend(position="jBC+jTC+o0c/0.5c+w8c/1c", box=box_standard)
+        fig_path.legend(position="jBC+jTC+o0c/0.5c+w8c/1c", box=box_std)
 
     # -------------------------------------------------------------------------
     # Plot source

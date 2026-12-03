@@ -142,9 +142,9 @@ color_llvp = "gray50"
 pattern_llvp = "p8+b+f"
 
 # box around map scale, legends, colorbars
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 # text
-clearance_standard = "0.1c+tO"
+clearance_std = "0.1c+tO"
 
 # -----------------------------------------------------------------------------
 # Set up dictionaries for recording stations
@@ -415,7 +415,7 @@ args_label = {
     "pen": f"0.8p,{color_hl}",
     "font": f"{font_size},Helvetica-Bold,{color_hl}",
     "fill": "white@30",
-    "clearance": clearance_standard,
+    "clearance": clearance_std,
 }
 # recording stations
 fig.text(text=text_sta, x=lon_sta, y=lat_sta, offset="0c/-0.6c", **args_label)
@@ -448,7 +448,7 @@ match status_pp:
 fig.legend(
     spec=f"{path_in}/legend_gmt_pp_{leg_file}_lmm.txt",
     position=legend_pos,
-    box=box_standard,
+    box=box_std,
 )
 
 # -----------------------------------------------------------------------------
