@@ -32,7 +32,7 @@ from pygmt.params import Box, Position
 # >>> Adjust for your needs <<<
 fig_name = "14_colombia_earthquake"  # Name of output figure
 dpi_png = 360  # Resolution of output PNG
-grid_res = "05m"  # Resolution of elevation grid
+grid_res = "30s"  # Resolution of elevation grid
 grid_reg = "g"  # Registration of elevation grid
 
 # -----------------------------------------------------------------------------
@@ -101,8 +101,9 @@ fig.basemap(region=region, projection="M12c", frame=["WsNe", True])
 
 # -----------------------------------------------------------------------------
 # Elevation grid
-pygmt.makecpt(cmap="SCM/oleron", series=[-4500, 5050], transparency=30)
-fig.grdimage("@earth_relief_30s", cmap=True, shading=True, transparency=30)
+cmap = "fes"
+pygmt.makecpt(cmap=f"SCM/{cmap}", series=[-4500, 5050], transparency=30)
+fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", cmap=True, shading=True, transparency=30)
 fig.colorbar(frame="x+lElevation / m", position="JBL+jML+w5.5c+o0c/-0.85c+h+ml")
 
 # -----------------------------------------------------------------------------
@@ -243,4 +244,4 @@ with fig.inset(position="jBR+w3c+o0.05c", clearance=0.1):
 
 # -----------------------------------------------------------------------------
 fig.show()
-fig.savefig(fname=f"{path_out}/{fig_name}.png", dpi=dpi_png)
+fig.savefig(fname=f"{path_out}/{fig_name}_{cmap}.png", dpi=dpi_png)
