@@ -175,7 +175,7 @@ for plane in planes:
     match plane:
         case "gufm1":  # CMB
             grd_gufm1_name = f"{path_in}/{file_gufm1}"
-            gmt.makecpt(cmap="SCM/SCM/vik", series=[-850000, 850000], reverse=True)
+            gmt.makecpt(cmap="SCM/vik", series=[-850000, 850000], reverse=True)
             fig.grdimage(grid=grd_gufm1_name, cmap=True, perspective=True)
             # When plotting the colorbar here the shorelines are plotted wrongly
             # probably because due to the effect of the position parameter on the
