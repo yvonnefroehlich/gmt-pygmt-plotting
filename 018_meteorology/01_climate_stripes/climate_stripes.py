@@ -31,8 +31,8 @@ path_in = "01_in_data"
 path_out = "02_out_figs"
 
 color_hl = "255/90/0"  # highlight -> orange
-box_standard = "+ggray95+p0.1p,gray30+r2p"
-clearance_standard = "0.1c+tO"
+box_std = "+ggray95+p0.1p,gray30+r2p"
+clearance_std = "0.1c+tO"
 
 
 # %%
@@ -68,7 +68,7 @@ fig.plot(data=df_sst[["Year", "J-D"]], fill="lightred@40", M="c+glightblue@40+y0
 # Marke reference year
 fig.vlines(x=1961, pen="1p,pink")
 
-pygmt.makecpt(cmap="acton", series=[0, 14, 1])  # avoid light colors
+pygmt.makecpt(cmap="SCM/acton", series=[0, 14, 1])  # avoid light colors
 
 for i_month, month in enumerate(months):
 
@@ -101,7 +101,7 @@ for i_month, month in enumerate(months):
     )
 
 with pygmt.config(FONT="8p"):
-    fig.legend(position="jBC+jBC+o0c/0.2c+w9c", box=box_standard)
+    fig.legend(position="jBC+jBC+o0c/0.2c+w9c", box=box_std)
 
 fig.show()
 fig_name = f"SST_{year_min}to{year_max}_curves"
@@ -139,7 +139,7 @@ for month in [
         no_clip=True,
     )
 
-    pygmt.makecpt(cmap="vik", series=[-dSST_lim, dSST_lim])
+    pygmt.makecpt(cmap="SCM/vik", series=[-dSST_lim, dSST_lim])
 
     for i_year, year in enumerate(range(year_min, year_max + 1)):
         diff_sst = float(df_sst[month][i_year])
@@ -181,7 +181,7 @@ for month in [
         frame=0,
     )
 
-    pygmt.makecpt(cmap="vik", series=[-dSST_lim, dSST_lim])
+    pygmt.makecpt(cmap="SCM/vik", series=[-dSST_lim, dSST_lim])
     fig.colorbar(frame=[True, "y+l@~D@~SST / K"])
 
     fig.text(
@@ -225,7 +225,7 @@ fig.basemap(
     frame=0,
 )
 
-pygmt.makecpt(cmap="vik", series=[-dSST_lim, dSST_lim])
+pygmt.makecpt(cmap="SCM/vik", series=[-dSST_lim, dSST_lim])
 
 for month in months:
 
@@ -253,7 +253,7 @@ for month in months:
         offset=(0.2, -0.2),
         fill="white@30",
         font=f"15p,1,{color_hl}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
         no_clip=True,
     )
 

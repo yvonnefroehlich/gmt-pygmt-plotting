@@ -80,7 +80,7 @@ color_sl = "gray70"
 color_llvp = "gray50"
 pattern_llvp = "p8+b+f"
 
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 
 # %%
@@ -136,7 +136,7 @@ fig.plot(x=5, y=37.5, style="e45/2c/1c", **args_xks)
 fig.text(x=5, y=37.5, text="LL2015", **args_text)
 
 with gmt.config(FONT="4.5p"):
-    fig.legend(box=box_standard, position="jTL+o-0.41c/-0.32c+w1.85c")
+    fig.legend(box=box_std, position="jTL+o-0.41c/-0.32c+w1.85c")
 
 # -----------------------------------------------------------------------------
 # Highlight regions with reduced shear wave velocity
@@ -201,7 +201,7 @@ fig.plot(fill=color_split, label="same pairs - both split", find="sameSKSSplit",
 fig.plot(fill=color_split, find="sameSKKSSplit", **args_same)
 
 with gmt.config(FONT="4.5p"):
-    fig.legend(box=box_standard, position="jTR+o-0.21c/-0.32c+w2c")
+    fig.legend(box=box_std, position="jTR+o-0.21c/-0.32c+w2c")
 
 # -----------------------------------------------------------------------------
 # Show and save figure

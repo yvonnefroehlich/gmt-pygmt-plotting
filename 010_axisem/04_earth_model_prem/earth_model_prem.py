@@ -46,7 +46,7 @@ color_hl = "255/90/0"  # highlight -> orange
 color_vel = "brown"
 color_density = "steelblue"
 
-box_standard = "+ggray@90+p0.1p,gray30+r2p"
+box_std = "+ggray@90+p0.1p,gray30+r2p"
 
 
 # %%
@@ -117,7 +117,7 @@ fig.plot(x=df_prem["v_s"], y=df_prem["depth"], pen=f"1.5p,dark{color_vel}", labe
 fig.plot(x=df_prem["density"], y=df_prem["depth"], pen=f"1.5p,{color_density}", label="@~r@~")
 
 # Add legend
-fig.legend(box=box_standard, position="jBL+o0.1c+w1.5c")
+fig.legend(box=box_std, position="jBL+o0.1c+w1.5c")
 
 # Save and show figure
 fig_name = f"prem_1s_velocity_density_{depth_min}to{depth_max}km"

@@ -142,7 +142,7 @@ cb_baz_pos = cb_pp_pos
 # Colors
 color_land = "gray80"
 color_water = "steelblue"
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_URG = "darkbrown"  # "sienna"
 color_sta = "255/215/0"  # recording stations -> GMT gold
 color_hl = "255/90/0"  # highlight -> orange | URG paper
@@ -157,10 +157,10 @@ leg_pp_pos = "JRB+jRB+w2.0c+o0.2c/3.0c"
 leg_dt_pos = "JRB+jRB+w2.8c+o0.2c/1.4c"
 
 # text
-clearance_standard = "0.1c+tO"
+clearance_std = "0.1c+tO"
 font_sta = f"9.5p,Helvetica-Bold,{color_hl}"
 
-box_standard = "+gwhite@30+p0.8p,black+r2p"
+box_std = "+gwhite@30+p0.8p,black+r2p"
 
 
 # %%
@@ -216,7 +216,7 @@ fig.text(
     offset="0.3/0.05",
     fill="white@30",
     pen=f"0.8p,{color_URG}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -243,13 +243,13 @@ fig.text(
     justify="TC",
     fill="white@30",
     pen=f"0.8p,{color_URG}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
 # Map frame and map scale
 with gmt.config(MAP_SCALE_HEIGHT="9p"):
-    fig.basemap(frame=["WSne", "a0.5f0.25"], map_scale=basemap_scale, box=box_standard)
+    fig.basemap(frame=["WSne", "a0.5f0.25"], map_scale=basemap_scale, box=box_std)
 
 
 # %%
@@ -283,7 +283,7 @@ for station in stations:
         fill="white@30",
         font=font_sta,
         pen=f"0.8p,{color_hl}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
     )
 
 # -----------------------------------------------------------------------------
@@ -392,15 +392,15 @@ args_label = {
     "pen": f"0.8p,{color_hl}",
     "font": f"9p,Helvetica-Bold,{color_hl}",
     "fill": "white@30",
-    "clearance": clearance_standard,
+    "clearance": clearance_std,
 }
 # depth
 fig.text(text="@@200 km", position="TR", offset="-3.4c/-0.25c", **args_label)
 
 # -----------------------------------------------------------------------------
 # Legends
-fig.legend(spec=f"{path_in}/{leg_pp_file}", position=leg_pp_pos, box=box_standard)
-fig.legend(spec=f"{path_in}/{leg_dt_file}", position=leg_dt_pos, box=box_standard)
+fig.legend(spec=f"{path_in}/{leg_pp_file}", position=leg_pp_pos, box=box_std)
+fig.legend(spec=f"{path_in}/{leg_dt_file}", position=leg_dt_pos, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Colorbars
@@ -409,7 +409,7 @@ with gmt.config(MAP_TICK_LENGTH_PRIMARY="2p", FONT="17p"):
     fig.colorbar(
         cmap=cmap_ele,
         position=cb_ele_pos,
-        box=box_standard,
+        box=box_std,
         frame="+lelevation / m",
     )
 
@@ -435,7 +435,7 @@ with gmt.config(MAP_TICK_LENGTH_PRIMARY="2p", FONT="17p"):
     if status_pp == "station" or (status_pp == "baz" and status_cw == True):
         pass
     else:
-        fig.colorbar(cmap=cmap_pp, frame=frame_pp, position=pos_pp, box=box_standard)
+        fig.colorbar(cmap=cmap_pp, frame=frame_pp, position=pos_pp, box=box_std)
 
 
  # %%
@@ -525,7 +525,7 @@ if status_pp == "baz" and status_cw == True:
             offset="0c/-0.6c",
             fill="white@30",
             pen=f"0.8p,{color_hl}",
-            clearance=clearance_standard,
+            clearance=clearance_std,
         )
 
 
@@ -559,7 +559,7 @@ else:
             text=["DE", "FR", "CH"],
             font="8p,black",
             fill="white@30",
-            clearance=clearance_standard,
+            clearance=clearance_std,
         )
 
         # Rectangle at study area

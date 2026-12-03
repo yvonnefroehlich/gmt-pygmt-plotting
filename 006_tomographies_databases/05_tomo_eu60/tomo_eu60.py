@@ -112,7 +112,7 @@ for quantity in quantities:
                 cb_pos = None
             case "strength":
                 gmt.config(COLOR_BACKGROUND="cyan", COLOR_FOREGROUND="orange1")
-                gmt.makecpt(series=[0, 4], cmap="navia", overrule_bg=True)
+                gmt.makecpt(series=[0, 4], cmap="SCM/navia", overrule_bg=True)
                 cb_afg = "a0.5f0.1"
                 cb_label = f"{quantity} / %"
                 cb_pos = "+o-1c/0.87c+h+ef0.4c"

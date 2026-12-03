@@ -77,9 +77,9 @@ for motion, cb_label, wsne in zip(
     ["plate East velocity", "plate North velocity", "plate speed"],
     ["WSne", "wSnE", "WSnE"],
 ):
-    pygmt.makecpt(cmap="vik", series=[-80, 80])
+    pygmt.makecpt(cmap="SCM/vik", series=[-80, 80])
     if motion == "speed_mmyr":
-        pygmt.makecpt(cmap="acton", series=[0, 80], reverse=True)
+        pygmt.makecpt(cmap="SCM/acton", series=[0, 80], reverse=True)
 
     fig.basemap(region="g", projection="N10c", frame=0)
 

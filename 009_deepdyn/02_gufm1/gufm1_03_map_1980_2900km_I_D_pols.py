@@ -83,7 +83,7 @@ contours_minor_step = 2
 contours_major_file = f"{path_in}/contours_major.txt"
 contours_minor_file = f"{path_in}/contours_minor.txt"
 
-gmt.makecpt(cmap="vik", series=[-z_lim, z_lim, 1])
+gmt.makecpt(cmap="SCM/vik", series=[-z_lim, z_lim, 1])
 
 fig.grdcontour(grid=grid_gufm1, levels=contours_major_step, D=contours_major_file)
 fig.grdcontour(grid=grid_gufm1, levels=contours_minor_step, D=contours_minor_file)

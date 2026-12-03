@@ -53,7 +53,7 @@ fig.basemap(region="d", projection="N10c", frame=["WsNE", "xa90f30", "ya30"])
 
 # -----------------------------------------------------------------------------
 # Plot gufm1 grid
-gmt.makecpt(cmap="vik", series=[-z_lim, z_lim, z_step], reverse=True)
+gmt.makecpt(cmap="SCM/vik", series=[-z_lim, z_lim, z_step], reverse=True)
 
 fig.grdimage(grid=f"{path_in}/gufm1_1980_2900km_Z.grd", cmap=True)
 

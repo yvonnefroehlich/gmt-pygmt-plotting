@@ -34,7 +34,7 @@ width = 12
 size = "0.225c"
 pen = "0.3p,gray10"
 color_hl = "255/90/0"  # highlight -> orange
-box_standard = "+ggray95@30+p0.1p,gray50+r1p"
+box_std = "+ggray95@30+p0.1p,gray50+r1p"
 args_leg = {"x":0 , "y":0, "pen":pen}
 
 color_axisem = "steelblue"
@@ -105,7 +105,7 @@ fig.plot(fill=color_axisem, style=f"{symbol_axisem}{size}", label="AxiSEM", **ar
 fig.plot(fill=color_specfem, style=f"{symbol_specfem}{size}", label="SPECFEM", **args_leg)
 fig.plot(fill=color_s362ani, style=f"{symbol_s362ani}{size}", label="AxiSEM3D s362ani", **args_leg)
 fig.plot(fill=color_s40rts, style=f"{symbol_s40rts}{size}", label="AxiSEM3D s40rts", **args_leg)
-fig.legend(position="jTL+w3.4c+o0.2c", box=box_standard)
+fig.legend(position="jTL+w3.4c+o0.2c", box=box_std)
 
 # Save and show figure
 fig.show()

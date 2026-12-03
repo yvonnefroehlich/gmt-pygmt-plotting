@@ -119,7 +119,7 @@ grd_surf = gmt.datasets.load_earth_relief(region=region_surf, resolution="30s") 
 fig_ele = gmt.Figure()
 fig_ele.basemap(projection="M12c", region=region_ele, frame=["WSne", "a1f0.5"])
 
-gmt.makecpt(cmap="oleron", series=[-1000, 2000])
+gmt.makecpt(cmap="SCM/oleron", series=[-1000, 2000])
 fig_ele.grdimage(grid=grd_ele, cmap=True, shading=True)
 fig_ele.colorbar(
     frame=["xa500f100+lelevation", "y+lm"],
@@ -153,7 +153,7 @@ fig_surf.basemap(
     perspective=[150, 20],
 )
 
-gmt.makecpt(cmap="oleron", series=[-1000, 800])
+gmt.makecpt(cmap="SCM/oleron", series=[-1000, 800])
 fig_surf.grdview(
     grid=grd_surf,
     cmap=True,

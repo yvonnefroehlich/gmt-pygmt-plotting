@@ -44,7 +44,7 @@ color_grb = "242/111/111"
 color_grc = "248/154/68"
 color_grd = "127/210/232"
 
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 
 fig = pygmt.Figure()
@@ -67,7 +67,7 @@ fig.plot(fill=color_grb, **args_leg, label="group B")
 fig.plot(fill=color_grc, **args_leg, label="group C")
 fig.plot(fill=color_grd, **args_leg, label="group D")
 with pygmt.config(FONT="8p"):
-    fig.legend(box=box_standard, position="jLB+o1.3c+w2c")
+    fig.legend(box=box_std, position="jLB+o1.3c+w2c")
 
 fig.show()
 # for ext in ["png"]: # "pdf", "eps"
