@@ -99,7 +99,7 @@ fig.basemap(region=region, projection=projection_main, frame=0)
 
 # -----------------------------------------------------------------------------
 # Download and plot elevation grid
-gmt.makecpt(cmap="oleron", series=[y_min, y_max])
+gmt.makecpt(cmap="SCM/oleron", series=[y_min, y_max])
 fig.grdimage(grid=grid, region=region, cmap=True)
 
 # -----------------------------------------------------------------------------

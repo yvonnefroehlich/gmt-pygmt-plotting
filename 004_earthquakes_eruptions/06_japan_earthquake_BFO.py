@@ -304,7 +304,7 @@ grid_topo = gmt.datasets.load_earth_relief(
     resolution="01m",
     registration="gridline",
 )
-fig.grdimage(grid_topo, cmap="oleron")
+fig.grdimage(grid_topo, cmap="SCM/oleron")
 fig.colorbar(frame=["x+lelevation", "y+lm"])
 
 # Inset map of study region
@@ -376,7 +376,7 @@ fig.basemap(region=region_jp, projection=proj_merca, frame=["wsNe", "af"])
 fig.coast(land=color_land, shorelines=f"1/0.01p,{color_sl}")
 
 gmt.makecpt(
-    cmap="acton",
+    cmap="SCM/acton",
     series=[data_eq_used_jp.depth.min(), data_eq_used_jp.depth.max()],
     reverse=True,
 )

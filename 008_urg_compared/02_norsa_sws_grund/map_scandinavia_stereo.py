@@ -312,7 +312,7 @@ if status_grid=="tectonic":
 
 # Download and plot elevation grid
 if status_grid == "elevation":
-    fig.grdimage(grid=f"@earth_relief_{grd_res}", region=region, cmap="oleron", shading=True)
+    fig.grdimage(grid=f"@earth_relief_{grd_res}", region=region, cmap="SCM/oleron", shading=True)
     with gmt.config(FONT="10p"):
         fig.colorbar(frame=["xa1000f100+lelevation", "y+lm"])
 
