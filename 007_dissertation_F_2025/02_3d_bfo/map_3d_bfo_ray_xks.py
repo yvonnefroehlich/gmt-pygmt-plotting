@@ -93,7 +93,7 @@ color_llpv = "gray10"
 color_llpv = "gray20"
 pattern_llpv = "p8+b+f"
 alpha_ele = 35
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 if ray_groups_str == "KN_KKN_KNN_KKNN":
     pen_pp = "0.01p,gray10"
@@ -175,7 +175,7 @@ for plane in planes:
     match plane:
         case "gufm1":  # CMB
             grd_gufm1_name = f"{path_in}/{file_gufm1}"
-            gmt.makecpt(cmap="vik", series=[-850000, 850000], reverse=True)
+            gmt.makecpt(cmap="SCM/vik", series=[-850000, 850000], reverse=True)
             fig.grdimage(grid=grd_gufm1_name, cmap=True, perspective=True)
             # When plotting the colorbar here the shorelines are plotted wrongly
             # probably because due to the effect of the position parameter on the
@@ -185,7 +185,7 @@ for plane in planes:
             fig.show()
         case "gypsum":  # lower most mantle
             grd_gypsum_name = f"{path_in}/{file_gypsum}"
-            gmt.makecpt(cmap="roma", series=[-2, 2])
+            gmt.makecpt(cmap="SCM/roma", series=[-2, 2])
             fig.grdimage(grid=grd_gypsum_name, cmap=True, perspective=True)
             # When plotting the colorbar here to code crashes
             # probably because due the effect of the position parameter on the
@@ -278,7 +278,7 @@ for plane in planes:
                 )
             fig.show()
         case "elevation":
-            gmt.makecpt(cmap="oleron", series=[-7100, 4500], transparency=alpha_ele)
+            gmt.makecpt(cmap="SCM/oleron", series=[-7100, 4500], transparency=alpha_ele)
             fig.grdimage(
                 grid="@earth_relief",
                 cmap=True,
@@ -461,7 +461,7 @@ if status_lgd == True:
             leg_width = 2.8  # centimeters
         else:
             leg_width = 3.2
-        fig.legend(box=box_standard, position=f"jCL+o0.2c/-1c+w{leg_width}c")
+        fig.legend(box=box_std, position=f"jCL+o0.2c/-1c+w{leg_width}c")
 
 # %%
 # -----------------------------------------------------------------------------

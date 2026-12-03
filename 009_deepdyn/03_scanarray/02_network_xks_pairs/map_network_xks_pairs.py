@@ -54,7 +54,7 @@ color_sta = "tan"  # recording station
 style_sta = "i0.17c"
 pen_sta = "0.1p,black"
 
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 # -----------------------------------------------------------------------------
 # Lambert projection
@@ -190,7 +190,7 @@ fig.plot(
 
 # Add legend
 with gmt.config(FONT="6p"):
-    fig.legend(position="jTL+o2.4c/0.4c+w1.8c", box=box_standard)
+    fig.legend(position="jTL+o2.4c/0.4c+w1.8c", box=box_std)
 
 # Label recording stations
 fig.text(

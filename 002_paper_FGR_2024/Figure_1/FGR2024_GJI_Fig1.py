@@ -125,10 +125,10 @@ cb_ele_pos = "JBL+jBL+o4.0c/0.65c+w4.5c/0.2c+h+ml"
 # scale
 basemap_scale = f"JLB+jLB+w50+c{(lon_max + lon_min) / 2}/{(lat_max + lat_min) / 2}+f+lkm+at+o0.45c/0.55c"
 
-box_standard = "+gwhite@30+p0.8p,black+r2p"
+box_std = "+gwhite@30+p0.8p,black+r2p"
 
 # text
-clearance_standard = "0.1c+tO"
+clearance_std = "0.1c+tO"
 font_sta = f"10p,Helvetica-Bold,{color_hl}"
 
 
@@ -195,7 +195,7 @@ fig.text(
     justify=True,  # read from file
     offset="0.2c",
     fill="white@30",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -208,7 +208,7 @@ fig.text(
     offset="0.3/0.05",
     fill="white@30",
     pen=f"0.8p,{color_URG}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -232,7 +232,7 @@ fig.text(
     fill="white@30",
     font=font_sta,
     pen=f"0.8p,{color_hl}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
@@ -259,13 +259,13 @@ fig.text(
     justify="TC",
     fill="white@30",
     pen=f"0.8p,{color_URG}",
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # -----------------------------------------------------------------------------
 # Map frame and map scale
 with gmt.config(MAP_SCALE_HEIGHT="9p"):
-    fig.basemap(frame=["WSNE", "a0.5f0.25"], map_scale=basemap_scale, box=box_standard)
+    fig.basemap(frame=["WSNE", "a0.5f0.25"], map_scale=basemap_scale, box=box_std)
 
 
 # %%
@@ -338,7 +338,7 @@ with fig.inset(position="jTL+w4.7c+o-0.2c/0.1c"):
         text=["DE", "FR"],
         font="8p,black",
         fill="white@30",
-        clearance=clearance_standard,
+        clearance=clearance_std,
     )
     # rectangle around study area
     fig.plot(
@@ -418,7 +418,7 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
         offset="0c/-0.6c",
         fill="white@30",
         pen=f"0.8p,{color_hl}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
         **center_coord,
     )
 
@@ -428,10 +428,10 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
 # Legends
 
 # main map
-fig.legend(spec=f"{path_in}/{leg_all_file}", position=leg_all_pos, box=box_standard)
+fig.legend(spec=f"{path_in}/{leg_all_file}", position=leg_all_pos, box=box_std)
 
 # moment magnitude
-fig.legend(spec=f"{path_in}/{leg_mag_file}", position=leg_mag_pos, box=box_standard)
+fig.legend(spec=f"{path_in}/{leg_mag_file}", position=leg_mag_pos, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Colorbars
@@ -440,7 +440,7 @@ with gmt.config(MAP_TICK_LENGTH_PRIMARY="2p", FONT="17p"):
     fig.colorbar(
         cmap=cmap_hypo,
         position=f"{cb_hd_pos}+ef0.15c",
-        box=box_standard,
+        box=box_std,
         frame="xa100f50+lhypocentral depth / km",
     )
 
@@ -448,7 +448,7 @@ with gmt.config(MAP_TICK_LENGTH_PRIMARY="2p", FONT="17p"):
     fig.colorbar(
         cmap=cmap_ele,
         position=f"{cb_ele_pos}+ef0.15c",
-        box=box_standard,
+        box=box_std,
         frame="+lelevation / m",
     )
 

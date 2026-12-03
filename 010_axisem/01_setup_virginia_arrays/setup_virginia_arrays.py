@@ -59,7 +59,7 @@ color_SA = "tomato"  # ScanArray
 color_USA = "FIREBRICK3"  # USArray
 colors_net = [color_AA, color_SA, color_USA]
 
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 
 # %%
@@ -114,7 +114,7 @@ for i_net, station_file in enumerate(
     )
 
 with gmt.config(FONT="7p"):
-    fig.legend(position="jRB+o0.1c+w1.3c", box=box_standard)
+    fig.legend(position="jRB+o0.1c+w1.3c", box=box_std)
 
 # -----------------------------------------------------------------------------
 # Plot concentric circles for epicentral distance

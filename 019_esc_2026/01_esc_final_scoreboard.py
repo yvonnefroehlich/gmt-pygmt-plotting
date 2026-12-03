@@ -78,7 +78,7 @@ fig.basemap(
     frame="wsne",
 )
 
-pygmt.makecpt(cmap="oslo", series=[0, max_points + 1, 1], reverse=True)
+pygmt.makecpt(cmap="SCM/oslo", series=[0, max_points + 1, 1], reverse=True)
 
 country_place = []
 country_sum = []

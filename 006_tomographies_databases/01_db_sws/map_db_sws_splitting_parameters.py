@@ -170,7 +170,7 @@ fig.coast(land=color_land, water=color_water, shorelines=f"1/0.05p,{color_sl}")
 fig.plot(data=f"{path_in}/{file_pb}", pen=f"0.2p,{color_pb}")
 
 gmt.makecpt(
-    cmap="batlow",
+    cmap="SCM/roma",
     series=[df_swsm_raw["year"].min(), df_swsm_raw["year"].max(), 1],
     reverse=True,
 )

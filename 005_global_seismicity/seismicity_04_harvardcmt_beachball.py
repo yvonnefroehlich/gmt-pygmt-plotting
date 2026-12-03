@@ -87,7 +87,7 @@ color_ssr = "purple"  # strike-slip right
 color_dsn = "orange"  # dip-slip normal
 color_dsr = "brown"  # dip-slip reverse
 
-clearance_standard = "0.1c+tO"
+clearance_std = "0.1c+tO"
 x_shift = 0.5
 y_shift = 1.3
 
@@ -264,7 +264,7 @@ for depth_min, depth_max in zip([0, 10, 20, 30, 50, 100], [10, 20, 30, 50, 100, 
                         offset=f"0c/-{epi_lim * size2dist / 2}c",
                         fill="white@30",
                         pen=f"0.3p,{color_hl}",
-                        clearance=clearance_standard,
+                        clearance=clearance_std,
                         no_clip=True,
                         **center_coord,
                     )
@@ -280,7 +280,7 @@ for depth_min, depth_max in zip([0, 10, 20, 30, 50, 100], [10, 20, 30, 50, 100, 
                         offset=f"0c/-{epi_lim * size2dist / 2}c",
                         fill="white@30",
                         pen="0.1p,black",
-                        clearance=clearance_standard,
+                        clearance=clearance_std,
                         no_clip=True,
                         **center_coord,
                     )
@@ -330,7 +330,7 @@ for depth_min, depth_max in zip([0, 10, 20, 30, 50, 100], [10, 20, 30, 50, 100, 
             offset="0c/0.4c",
             fill="white@30",
             pen=f"0.8p,{color_hl}",
-            clearance=clearance_standard,
+            clearance=clearance_std,
             font=f"8p,1,{color_hl}",
             **center_coord,
         )

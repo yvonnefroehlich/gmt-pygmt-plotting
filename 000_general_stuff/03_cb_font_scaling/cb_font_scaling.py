@@ -68,8 +68,8 @@ fig = pygmt.Figure()
 pygmt.config(FONT=font_size)
 fig.basemap(**args_bmap)
 
-fig.colorbar(cmap="navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}")
-fig.colorbar(cmap="navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}")
+fig.colorbar(cmap="SCM/navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}")
+fig.colorbar(cmap="SCM/navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}")
 
 # Right
 fig.shift_origin(xshift="6c")
@@ -78,10 +78,10 @@ with pygmt.config(FONT=font_size):
 
 font_scaling1 = scale_cb_font(cb1_length)
 with pygmt.config(FONT=f"{font_size / font_scaling1}"):
-    fig.colorbar(cmap="navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}")
+    fig.colorbar(cmap="SCM/navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}")
 font_scaling2 = scale_cb_font(cb2_length)
 with pygmt.config(FONT=f"{font_size / font_scaling2}"):
-    fig.colorbar(cmap="navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}")
+    fig.colorbar(cmap="SCM/navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}")
 
 fig.show()
 # fig.savefig(fname="cb_font_scaling_1a.png")
@@ -93,14 +93,14 @@ pygmt.config(FONT=font_size)
 
 # Left
 fig.basemap(**args_bmap)
-fig.colorbar(cmap="navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}")
-fig.colorbar(cmap="navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}")
+fig.colorbar(cmap="SCM/navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}")
+fig.colorbar(cmap="SCM/navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}")
 
 # Right
 fig.shift_origin(xshift="6c")
 fig.basemap(**args_bmap)
-fig.colorbar(cmap="navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}", no_font_scaling=True)
-fig.colorbar(cmap="navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}", no_font_scaling=True)
+fig.colorbar(cmap="SCM/navia", position=f"jTC+w{cb1_length}c+h", frame=f"x+l{cb1_label}", no_font_scaling=True)
+fig.colorbar(cmap="SCM/navia", position=f"jBC+w{cb2_length}c+h", frame=f"x+l{cb2_label}", no_font_scaling=True)
 
 fig.show()
 # fig.savefig(fname="cb_font_scaling_1b.png")

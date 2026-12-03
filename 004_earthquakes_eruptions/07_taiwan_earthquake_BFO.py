@@ -63,8 +63,8 @@ dict_color_phase = taup_color()
 # Standards
 font = "9p"
 pen_epi = "0.5p,black"
-box_standard = "+gwhite@30+p0.5p,gray30+r1.5p"
-clearance_standard = "0.1c/0.1c+tO"
+box_std = "+gwhite@30+p0.5p,gray30+r1.5p"
+clearance_std = "0.1c/0.1c+tO"
 
 # Recording station BFO
 lon_bfo = 8.33
@@ -301,7 +301,7 @@ grid_topo = gmt.datasets.load_earth_relief(
     resolution="01m",
     registration="gridline",
 )
-fig.grdimage(grid_topo, cmap="oleron")
+fig.grdimage(grid_topo, cmap="SCM/oleron")
 fig.colorbar(frame=["x+lelevation", "y+lm"])
 
 # Inset map of study region
@@ -374,7 +374,7 @@ fig.basemap(region=region_eq, projection=proj_merca, frame=["wsNe", "af"])
 fig.coast(land=color_land, shorelines=f"1/0.01p,{color_sl}")
 
 gmt.makecpt(
-    cmap="acton",
+    cmap="SCM/acton",
     series=[data_eq_used_jp.depth.min(), data_eq_used_jp.depth.max()],
     reverse=True,
 )
@@ -473,7 +473,7 @@ for epi_limit in [epi_min, epi_max]:
         font=font,
         fill="white@30",
         pen=f"0.5p,{color_sta}",
-        clearance=clearance_standard,
+        clearance=clearance_std,
     )
 
 # Plot epicenter
@@ -501,7 +501,7 @@ fig.text(
     font=font,
     fill="white@30",
     pen="1p," + color_sta,
-    clearance=clearance_standard,
+    clearance=clearance_std,
 )
 
 # Add info text
@@ -639,9 +639,9 @@ for time_window in ["eq", "phase"]:
                         offset="0.3c/-0.3c",
                         pen="0.5p,gray30",
                         fill="white@30",
-                        clearance=clearance_standard,
+                        clearance=clearance_std,
                     )
-        fig.legend(position="jTR+jTR+o0.1c+w1.5c", box=box_standard)
+        fig.legend(position="jTR+jTR+o0.1c+w1.5c", box=box_std)
 
         fig.shift_origin(yshift="-h-0.5c")
 

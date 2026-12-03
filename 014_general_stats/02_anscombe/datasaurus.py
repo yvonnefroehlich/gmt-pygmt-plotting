@@ -50,7 +50,7 @@ df_dino = pd.read_csv(f"{path_in}/datasaurus_data.csv", sep="\t",)
 fig = gmt.Figure()
 fig.basemap(projection="X8c/8c", region=[7, 115, -10, 110], frame="btrl+gtan@20")
 
-# gmt.makecpt(cmap="batlow", series=[min(df_dino["x"]), max(df_dino["x"])])
+# gmt.makecpt(cmap="SCM/batlow", series=[min(df_dino["x"]), max(df_dino["x"])])
 fig.plot(
     x=df_dino["x"],
     y=df_dino["y"],

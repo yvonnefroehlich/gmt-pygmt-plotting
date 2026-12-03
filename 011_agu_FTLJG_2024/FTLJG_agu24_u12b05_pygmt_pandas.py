@@ -46,7 +46,7 @@ fig = pygmt.Figure()
 fig.basemap(region=[131, 152, 33, 51], projection="M10c", frame=True)
 fig.coast(land="gray95", shorelines="gray50")
 
-pygmt.makecpt(cmap="navia", series=[0, 500], reverse=True)
+pygmt.makecpt(cmap="SCM/navia", series=[0, 500], reverse=True)
 fig.colorbar(frame=["xa100f50+lhypocentral depth", "y+lkm"], position="+ef0.2c")
 
 # Plot the epicenters as color- and size-coded circles based on depth or magnitude

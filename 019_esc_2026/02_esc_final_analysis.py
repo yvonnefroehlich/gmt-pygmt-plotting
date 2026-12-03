@@ -53,7 +53,7 @@ symbol_jury = "i0.25c"
 symbol_public = "t0.25c"
 symbol_diff = "s0.25c"
 
-box_standard = "+gwhite@30+p0.1p,gray30+r2p"
+box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 
 # %%
@@ -137,7 +137,7 @@ fig.text(
 )
 
 # Add legend
-fig.legend(position="jRM+o1c/0c+w2.7c", box=box_standard)
+fig.legend(position="jRM+o1c/0c+w2.7c", box=box_std)
 
 # for ext in ["png"]:  # , "pdf", "eps"]
 #     fig.savefig(fname=f"{fig_name}_points.{ext}")
@@ -322,7 +322,7 @@ fig.text(
 )
 
 # Add legend
-fig.legend(position="jLB+o2.85c/0.15c+w2.7c", box=box_standard)
+fig.legend(position="jLB+o2.85c/0.15c+w2.7c", box=box_std)
 
 # for ext in ["png"]:  # , "pdf", "eps"]
 #     fig.savefig(fname=f"{fig_name}_places.{ext}")

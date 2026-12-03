@@ -68,7 +68,7 @@ project_ortho = f"G{center_str}/?"
 color_water = "steelblue"
 color_land = "gray70"
 color_sl = "gray30"  # shorelines
-color_pb = "216.750/82.875/24.990"  # plate boundaries -> darkorange
+color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_nb = "black"  # national borders
 color_hl = "255/90/0"  # highlight -> orange
 pen_epi = "0.5p,black"
@@ -82,7 +82,7 @@ pos_study_inset = "jTL+w5c+o-1c"
 pos_cb_grid = "JRB+jRB+w5c/0.25c+h+ml+o0.7c+e"
 frame_cb_grid = "+lelevation / m"
 
-box_standard = "+gwhite@30+p0.5p,gray30+r0.1c"
+box_std = "+gwhite@30+p0.5p,gray30+r0.1c"
 
 
 # %%
@@ -96,7 +96,7 @@ fig.basemap(region=region, projection="M15c", frame=["wSnE", "a1f0.5"])
 
 # -----------------------------------------------------------------------------
 # Download and plot elevation grid
-fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="oleron")
+fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", region=region, cmap="SCM/oleron")
 
 # -----------------------------------------------------------------------------
 # Plot national borders
@@ -149,11 +149,11 @@ fig.text(
 
 # -----------------------------------------------------------------------------
 # Add colorbar for elevation
-fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_standard)
+fig.colorbar(position=pos_cb_grid, frame=frame_cb_grid, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Add length scale
-fig.basemap(map_scale=basemap_scale, box=box_standard)
+fig.basemap(map_scale=basemap_scale, box=box_std)
 
 # -----------------------------------------------------------------------------
 # Inset - study region
