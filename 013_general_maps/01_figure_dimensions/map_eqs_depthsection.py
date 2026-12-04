@@ -16,9 +16,9 @@
 # #############################################################################
 
 
-from packaging.version import Version
 import pandas as pd
 import pygmt
+from packaging.version import Version
 from pygmt.clib.session import __gmt_version__
 
 
