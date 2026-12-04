@@ -3,10 +3,11 @@
 # -----------------------------------------------------------------------------
 # History
 # - Created: 2025/06/07
+# - Updated: 2026/12/04 - Update mapproject for GMT 6.7.0
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
@@ -15,8 +16,10 @@
 # #############################################################################
 
 
+from packaging.version import Version
 import pandas as pd
 import pygmt
+from pygmt.clib.session import __gmt_version__
 
 
 # %%
@@ -29,6 +32,13 @@ width_depth = 6
 box_std = "+gwhite@30+p0.3p,gray30+r2p"
 
 path_out = "02_out_figs"
+
+# Output columns of mapproject depending on GMT version
+gmt_version = Version(__gmt_version__)
+if gmt_version <= Version("6.6.0"):
+    names = ["width", "height"]
+elif gmt_version >= Version("6.7.0"):
+    names = ["width", "height", "value"]
 
 
 # %%
@@ -68,7 +78,8 @@ with pygmt.clib.Session() as session:
             f"-J{projection_main}", f"-R{region_main}", "-W", f"->{file_dim_main}.txt"
         ],
     )
-map_dim_main = pd.read_csv(f"{file_dim_main}.txt", sep="\t", names=["width", "height"])
+
+map_dim_main = pd.read_csv(f"{file_dim_main}.txt", sep="\t", names=names)
 height_depth = map_dim_main["height"][0]
 
 # -----------------------------------------------------------------------------
@@ -85,7 +96,7 @@ with pygmt.clib.Session() as session:
         module="mapproject",
         args=[f"-J{projection_lat}", f"-R{region_lat}", "-W", f"->{file_dim_lat}.txt"],
     )
-map_dim_lat = pd.read_csv(f"{file_dim_lat}.txt", sep="\t", names=["width", "height"])
+map_dim_lat = pd.read_csv(f"{file_dim_lat}.txt", sep="\t", names=names)
 width_lat = map_dim_lat["width"][0]
 
 # Scale depth relative to latitude
@@ -105,7 +116,7 @@ fig.basemap(region=region_main, projection=projection_main, frame=0)
 
 # Elevation
 pygmt.makecpt(cmap="SCM/oleron", series=[-8000, 2500])
-fig.grdimage("@earth_relief_30s_g", region=region_main, cmap=True)
+fig.grdimage(grid="@earth_relief_01m_g", region=region_main, cmap=True)
 with pygmt.config(FONT="16p"):
     fig.colorbar(
         position="jRB+w6c/0.3c+h+o-6.8c/-2c", frame="xa2000f500+lelevation / m"
