@@ -6,11 +6,10 @@ studies using shear wave splitting. To prepare these maps and plots, [_PyGMT_](h
 [Python](https://www.python.org) wrapper for the [_Generic Mapping Tools_ (_GMT_)](https://www.generic-mapping-tools.org)
 is used.
 
-_Please note_:
-
-* Scripts are available up on acceptance of the related publication.
-* Updates regarding the new alias system and high-level methods will be made over time.
-* No AI tools or agents are used to develope these contents.
+>[!NOTE]
+> * Scripts are available up on acceptance of the related publication.
+> * Updates regarding the new alias system and high-level methods will be made over time.
+> * No AI tools or agents are used to develope these contents.
 
 
 ## Content
