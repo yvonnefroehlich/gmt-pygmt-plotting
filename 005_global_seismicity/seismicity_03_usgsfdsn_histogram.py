@@ -11,7 +11,7 @@
 # -----------------------------------------------------------------------------
 # Versions
 #   PyGMT 0.18.0 - 0.19.0 -> https://www.pygmt.org
-#   GMT 6.6.0 - 6.7.0 -> https://www.generic-mapping-tools.org
+#   GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
