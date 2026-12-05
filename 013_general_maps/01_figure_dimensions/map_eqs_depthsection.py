@@ -17,6 +17,7 @@
 # - GitHub: https://github.com/yvonnefroehlich/gmt-pygmt-plotting
 # #############################################################################
 
+import os
 
 import pandas as pd
 import pygmt
@@ -64,13 +65,13 @@ projection_main = f"M{width_main}c"
 # -> https://www.pygmt.org/dev/api/generated/pygmt.clib.Session.html
 # -----------------------------------------------------------------------------
 # Get height of main map
-file_dim_main = "map_hight_main"
+file_dim_main = "map_hight_main.txt"
 with pygmt.clib.Session() as session:
     session.call_module(
         module="mapproject",
-        args=[f"-J{projection_main}", f"-R{region_main}", "-Wh", f"->{file_dim_main}.txt"],
+        args=[f"-J{projection_main}", f"-R{region_main}", "-Wh", f"->{file_dim_main}"],
     )
-map_dim_main = pd.read_csv(f"{file_dim_main}.txt", names=["height"])
+map_dim_main = pd.read_csv(file_dim_main, names=["height"])
 height_depth = map_dim_main["height"][0]
 
 # -----------------------------------------------------------------------------
@@ -79,13 +80,13 @@ factor_depth = 10  # To keep values within in value range expected for longitude
 projection_lat = f"M{height_depth}c+dh"  # Give height instead of width
 region_lat = f"{depth_min / factor_depth}/{depth_max / factor_depth}/{lat_min}/{lat_max}"
 
-file_dim_lat = "map_width_lat"
+file_dim_lat = "map_width_lat.txt"
 with pygmt.clib.Session() as session:
    session.call_module(
         module="mapproject",
-        args=[f"-J{projection_lat}", f"-R{region_lat}", "-Ww", f"->{file_dim_lat}.txt"],
+        args=[f"-J{projection_lat}", f"-R{region_lat}", "-Ww", f"->{file_dim_lat}"],
     )
-map_dim_lat = pd.read_csv(f"{file_dim_lat}.txt", names=["width"])
+map_dim_lat = pd.read_csv(file_dim_lat, names=["width"])
 width_lat = map_dim_lat["width"][0]
 
 # Scale depth relative to latitude
@@ -181,3 +182,7 @@ fig_name = "map_eqs_depthsection"
 #     fig.savefig(fname=f"{path_out}/{fig_name}.{ext}")
 fig.show()
 print(fig_name)
+
+# Remove output files
+os.remove(file_dim_main)
+os.remove(file_dim_lat)
