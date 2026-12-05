@@ -238,7 +238,7 @@ with fig.inset(position="jBR+w3c+o0.05c", clearance=0.1):
         pen=f"1p,{color_hl}",
     )
     # Mark epicenter
-    fig.plot(x=lon_epi, y=lat_epi, style="a0.15c", fill=color_hl, pen="0.01p,black")
+    fig.plot(x=lon_epi, y=lat_epi, style="a0.17c", fill=color_hl, pen="0.01p,black")
 
     fig.basemap(frame="g30")
 
