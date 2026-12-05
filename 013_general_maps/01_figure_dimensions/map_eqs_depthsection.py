@@ -165,7 +165,7 @@ with fig.shift_origin(yshift=f"-{width_depth + 1}c"):
 
 # .............................................................................
 # Depth-latitude plot
-with fig.shift_origin(xshift="+w+1c"):
+with fig.shift_origin(xshift="w+1c"):
     fig.basemap(
         region=[depth_min, depth_max, lat_min, lat_max],
         projection=f"X{width_depth}c/{height_depth}c",
