@@ -184,7 +184,7 @@ fig.text(
 # Plate motion direction
 fig.plot(
     data=[[150.5, 35, 137, 0.6], [157.5, 40.5, 137, 0.6]],
-    style="0.3c+e+h0.1+a45",
+    style="v0.3c+e+h0.1+a45",
     pen=f"3p,{color_hl}",
     fill=color_hl,
 )
