@@ -11,7 +11,7 @@
 #                         https://github.com/GenericMappingTools/gmt/pull/8781
 # -----------------------------------------------------------------------------
 # Versions
-# - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
+# - PyGMT 0.16.0 - 0.19.0 -> https://www.pygmt.org
 # - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
