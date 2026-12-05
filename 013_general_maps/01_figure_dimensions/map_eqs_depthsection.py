@@ -68,7 +68,7 @@ projection_main = f"M{width_main}c"
 # -> https://www.pygmt.org/dev/api/generated/pygmt.clib.Session.html
 # -----------------------------------------------------------------------------
 # Get height of main map
-file_dim_main = "map_hight_main.txt"
+file_dim_main = "map_height_main.txt"
 with pygmt.clib.Session() as session:
     session.call_module(
         module="mapproject",
