@@ -4,7 +4,7 @@
 # History
 # - Created: 2025/06/07
 # - Updated: 2026/12/04 - Use -Wh and -Ww of mapproject to account for default
-#                         change between GMT 6.6.0 and 6.7.0; Isse report at
+#                         change between GMT 6.6.0 and 6.7.0; issue report at
 #                         https://github.com/GenericMappingTools/pygmt/issues/5029
 # -----------------------------------------------------------------------------
 # Versions
