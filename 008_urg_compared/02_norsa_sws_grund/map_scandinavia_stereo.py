@@ -1,7 +1,7 @@
 # #############################################################################
 # Map in PyGMT for ScanArray network
 # - showing good and fair SWSMs at NORSA by Michael Grund
-# - stereoplots re-generated with phase colormap by Yvonne Fröhlich
+# - stereoplots re-generated with cmocean/phase colormap by Yvonne Fröhlich
 # Note: Partly affected by a SplitLab bug, see https://doi.org/10.4401/ag-8781
 # -----------------------------------------------------------------------------
 # Usage of data provided along with
@@ -438,7 +438,7 @@ if status_area == "norsa":
             MAP_TICK_LENGTH_PRIMARY="3p",
             COLOR_NAN="white",
         ):
-            gmt.makecpt(cmap="phase", series=[-90, 90])
+            gmt.makecpt(cmap="cmocean/phase", series=[-90, 90])
             fig.colorbar(
                 cmap=True,
                 frame=["xa30f10+lapp. fast pol. dir. @~f@~@-a@- / N@.E"],
