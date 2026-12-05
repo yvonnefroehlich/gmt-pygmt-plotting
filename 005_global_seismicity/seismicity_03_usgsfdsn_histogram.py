@@ -131,7 +131,7 @@ fig.histogram(
 fig.text(text=f"{start_date} to {end_date}", offset="-0.6c/-0.5c", **args_text)
 fig.text(text=f"M@-w@- = {min_mag_w} to {max_mag_w}", offset="-0.6c/-1.2c", **args_text)
 
-# fig.shift_origin(xshift="w1.3c")
+# fig.shift_origin(xshift="w+1.3c")
 
 # fig.histogram(
 #     region=[6, 9.5, 0, 0],
