@@ -18,8 +18,6 @@
 
 import pandas as pd
 import pygmt
-from packaging.version import Version
-from pygmt.clib.session import __gmt_version__
 
 
 # %%
@@ -29,16 +27,10 @@ from pygmt.clib.session import __gmt_version__
 width_main = 15
 width_depth = 6
 
-box_std = "+gwhite@30+p0.3p,gray30+r2p"
-
 path_out = "02_out_figs"
 
-# Output columns of mapproject depending on GMT version
-gmt_version = Version(__gmt_version__)
-if gmt_version <= Version("6.6.0"):
-    names = ["width", "height"]
-elif gmt_version >= Version("6.7.0"):
-    names = ["width", "height", "value"]
+box_std = "+gwhite@30+p0.3p,gray30+r2p"
+cb_pos = "RB+w6c/0.3c+h"
 
 
 # %%
@@ -70,33 +62,28 @@ projection_main = f"M{width_main}c"
 # -> https://www.pygmt.org/dev/api/generated/pygmt.clib.Session.html
 # -----------------------------------------------------------------------------
 # Get height of main map
-file_dim_main = "map_dim_main"
+file_dim_main = "map_hight_main"
 with pygmt.clib.Session() as session:
     session.call_module(
         module="mapproject",
-        args=[
-            f"-J{projection_main}", f"-R{region_main}", "-W", f"->{file_dim_main}.txt"
-        ],
+        args=[f"-J{projection_main}", f"-R{region_main}", "-Wh", f"->{file_dim_main}.txt"],
     )
-
-map_dim_main = pd.read_csv(f"{file_dim_main}.txt", sep="\t", names=names)
+map_dim_main = pd.read_csv(f"{file_dim_main}.txt", names=["height"])
 height_depth = map_dim_main["height"][0]
 
 # -----------------------------------------------------------------------------
 # Get width of depth-latitude map
 factor_depth = 10  # To keep values within in value range expected for longitude
 projection_lat = f"M{height_depth}c+dh"  # Give height instead of width
-region_lat = (
-    f"{depth_min / factor_depth}/{depth_max / factor_depth}/{lat_min}/{lat_max}"
-)
+region_lat = f"{depth_min / factor_depth}/{depth_max / factor_depth}/{lat_min}/{lat_max}"
 
-file_dim_lat = "map_dim_lat"
+file_dim_lat = "map_width_lat"
 with pygmt.clib.Session() as session:
    session.call_module(
         module="mapproject",
-        args=[f"-J{projection_lat}", f"-R{region_lat}", "-W", f"->{file_dim_lat}.txt"],
+        args=[f"-J{projection_lat}", f"-R{region_lat}", "-Ww", f"->{file_dim_lat}.txt"],
     )
-map_dim_lat = pd.read_csv(f"{file_dim_lat}.txt", sep="\t", names=names)
+map_dim_lat = pd.read_csv(f"{file_dim_lat}.txt", names=["width"])
 width_lat = map_dim_lat["width"][0]
 
 # Scale depth relative to latitude
@@ -118,9 +105,7 @@ fig.basemap(region=region_main, projection=projection_main, frame=0)
 pygmt.makecpt(cmap="SCM/oleron", series=[-8000, 2500])
 fig.grdimage(grid="@earth_relief_01m_g", region=region_main, cmap=True)
 with pygmt.config(FONT="16p"):
-    fig.colorbar(
-        position="jRB+w6c/0.3c+h+o-6.8c/-2c", frame="xa2000f500+lelevation / m"
-    )
+    fig.colorbar(position=f"j{cb_pos}+o-6.8c/-2c", frame="xa2000f500+lelevation / m")
 
 fig.coast(shorelines="1/0.1p,gray10", frame=["NsWe", "a2f0.5g1"])
 
@@ -136,9 +121,7 @@ fig.plot(
     pen="0.5,gray10",
 )
 with pygmt.config(FONT="16p"):
-    fig.colorbar(
-        position="jRB+w6c/0.3c+h+o-6.8c/-4c", frame="xa100f50+lhypocentral depth / km"
-    )
+    fig.colorbar(position=f"j{cb_pos}+o-6.8c/-4c", frame="xa100f50+lhypocentral depth / km")
 
 # -----------------------------------------------------------------------------
 # Depth sections
@@ -154,9 +137,7 @@ args_dethplot = {
 # Color-coding moment magnitude
 pygmt.makecpt(cmap="SCM/acton", series=[mag_min, mag_max], reverse=True)
 with pygmt.config(FONT="16p"):
-    fig.colorbar(
-        position="JRB+w6c/0.3c+h+o0.8c/5.5c", frame="a0.5f0.1+lmoment magnitude"
-    )
+    fig.colorbar(position=f"J{cb_pos}+o0.8c/5.7c", frame="a0.5f0.1+lmoment magnitude")
 
 # .............................................................................
 # Longitude-depth plot
