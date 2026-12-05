@@ -4,8 +4,11 @@
 # History
 # - Created: 2025/06/07
 # - Updated: 2026/12/04 - Use -Wh and -Ww of mapproject to account for default
-#                         change between GMT 6.6.0 and 6.7.0; issue report at
+#                         change of -W between GMT 6.6.0 and 6.7.0
+#                         PyGMT issue at
 #                         https://github.com/GenericMappingTools/pygmt/issues/5029
+#                         GMT PR at
+#                         https://github.com/GenericMappingTools/gmt/pull/8781
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
