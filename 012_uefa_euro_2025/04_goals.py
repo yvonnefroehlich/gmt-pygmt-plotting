@@ -126,7 +126,7 @@ for i_day in range(3):
         if group == "D": frame_right = f"yf1+lmatch day {i_day + 1}"
         fig.basemap(region=region, projection=projection, frame=["wsnE", frame_right])
 
-        fig.shift_origin(xshift="+w0.5c")
+        fig.shift_origin(xshift="w0.5c")
 
     fig.shift_origin(xshift="-22c", yshift="-h-0.25c")
 
