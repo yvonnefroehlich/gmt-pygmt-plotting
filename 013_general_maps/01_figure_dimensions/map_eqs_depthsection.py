@@ -111,7 +111,7 @@ fig.basemap(region=region_main, projection=projection_main, frame=0)
 pygmt.makecpt(cmap="SCM/oleron", series=[-8000, 2500])
 fig.grdimage(grid="@earth_relief_01m_g", region=region_main, cmap=True)
 with pygmt.config(FONT="16p"):
-    fig.colorbar(position=f"j{cb_pos}+o-6.8c/-2.5c", frame="xa2000f500+lelevation / m")
+    fig.colorbar(position=f"j{cb_pos}+o-7c/-2.5c", frame="xa2000f500+lelevation / m")
 
 fig.coast(shorelines="1/0.1p,gray10", frame=["NsWe", "a2f0.5g1"])
 
@@ -127,7 +127,7 @@ fig.plot(
     pen="0.5,gray10",
 )
 with pygmt.config(FONT="16p"):
-    fig.colorbar(position=f"j{cb_pos}+o-6.8c/-4.4c", frame="xa100f50+lhypocentral depth / km")
+    fig.colorbar(position=f"j{cb_pos}+o-7c/-4.4c", frame="xa100f50+lhypocentral depth / km")
 
 # -----------------------------------------------------------------------------
 # Depth sections
@@ -143,7 +143,7 @@ args_dethplot = {
 # Color-coding moment magnitude
 pygmt.makecpt(cmap="SCM/acton", series=[mag_min, mag_max], reverse=True)
 with pygmt.config(FONT="16p"):
-    fig.colorbar(position=f"J{cb_pos}+o0.8c/6c", frame="a0.5f0.1+lmoment magnitude")
+    fig.colorbar(position=f"J{cb_pos}+o1c/6c", frame="a0.5f0.1+lmoment magnitude")
 
 # .............................................................................
 # Longitude-depth plot
