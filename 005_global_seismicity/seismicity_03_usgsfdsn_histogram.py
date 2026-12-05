@@ -7,10 +7,11 @@
 # History
 # - Created: 2025/07/23
 # - Updated: 2025/09/07 - Improve code style and comments
+# - Updated: 2026/12/06 - Update parameter "barwidth" to "bar_width"
 # -----------------------------------------------------------------------------
 # Versions
-#   PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-#   GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+#   PyGMT 0.18.0 - 0.19.0 -> https://www.pygmt.org
+#   GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
@@ -83,7 +84,7 @@ fig.histogram(
     annotate="+o2p+r+f7p",
     cumulative="r",  # reverse
     extreme="b",
-    barwidth="10+o10",
+    bar_width="10+o10",
 )
 
 # Highlight bars for hypocentral depth between 0 km and 25 km
