@@ -114,9 +114,10 @@ with pygmt.config(FONT="8p"):
     )
 
 # -----------------------------------------------------------------------------
-# Plate boundaries and plate names after Bird 2003
+# Plate boundaries
 fig.plot(data=f"{path_in}/{file_pb}", pen=f"1p,{color_pb},4_2")
 
+# Plate names
 plate_names = [
     "Cocos Plate",
     "Nazca Plate",
@@ -128,7 +129,6 @@ plate_names = [
 plate_lons = [-84, -80.5, -80.5, -73, -77, -76.7]
 plate_lats = [5.5, 4.2, 8.5, 2, 11.8, 2.7]
 plate_angles = [90, 50, 0, 50, 20, 50]
-
 fig.text(
     text=plate_names,
     x=plate_lons,
@@ -222,4 +222,6 @@ with fig.inset(position="jBR+w3c+o0.05c", clearance=0.1):
 
 # -----------------------------------------------------------------------------
 fig.show()
-fig.savefig(fname=f"{path_out}/{fig_name}_{cmap_ele}_{cmap_depth}.png", dpi=dpi_png)
+fig_name = f"{fig_name}_{cmap_ele}_{cmap_depth}"
+fig.savefig(fname=f"{path_out}/{fig_name}.png", dpi=dpi_png)
+print(fig_name)
