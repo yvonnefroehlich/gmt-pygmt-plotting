@@ -73,15 +73,8 @@ file_pb = "plate_boundaries_Bird_2003_MOD.txt"  # with specific segment headers
 
 # -----------------------------------------------------------------------------
 # Earthquake data from USGS FDSN service
-df_eq = pd.read_csv(
-    f"{path_in}/epi/catalog_usgsfdsn_20260101to20261231_mw3.5to10.csv", sep="\t"
-)
-for year in range(2016, 2026, 1):
-    df_eq_temp = pd.read_csv(
-        f"{path_in}/epi/catalog_usgsfdsn_{year}0101to{year}1231_mw3.5to10.csv", sep="\t"
-    )
-    frames = [df_eq, df_eq_temp]
-    df_eq = pd.concat(frames, ignore_index=True)
+file_eq_colombia = "catalog_usgsfdsn_20260101to20261231_mw3p5to10_colombia"
+df_eq = df_eq_temp = pd.read_csv(f"{path_in}/{file_eq_colombia}.csv", sep="\t")
 
 # Sort descending by magnitude to avoid overplotting
 df_eq = df_eq.sort_values(by=["mag"], ascending=False)
