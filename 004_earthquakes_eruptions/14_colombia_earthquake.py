@@ -1,10 +1,10 @@
 # #############################################################################
-# Colombia Earthquake on 2026/08/10 at 12:34:28 (UTC)
+# Colombia earthquake on 2026/08/10 at 12:34:28 (UTC)
 # https://earthquake.usgs.gov/earthquakes/eventpage/us6000tjl2/executive
 # -----------------------------------------------------------------------------
 # History
 # - Created: 2026/11/26
-# - Updated: 2026/12/01 - Prepare for GitHub
+# - Updated: 2026/12/06 - Prepare for GitHub
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.20.0 -> https://www.pygmt.org
@@ -17,7 +17,6 @@
 # #############################################################################
 
 
-import datetime
 import io
 
 import numpy as np
@@ -69,10 +68,10 @@ clearance_std = "0.1c+tO"
 # -----------------------------------------------------------------------------
 # Data
 # -----------------------------------------------------------------------------
-# Bird 2003 https://doi.org/10.1029/2001GC000252
+# Plate boundaries after Bird 2003 https://doi.org/10.1029/2001GC000252
 file_pb = "plate_boundaries_Bird_2003_MOD.txt"  # with specific segment headers
-# file_pb = "boundaries_Hasterok_2022.gmt"
 
+# -----------------------------------------------------------------------------
 # Earthquake data from USGS FDSN service
 df_eq = pd.read_csv(
     f"{path_in}/epi/catalog_usgsfdsn_20260101to20261231_mw3.5to10.csv", sep="\t"
@@ -87,9 +86,11 @@ for year in range(2016, 2026, 1):
 # Sort descending by magnitude to avoid overplotting
 df_eq = df_eq.sort_values(by=["mag"], ascending=False)
 
-# Epicenter
+# -----------------------------------------------------------------------------
+# Colombia earthquake
 lon_epi = -76.256
 lat_epi = 4.860
+fm_aki = {"strike": 226, "dip": 72, "rake": 33, "magnitude": 7.4, "depth": 116.1}
 
 
 # %%
@@ -101,8 +102,8 @@ fig.basemap(region=region, projection="M12c", frame=["WsNe", True])
 
 # -----------------------------------------------------------------------------
 # Elevation grid
-cmap = "fes"
-pygmt.makecpt(cmap=f"SCM/{cmap}", series=[-4500, 5050], transparency=30)
+cmap_ele = "fes"
+pygmt.makecpt(cmap=f"SCM/{cmap_ele}", series=[-4500, 5050], transparency=30)
 fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", cmap=True, shading=True, transparency=30)
 fig.colorbar(frame="x+lElevation / m", position="JBL+jML+w5.5c+o0c/-0.85c+h+ml")
 
@@ -148,37 +149,24 @@ fig.text(
 
 # -----------------------------------------------------------------------------
 # Epicenters
-
-# pygmt.makecpt(cmap="SCM/acton", series=[5, 8], reverse=True)
-pygmt.makecpt(cmap="SCM/lipari", series=[0, 250], reverse=True)
-# pygmt.makecpt(cmap="SCM/navia", series=[0, 250], reverse=True)
-# pygmt.makecpt(cmap="SCM/acton", series=[0, 250], reverse=True)
-# pygmt.makecpt(
-#     cmap="SCM/acton",
-#     series=[datetime.date(2016, 1, 1), datetime.date(2026, 12, 31)],
-# )
-
+cmap_depth = "lipari"
+pygmt.makecpt(cmap=f"SCM/{cmap_depth}", series=[0, 250], reverse=True)
 fig.plot(
     x=df_eq["longitude"],
     y=df_eq["latitude"],
     size=np.exp(df_eq["mag"] / 1.7) * 0.008,
-    # fill=df_eq["mag"],
     fill=df_eq["depth"],
-    # fill=df_eq["time"],
     style="cc",
     pen="0.4p,black",
     cmap=True,
 )
 fig.colorbar(
-    # frame="xa100f10+lmagnitude / km (events 2016 - 2026)",
     frame="xa100f10+lhypocentral depth / km (events 2016 - 2026)",
-    # frame="xa100f10+ldate (events 2016 - 2026)",
     position="JBR+jMR+w5.5c+o0c/-0.85c+h+ml",
 )
 
 # Legend
 mags = [4.0, 5.0, 6.0, 7.0, 7.5]
-# mags = [4, 5, 6, 7]
 mag_leg = io.StringIO(
     "\n".join(
         f"S 0.3 c {np.exp(mag / 1.7) * 0.008:.2f} white@50 0.6p 0.8 Mw {mag}"
@@ -190,14 +178,11 @@ with pygmt.config(FONT="7.5p,black"):
 
 # -----------------------------------------------------------------------------
 # Beachball
-focal_mechanism = {"strike": 226, "dip": 72, "rake": 33, "magnitude": 7.4}
-
 fig.meca(
-    spec=focal_mechanism,
+    spec=fm_aki,
     scale="1c",
     longitude=lon_epi,
     latitude=lat_epi,
-    depth=116,
     plot_longitude=-69.5,
     plot_latitude=7.8,
     offset="+p0.4p,black+sa0.4c",
@@ -244,4 +229,4 @@ with fig.inset(position="jBR+w3c+o0.05c", clearance=0.1):
 
 # -----------------------------------------------------------------------------
 fig.show()
-fig.savefig(fname=f"{path_out}/{fig_name}_{cmap}.png", dpi=dpi_png)
+fig.savefig(fname=f"{path_out}/{fig_name}_{cmap_ele}_{cmap_depth}.png", dpi=dpi_png)

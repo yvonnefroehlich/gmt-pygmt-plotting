@@ -145,6 +145,10 @@ df_events = pd.DataFrame(
     }
 )
 
+# Only events with separate map; index = id-1
+if add_list == False:
+    df_events = df_events[(df_events.index < 12) | (df_events.index == 13)]
+
 # -----------------------------------------------------------------------------
 # Colors
 color_sta = "255/215/0"
@@ -236,16 +240,16 @@ fig.plot(
     pen="0.1p,black",
 )
 
-
 # Plot landlides
-df_ls = df_events[df_events["event_type"] == "landslide"]
-fig.plot(
-    x=df_ls.lon,
-    y=df_ls.lat,
-    style=f"k{path_in}/landslide.def/0.4c",
-    fill=color_hl,
-    pen="0.1p,black",
-)
+if add_list == True:
+    df_ls = df_events[df_events["event_type"] == "landslide"]
+    fig.plot(
+        x=df_ls.lon,
+        y=df_ls.lat,
+        style=f"k{path_in}/landslide.def/0.4c",
+        fill=color_hl,
+        pen="0.1p,black",
+    )
 
 # -----------------------------------------------------------------------------
 # Plot recording station
