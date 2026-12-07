@@ -360,7 +360,7 @@ for i_day, day in enumerate(rrule(DAILY, dtstart=start_date_plot, until=end_date
             )
         fig_histo.basemap(frame=0)
 
-        fig_histo.shift_origin(xshift="+w+0.2c")
+        fig_histo.shift_origin(xshift="w+0.2c")
         if i_histo in [5, 11, 17, 23, 29]:
             fig_histo.shift_origin(yshift="-h-0.7c", xshift="-37.2c")
 
