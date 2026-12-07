@@ -240,7 +240,7 @@ fig.plot(
     pen="0.1p,black",
 )
 
-# Plot landlides
+# Plot landslides
 if add_list == True:
     df_ls = df_events[df_events["event_type"] == "landslide"]
     fig.plot(
