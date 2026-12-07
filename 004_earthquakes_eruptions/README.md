@@ -1,6 +1,6 @@
 # 004_earthquakes_eruptions
 
-_Recommended versions_: PyGMT 0.18.0, GMT 6.6.0
+_Recommended versions_: PyGMT 0.18.0 - 0.20.0, GMT 6.7.0
 
 | Code | Location | Magnitude | Depth / km | Date | Time (UTC) |
 | --- | --- | --- | --- | --- | --- |
@@ -17,6 +17,6 @@ _Recommended versions_: PyGMT 0.18.0, GMT 6.6.0
 | **[10_afghanistan_earthquake.py](../004_earthquakes_eruptions/10_afghanistan_earthquake.py)** | Afghanistan | Mw 6.0     | 8.0   | 2025/08/31         | 19:17:34     |
 | **[11_santorini_earthquakes.txt](../004_earthquakes_eruptions/11_santorini_earthquakes.md)**  | Santorini   | Mw < 5.5   | < 20  | 2025/01/27 - 03/03 | swarm        |
 | **[12_venezuela_earthquakes.py](../004_earthquakes_eruptions/12_venezuela_earthquakes.py)**   | Venezuela   | Mw 7.2     | 10.0  | 2026/01/24         | doublet: 22:04:34, 22:05:11 |
+| **[14_colombia_earthquake.py](../004_earthquakes_eruptions/14_colombia_earthquake.py)**       | Colombia    | Mw 7.4     | 116.1 | 2026/08/10         | 12:34:28     |
 
 ![](../_images/github_maps_readme_004events.png)
-
