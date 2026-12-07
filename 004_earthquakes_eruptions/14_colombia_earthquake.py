@@ -97,7 +97,12 @@ fig.basemap(region=region, projection="M12c", frame=["WsNe", True])
 # Elevation grid
 cmap_ele = "fes"
 pygmt.makecpt(cmap=f"SCM/{cmap_ele}", series=[-4500, 5050], transparency=30)
-fig.grdimage(grid=f"@earth_relief_{grid_res}_{grid_reg}", cmap=True, shading=True, transparency=30)
+fig.grdimage(
+    grid=f"@earth_relief_{grid_res}_{grid_reg}",
+    cmap=True,
+    shading=True,
+    transparency=30,
+)
 fig.colorbar(frame="x+lElevation / m", position="JBL+jML+w5.5c+o0c/-0.85c+h+ml")
 
 # -----------------------------------------------------------------------------
