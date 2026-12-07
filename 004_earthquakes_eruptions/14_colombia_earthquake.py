@@ -228,5 +228,5 @@ with fig.inset(position="jBR+w3c+o0.05c", clearance=0.1):
 # -----------------------------------------------------------------------------
 fig.show()
 fig_name = f"{fig_name}_{cmap_ele}_{cmap_depth}"
-fig.savefig(fname=f"{path_out}/{fig_name}.png", dpi=dpi_png)
+# fig.savefig(fname=f"{path_out}/{fig_name}.png", dpi=dpi_png)
 print(fig_name)
