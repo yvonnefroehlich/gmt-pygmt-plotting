@@ -184,14 +184,14 @@ fig.text(
 # Plate motion direction
 fig.plot(
     data=[[150.5, 35, 137, 0.6], [157.5, 40.5, 137, 0.6]],
-    style="0.3c+e+h0.1+a45",
+    style="v0.3c+e+h0.1+a45",
     pen=f"3p,{color_hl}",
     fill=color_hl,
 )
 
 # -----------------------------------------------------------------------------
 # profile plot elevation
-fig.shift_origin(yshift="+h+0.4c")
+fig.shift_origin(yshift="h+0.4c")
 
 lon0 = 180
 total_lon = lon_max - lon_min
@@ -240,7 +240,7 @@ for side in ["left", "right"]:
         case "left":
             fig.basemap(frame=["WNrs", "xa20f5g10", "yf500g1000+lelevation / meters"])
             fig.plot(x=[lon_eq, lon_eq], y=[y_min, y_max], pen=f"1p,{color_hl},4_2")
-            fig.shift_origin(xshift="+w")
+            fig.shift_origin(xshift="w")
         case "right":
             fig.basemap(frame=["ENrs", "xa20f5g10", "ya1000f500g1000"])
             fig.shift_origin(xshift=f"-{(lon0 - lon_min) * lon2width}c")

@@ -84,7 +84,7 @@ df_events = pd.DataFrame(
             "Santorini",
             "Venezuela",
             "Japan",
-            "Columbia",
+            "Colombia",
             "Indonesia",
             "Peru",
             "Nepal",
@@ -115,19 +115,19 @@ df_events = pd.DataFrame(
         "lon": [
             -17.84, -175.393, -79.611, 37.042, -8.391,
             136.91, 121.562, 95.92, 160.324, 70.734,
-            25.43, -68.53, 130.722, -76.242, 121.352,
+            25.43, -68.53, 130.722, -76.256, 121.352,
             -73.524, 85.515, -80.769, 177.149,
         ],
         "lat": [
             28.57, -20.545, -0.904, 37.166, 31.064,
             37.23, 23.819, 22.01, 52.512, 34.519,
-            36.42, 10.46, 32.682, 4.844, 8.310,
+            36.42, 10.46, 32.682, 4.860, 8.310,
             -14.641, 28.271, 7.587, 51.769,
         ],
         "depth": [
             "", " ", "19.0 km", "10-18 km", "26.0 km",
             "10.0 km", "34.8 km", "10.0 km", "21.5 km", "8.0 km",
-            "< 20 km", "10.0 km", "10.0 km", "110.3 km", "10.0 km",
+            "< 20 km", "10.0 km", "10.0 km", "116.1 km", "10.0 km",
             "99.0 km", " ", "12.6 km", "10.0 km",
         ],
         "magnitude": [
@@ -144,6 +144,10 @@ df_events = pd.DataFrame(
         ],
     }
 )
+
+# Only events with separate map; index = id-1
+if add_list == False:
+    df_events = df_events[(df_events.index < 12) | (df_events.index == 13)]
 
 # -----------------------------------------------------------------------------
 # Colors
@@ -236,16 +240,16 @@ fig.plot(
     pen="0.1p,black",
 )
 
-
-# Plot landlides
-df_ls = df_events[df_events["event_type"] == "landslide"]
-fig.plot(
-    x=df_ls.lon,
-    y=df_ls.lat,
-    style=f"k{path_in}/landslide.def/0.4c",
-    fill=color_hl,
-    pen="0.1p,black",
-)
+# Plot landslides
+if add_list == True:
+    df_ls = df_events[df_events["event_type"] == "landslide"]
+    fig.plot(
+        x=df_ls.lon,
+        y=df_ls.lat,
+        style=f"k{path_in}/landslide.def/0.4c",
+        fill=color_hl,
+        pen="0.1p,black",
+    )
 
 # -----------------------------------------------------------------------------
 # Plot recording station
