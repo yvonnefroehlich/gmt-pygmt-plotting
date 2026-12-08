@@ -453,7 +453,7 @@ fig.legend(
 )
 
 # -----------------------------------------------------------------------------
-fig.show()
+fig.show(method="external")
 fig_name = f"FGR2024_GJI_FigS22_{status_sta}_{status_pp}"
 # for ext in ["png"]: #, "pdf", "eps"]:
 #     fig.savefig(fname=f"{path_out}/{fig_name}.{ext}", dpi=png_dpi)

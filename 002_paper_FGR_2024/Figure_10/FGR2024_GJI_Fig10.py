@@ -40,14 +40,14 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Towns
-file_twons = f"{path_in}/rhein_towns.dat"
+file_twons = f"{path_in}/rhein_towns.txt"
 
 # Faults
-file_urg_normal = f"{path_in}/faults_URGnormal.geo"
-file_faults = f"{path_in}/faults_LLBB_TH_BLZ.geo"
+file_urg_normal = f"{path_in}/faults_URGnormal.txt"
+file_faults = f"{path_in}/faults_LLBB_TH_BLZ.txt"
 
 # Tectonic
-file_geo = f"{path_in}/rhein_geology_small.dat"
+file_geo = f"{path_in}/rhein_geology_small.txt"
 
 # Recording stations
 file_sta = f"{path_in}/stations_info.txt"

@@ -53,11 +53,11 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Faults
-file_urg_normal = f"{path_in}/faults_URGnormal.geo"
-file_faults = f"{path_in}/faults_LLBB_TH_BLZ.geo"
+file_urg_normal = f"{path_in}/faults_URGnormal.txt"
+file_faults = f"{path_in}/faults_LLBB_TH_BLZ.txt"
 
 # Tectonic
-file_geo = f"{path_in}/rhein_geology_large.dat"
+file_geo = f"{path_in}/rhein_geology_large.txt"
 
 # Plate boundaries after Bird 2003
 file_pb = f"{path_in}/plate_boundaries_Bird_2003.txt"

@@ -44,7 +44,7 @@ path_in = "01_in_data"
 path_out = "02_out_figs"
 dpi_png = 360
 font_label = "9p,Helvetica-Bold"
-rad_tot = 5.7  # radius
+radius_tot = 5.7  # radius
 
 # Plate boundaries; Bird 2003
 file_pb = "plate_boundaries_Bird_2003.txt"
@@ -103,7 +103,7 @@ gmt.makecpt(cmap=cmap_hypo_in, series=[0, hd_max])
 with fig.subplot(
     nrows=nrows_use,
     ncols=ncols_use,
-    subsize=(rad_tot, rad_tot),
+    subsize=(radius_tot, radius_tot),
     frame="lrtb",
     autolabel="(a)",
 ):
