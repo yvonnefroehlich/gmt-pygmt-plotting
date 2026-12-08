@@ -64,23 +64,23 @@ sta_all = ["BFO", "WLS", "STU", "ECH", "44", "07"]
 
 # -----------------------------------------------------------------------------
 # Kaiserstuhl Volcanic Complex (KVC)
-lon_KVC = 7.690556
-lat_KVC = 48.120833
+lon_kvc = 7.690556
+lat_kvc = 48.120833
 
 # Vogelsberg Volcanic Complex (VVC)
-lon_VVC = 9.242944
-lat_VVC = 50.533528
+lon_vvc = 9.242944
+lat_vvc = 50.533528
 
 # Recording station Stuttgart (STU)
-lon_STU = 9.194
-lat_STU = 48.771
+lon_stu = 9.194
+lat_stu = 48.771
 
 # -----------------------------------------------------------------------------
 # Colors
 color_land = "gray80"
 color_water = "steelblue"
 color_pb = "216.750/82.875/24.990"  # plate boundaries
-color_URG = "darkbrown"  # "sienna"
+color_urg = "darkbrown"  # "sienna"
 color_sta = "255/215/0"  # recording stations -> GMT gold
 color_hl = "255/90/0"  # highlight -> orange | URG paper
 color_rivers = "dodgerblue2"
@@ -102,8 +102,8 @@ proj_main = "M15c"
 proj_study = f"G{(lon_min + lon_max) / 2}/{(lat_min + lat_max) / 2}/?"
 
 # inset epicenters: azimuthal epicentral distance projection
-proj_epi = f"E{lon_STU}/{lat_STU}/170/?"
-center_epi = {"x": lon_STU, "y": lat_STU}
+proj_epi = f"E{lon_stu}/{lat_stu}/170/?"
+center_epi = {"x": lon_stu, "y": lat_stu}
 
 # -----------------------------------------------------------------------------
 # Legends, colorbar, scale
@@ -172,14 +172,14 @@ fig.coast(
 fig.plot(
     data=file_urg_normal,  # URG
     style="f0.25i/0.2c+l+f+o0.5c",  # normal fault
-    fill=color_URG,
-    pen=f"1.2p,{color_URG}",
+    fill=color_urg,
+    pen=f"1.2p,{color_urg}",
 )
 fig.plot(
     data=file_faults,  # LLBB, HT, BLZ
     style="f0.25i/0.15c+r+t+o.5c",  # trust fault
-    fill=color_URG,
-    pen=f"1.2p,{color_URG}",
+    fill=color_urg,
+    pen=f"1.2p,{color_urg}",
 )
 
 # -----------------------------------------------------------------------------
@@ -206,7 +206,7 @@ fig.text(
     justify=True,
     offset="0.3/0.05",
     fill="white@30",
-    pen=f"0.8p,{color_URG}",
+    pen=f"0.8p,{color_urg}",
     clearance=clearance_std,
 )
 
@@ -238,26 +238,26 @@ fig.text(
 # Volcanic Complexes
 # marker - self-defined symbol, read from file
 for lon, lat, size in zip(
-    [lon_KVC, lon_VVC], [lat_KVC, lat_VVC], [0.7, 1], strict=False
+    [lon_kvc, lon_vvc], [lat_kvc, lat_vvc], [0.7, 1], strict=False
 ):
     fig.plot(
         x=lon,
         y=lat,
         style=f"k{path_in}/volcano_sleeping.def/{size}c",
-        fill=color_URG,
+        fill=color_urg,
         pen="0.8p,black",
     )
 
 # label
 fig.text(
-    x=[lon_KVC, lon_VVC],
-    y=[lat_KVC, lat_VVC],
+    x=[lon_kvc, lon_vvc],
+    y=[lat_kvc, lat_vvc],
     text=["Kaiserstuhl VC", "Vogelsberg VC"],
     font="8p,Helvetica-Bold,black",
     offset="-0.7c/-0.7c",
     justify="TC",
     fill="white@30",
-    pen=f"0.8p,{color_URG}",
+    pen=f"0.8p,{color_urg}",
     clearance=clearance_std,
 )
 
