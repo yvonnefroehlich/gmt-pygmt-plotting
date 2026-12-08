@@ -1,5 +1,5 @@
 # #############################################################################
-# Ritter et al. (2022), J of Seismol: Figure S4 left
+# Ritter et al. (2022), J Seismol: Figure S4 left
 # Piercing points in the lowermost mantle related to SWSMs at BFO
 # -----------------------------------------------------------------------------
 # Ritter J R R, Fröhlich Y, Sanz-Alonso Y, Grund M (2022).
