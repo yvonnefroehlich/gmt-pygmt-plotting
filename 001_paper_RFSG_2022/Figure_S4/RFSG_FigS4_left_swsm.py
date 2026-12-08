@@ -31,7 +31,6 @@ import pygmt as gmt
 # -----------------------------------------------------------------------------
 # General stuff
 # -----------------------------------------------------------------------------
-myfontsize = "9p"
 dpi_png = 360  # resolution in dpi of output figure for PNG format
 
 # -----------------------------------------------------------------------------
@@ -223,7 +222,7 @@ fig.text(
     x=lon_bfo,
     y=49.020,
     text="BFO",
-    font=f"{myfontsize},Helvetica-Bold,{color_sta_label}",
+    font=f"9p,Helvetica-Bold,{color_sta_label}",
     offset="0c/0.3c",  # x/y
     fill="white@30",
     clearance="+tO",  # rounded edges of box
@@ -233,7 +232,7 @@ fig.text(
 fig.text(
     position="TC",  # Top Center
     text="@@2700 km",  # @@ outputs @ sign in GMT
-    font=f"{myfontsize},Helvetica-Bold,{color_sta_label}",
+    font=f"9p,Helvetica-Bold,{color_sta_label}",
     fill="white@30",
 )
 
