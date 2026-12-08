@@ -130,7 +130,7 @@ alpha_pp = "@30"
 incols_pp = [7, 8]
 
 # ray path
-alpha_ray = "@97"
+alpha_ray = 97
 color_ray_K_N = "black"
 color_ray_K_NN = "black"
 color_ray_KK_N = "black"
@@ -218,28 +218,28 @@ for sta in sta_all:
 
     # null
     try:
-        fig.plot(data=file_ray_K_N, pen=f"1p,{color_ray_K_N}{alpha_ray}")
+        fig.plot(data=file_ray_K_N, pen=f"1p,{color_ray_K_N}", transparency=alpha_ray)
     except:
         print(f"{dict_file[sta]} no ray K_N")
     try:
-        fig.plot(data=file_ray_KK_N, pen=f"1p,{color_ray_KK_N}{alpha_ray}")
+        fig.plot(data=file_ray_KK_N, pen=f"1p,{color_ray_KK_N}", transparency=alpha_ray)
     except:
         print(f"{dict_file[sta]} no ray KK_N")
     try:
-        fig.plot(data=file_ray_P_N, pen=f"1p,{color_ray_P_N}{alpha_ray}")
+        fig.plot(data=file_ray_P_N, pen=f"1p,{color_ray_P_N}", transparency=alpha_ray)
     except:
         print(f"{dict_file[sta]} no ray P_N")
     # non-null
     try:
-        fig.plot(data=file_ray_K_NN, pen=f"1p,{color_ray_K_NN}{alpha_ray}")
+        fig.plot(data=file_ray_K_NN, pen=f"1p,{color_ray_K_NN}", transparency=alpha_ray)
     except:
         print(f"{dict_file[sta]} no ray K_NN")
     try:
-        fig.plot(data=file_ray_KK_NN, pen=f"1p,{color_ray_KK_NN}{alpha_ray}")
+        fig.plot(data=file_ray_KK_NN, pen=f"1p,{color_ray_KK_NN}", transparency=alpha_ray)
     except:
         print(f"{dict_file[sta]} no ray KK_NN")
     try:
-        fig.plot(data=file_ray_P_NN, pen=f"1p,{color_ray_P_NN}{alpha_ray}")
+        fig.plot(data=file_ray_P_NN, pen=f"1p,{color_ray_P_NN}", transparency=alpha_ray)
     except:
         print(f"{dict_file[sta]} no ray P_NN")
 

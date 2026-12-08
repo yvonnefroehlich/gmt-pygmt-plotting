@@ -14,6 +14,8 @@
 # - Updated: 2025/08/13 - Adjust for GitHub
 # - Updated: 2025/08/18 - Add piercing point sketch
 # - Updated: 2025/08/25 - Add colorwheel for backazimuth colormap
+# - Updated: 2026/12/08 - Code improvements
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
@@ -38,7 +40,7 @@ import pygmt as gmt
 # Choose
 # -----------------------------------------------------------------------------
 # Color-coding used for the piercing points
-status_pp = "phi"  ## "station" | "phi" | "dt" | "si" | "baz"
+status_pp = "baz"  ## "station" | "phi" | "dt" | "si" | "baz"
 # Use colorwheel for colormap of backazimuth (status_pp = "baz")
 status_cw = True  ## True | False
 
@@ -451,16 +453,15 @@ if status_pp == "baz" and status_cw == True:
     lon_center = 8.330  # BFO
     lat_center = 48.331
 
-    with fig.inset(position= f"JLT+jLT+w{rad_tot}c+o0.1c"):
+    with fig.inset(position= f"JLT+jLT+w{rad_tot}c+o0.1c", clearance=0.01):
 
         # Azimuthal equidistant projection
         # - elon0/lat0[/horizon]/scale  OR
         #   Elon0/lat0[/horizon]/width
         # - horizon max. distance to the projection center
         #   i.e. the visible portion of the rest of the world map
-        #   in degrees <= 180¡ (default 180¡)
+        #   in degrees <= 180 deg (default 180 deg)
         fig.basemap(region="g", projection=f"E{lon_center}/{lat_center}/170/?", frame=0)
-
         # Land and water masses and shorelines
         fig.coast(
             area_thresh="50000",
@@ -469,6 +470,7 @@ if status_pp == "baz" and status_cw == True:
             water="white",
             shorelines="1/0.1p,darkgray"
         )
+        fig.basemap(frame=0)
 
 # -----------------------------------------------------------------------------
         # Colorwheel via eps file externally created
@@ -484,7 +486,7 @@ if status_pp == "baz" and status_cw == True:
         # Epicentral distance range used in this study
         for epi, y in zip([90, 150], [-29, -88]):  # degrees
             # circles
-            fig.plot(x=lon_center, y=lat_center, style=f"E-{epi * 2}+d", pen="1p,gray50,-")
+            fig.plot(x=lon_center, y=lat_center, style=f"E-{epi * 2}+d", pen="1p,gray50,4_2")
             # annotations
             fig.text(x=lon_center, y=y, text=f"{epi}@.", font="10p,black")
 
@@ -494,7 +496,8 @@ if status_pp == "baz" and status_cw == True:
         for file_rays in ["NN", "N"]:
             fig.plot(
                 data=f"{path_in}/BFO_rays_swsm_{file_rays}_goodfair.txt",
-                pen="0.2p,gray25@70",
+                pen="0.2p,gray25",
+                transparency=70,
             )
         # non-nulls
         fig.plot(

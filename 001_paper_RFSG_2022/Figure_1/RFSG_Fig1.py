@@ -15,6 +15,7 @@
 # - Original Jupyter notebook by Michael Grund
 #   https://github.com/michaelgrund/GMT-plotting/blob/main/010_paper_RFSG2022/RFSG_2022_Fig_01.ipynb
 # - Converted to Python script: 2026/03/19
+# - Updated: 2026/12/08 - Code improvements
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.18.0 -> https://www.pygmt.org

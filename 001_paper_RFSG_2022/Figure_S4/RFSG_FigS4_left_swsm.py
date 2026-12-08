@@ -13,6 +13,8 @@
 # - Original Jupyter notebook
 #   https://github.com/yvonnefroehlich/gmt-pygmt-plotting/blob/main/001_paper_RFSG_2022/Figure_S4/RFSG_FigS4_left_swsm.ipynb
 # - Converted to Python script: 2026/03/20
+# - Updated: 2026/12/08 - Code improvements
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.18.0 -> https://www.pygmt.org
@@ -58,7 +60,7 @@ alpha_pp = "@30"  # transparency in percentage (0 equals opaque)
 
 # -----------------------------------------------------------------------------
 # Ray paths
-alpha_ray = "@97"
+alpha_ray = 97
 color_ray_K_N = "black"
 color_ray_K_NN = "black"
 color_ray_KK_N = "black"
@@ -137,25 +139,29 @@ file_ray_KK_NN = f"{file_ray_same}KK_NN_goodfair.txt"
 # null, SKS
 fig.plot(
     data=file_ray_K_N,
-    pen=f"1p,{color_ray_K_N}{alpha_ray}",
+    pen=f"1p,{color_ray_K_N}",
+    transparency=alpha_ray,
     incols=incols_ray,  # order of input columns, zero-based indexing
 )
 # null, SKKS
 fig.plot(
     data=file_ray_KK_N,
-    pen=f"1p,{color_ray_KK_N}{alpha_ray}",
+    pen=f"1p,{color_ray_KK_N}",
+    transparency=alpha_ray,
     incols=incols_ray,
 )
 # spit, SKS
 fig.plot(
     data=file_ray_K_NN,
-    pen=f"1p,{color_ray_K_NN}{alpha_ray}",
+    pen=f"1p,{color_ray_K_NN}",
+    transparency=alpha_ray,
     incols=incols_ray,
 )
 # split, SKKS
 fig.plot(
     data=file_ray_KK_NN,
-    pen=f"1p,{color_ray_KK_NN}{alpha_ray}",
+    pen=f"1p,{color_ray_KK_NN}",
+    transparency=alpha_ray,
     incols=incols_ray,
 )
 
