@@ -24,6 +24,7 @@
 # History
 # - Created: 2025/02/09
 # - Updated: 2025/08/06 - Adjust code for GitHub
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
