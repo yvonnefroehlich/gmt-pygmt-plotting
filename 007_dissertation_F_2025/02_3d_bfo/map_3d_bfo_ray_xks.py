@@ -87,6 +87,7 @@ color_ray_KN = "lightred"
 color_ray_KNN = color_SKS
 color_ray_KKN = "lightorange"
 color_ray_KKNN = color_SKKS
+alpha_ray = 0
 
 pen_pp = "0.3p,gray10"
 color_llpv = "gray10"
@@ -96,11 +97,12 @@ alpha_ele = 35
 box_std = "+gwhite@30+p0.1p,gray30+r2p"
 
 if ray_groups_str == "KN_KKN_KNN_KKNN":
+    color_ray_KN = color_SKS
+    color_ray_KNN = color_SKS
+    color_ray_KKN = color_SKKS
+    color_ray_KKNN = color_SKKS
+    alpha_ray = 40
     pen_pp = "0.01p,gray10"
-    color_ray_KN = f"{color_SKS}@40"
-    color_ray_KNN = f"{color_SKS}@40"
-    color_ray_KKN = f"{color_SKKS}@40"
-    color_ray_KKNN = f"{color_SKKS}@40"
 
 # color_SKS = "0/0/238"  # GMT blue2
 # color_SKKS = "green2"  # GMT green2
@@ -273,14 +275,14 @@ for plane in planes:
                 fig.plot(
                     data=f"{path_in}/03_pp410km/BFO_pp410km_{pierce_group}_goodfair.txt",
                     style="c0.07c",
-                    fill=color_pp410,
+                    fill=f"{color_pp410}@{alpha_ray}",
                     perspective=True,
                 )
             fig.show()
         case "elevation":
             gmt.makecpt(cmap="SCM/oleron", series=[-7100, 4500], transparency=alpha_ele)
             fig.grdimage(
-                grid="@earth_relief",
+                grid="@earth_relief_10m",
                 cmap=True,
                 transparency=alpha_ele,
                 perspective=True,
@@ -331,14 +333,18 @@ for plane in planes:
         # Account for elevation angle and plot vertical frame only once
         if plane == "gypsum":
             with gmt.config(MAP_FRAME_PEN="0.8p,black"):
-                fig.plot3d(
+                fig.basemap(
                     region=region3d,
                     frame=["wsneZ4", "za500f100+ldepth / km"],
                     zsize=f"-{y_gypsum + y_uppmantle}c",
+                    perspective=True,
+                )
+                fig.plot3d(
                     x=[lon_BFO, lon_BFO],
                     y=[lat_BFO, lat_BFO],
                     z=[0, -50],  # Manually adjusted
                     pen=f"0.15p,{color_ray_KNN}",
+                    transparency=alpha_ray,
                     perspective=True,
                 )
         # Plot recording station
@@ -390,6 +396,7 @@ for plane in planes:
                         region=region3d,
                         data=df_ray_temp5,
                         pen=f"0.3p,{color_ray}",
+                        transparency=alpha_ray,
                         no_clip=True,
                         perspective=True,
                     )
@@ -448,8 +455,6 @@ elif ray_groups_str =="KNN_KKNN":
     fig.plot(pen=f"1p,{color_ray_KKNN}", label="ray SKKS split", **args_leg_ray)
 
 elif ray_groups_str == "KN_KKN_KNN_KKNN":
-    color_ray_KNN = color_SKS  # no semi-transparency in legend
-    color_ray_KKNN = color_SKKS
     fig.plot(fill=color_SKS, pen=pen_pp, label="pierce @@2700 km SKS", **args_leg_pp)
     fig.plot(fill=color_SKKS, pen=pen_pp, label="pierce @@2700 km SKKS", **args_leg_pp)
     fig.plot(pen=f"1p,{color_ray_KNN}", label="ray SKS", **args_leg_ray)
