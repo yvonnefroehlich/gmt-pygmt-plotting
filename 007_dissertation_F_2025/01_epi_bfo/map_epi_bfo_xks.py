@@ -83,6 +83,8 @@ color_epi = "steelblue"
 color_SKS = "205/0/0"  # -> red
 color_SKKS = "238/118/0"  # -> orange
 
+pen_ray = "0.15p,black"
+alpha_ray = 80
 box_std = "+gwhite@30+p0.8p,gray50+r2p"
 clearance_std = "0.1c/0.1c+tO"
 
@@ -127,8 +129,6 @@ if proj == "epi":
 
 # -----------------------------------------------------------------------------
 # Plot rays
-pen_ray = "0.15p,black"
-alpha_ray = 80
 for i_eq in range(len(df_split)):
     fig.plot(
         x=[df_split["lon_in_degE"][i_eq], lon_center],
