@@ -12,10 +12,11 @@
 # History
 # - Created: -
 # - Updated: 2025/08/13 - Adjust for GitHub
+# - Updated: 2026/12/08 - Code improvements
 # -----------------------------------------------------------------------------
 # Versions
-# - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+# - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
+# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
@@ -43,17 +44,12 @@ path_in = "01_in_data"
 path_out = "02_out_figs"
 dpi_png = 360
 font_label = "9p,Helvetica-Bold"
-rad_tot = 5.7  # radius
+radius_tot = 5.7  # radius
 
-# Recording stations
-file_sta_in = "stations_info.txt"
 # Plate boundaries; Bird 2003
-file_plate_in = "plate_boundaries_Bird_2003.txt"
+file_pb = "plate_boundaries_Bird_2003.txt"
 # Legend for moment magnitude
 leg_mag_file = "legend_gmt_magitude.txt"
-
-# Recording stations
-sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 # -----------------------------------------------------------------------------
 # Colors
@@ -84,14 +80,16 @@ dict_net = {}
 dict_lat = {}
 dict_lon = {}
 
-station_file = open(f"{path_in}/{file_sta_in}")
-lines = station_file.readlines()
+file_sta = open(f"{path_in}/stations_info.txt")
+lines = file_sta.readlines()
 for line in lines[1:]:  # skip header line(s)
     (net, key, lon, lat) = line.split()
     dict_net[key] = net
     dict_lon[key] = float(lon)
     dict_lat[key] = float(lat)
-station_file.close()
+file_sta.close()
+
+sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 
 # %%
@@ -105,16 +103,16 @@ gmt.makecpt(cmap=cmap_hypo_in, series=[0, hd_max])
 with fig.subplot(
     nrows=nrows_use,
     ncols=ncols_use,
-    subsize=(rad_tot, rad_tot),
+    subsize=(radius_tot, radius_tot),
     frame="lrtb",
     autolabel="(a)",
 ):
 # -----------------------------------------------------------------------------
     for i_sta, sta in enumerate(sta_all):
-        center_coord = {"x": dict_lon[sta], "y": dict_lat[sta]}
+        center_epi = {"x": dict_lon[sta], "y": dict_lat[sta]}
 
-        file_epi_in = f"{path_in}/{sta}_epi_swsm_all.txt"
-        df_epi_raw = pd.read_csv(file_epi_in, delimiter="\t", header=1)
+        file_epi = f"{path_in}/{sta}_epi_swsm_all.txt"
+        df_epi_raw = pd.read_csv(file_epi, delimiter="\t", header=1)
         df_epi = df_epi_raw
         df_epi.moment_magnitude = np.exp(df_epi_raw.moment_magnitude / 1.7) * 0.0035
 
@@ -139,19 +137,15 @@ with fig.subplot(
             )
 
             # Plot plate boundaries
-            fig.plot(data=f"{path_in}/{file_plate_in}", pen=f"0.5p,{color_pb}")
+            fig.plot(data=f"{path_in}/{file_pb}", pen=f"0.5p,{color_pb}")
 
 # -----------------------------------------------------------------------------
             # Highlighte epicentral distance range used in this study
             for epi_dist, y in zip([90, 150], [-28, -88], strict=False):
                 # Plot circles
-                fig.plot(
-                    style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_coord
-                )
+                fig.plot(style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_epi)
                 # Add label for annotations limits of epicentral distance range
-                fig.text(
-                    x=center_coord["x"], y=y, text=f"{epi_dist}@.", font="9p,black"
-                )
+                fig.text(x=center_epi["x"], y=y, text=f"{epi_dist}@.", font="9p,black")
 
 # -----------------------------------------------------------------------------
             # Plot epicenters
@@ -168,7 +162,7 @@ with fig.subplot(
 # -----------------------------------------------------------------------------
             # Plot recording station
             # marker
-            fig.plot(style="i0.4", fill=color_sta, pen="0.6p,black", **center_coord)
+            fig.plot(style="i0.4", fill=color_sta, pen="0.6p,black", **center_epi)
             # label
             fig.text(
                 text=sta,
@@ -177,7 +171,7 @@ with fig.subplot(
                 fill="white@30",
                 pen=f"0.8p,{color_hl}",
                 clearance=clearance_std,
-                **center_coord,
+                **center_epi,
             )
 
 # -----------------------------------------------------------------------------
