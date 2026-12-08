@@ -47,9 +47,9 @@ font_label = "9p,Helvetica-Bold"
 rad_tot = 5.7  # radius
 
 # Recording stations
-file_sta_in = "stations_info.txt"
+file_sta = "stations_info.txt"
 # Plate boundaries; Bird 2003
-file_pb_in = "plate_boundaries_Bird_2003.txt"
+file_pb = "plate_boundaries_Bird_2003.txt"
 # Legend for moment magnitude
 leg_mag_file = "legend_gmt_magitude.txt"
 
@@ -85,7 +85,7 @@ dict_net = {}
 dict_lat = {}
 dict_lon = {}
 
-station_file = open(f"{path_in}/{file_sta_in}")
+station_file = open(f"{path_in}/{file_sta}")
 lines = station_file.readlines()
 for line in lines[1:]:  # skip header line(s)
     (net, key, lon, lat) = line.split()
@@ -112,10 +112,10 @@ with fig.subplot(
 ):
 # -----------------------------------------------------------------------------
     for i_sta, sta in enumerate(sta_all):
-        center_coord = {"x": dict_lon[sta], "y": dict_lat[sta]}
+        center_epi = {"x": dict_lon[sta], "y": dict_lat[sta]}
 
-        file_epi_in = f"{path_in}/{sta}_epi_swsm_all.txt"
-        df_epi_raw = pd.read_csv(file_epi_in, delimiter="\t", header=1)
+        file_epi = f"{path_in}/{sta}_epi_swsm_all.txt"
+        df_epi_raw = pd.read_csv(file_epi, delimiter="\t", header=1)
         df_epi = df_epi_raw
         df_epi.moment_magnitude = np.exp(df_epi_raw.moment_magnitude / 1.7) * 0.0035
 
@@ -140,19 +140,15 @@ with fig.subplot(
             )
 
             # Plot plate boundaries
-            fig.plot(data=f"{path_in}/{file_pb_in}", pen=f"0.5p,{color_pb}")
+            fig.plot(data=f"{path_in}/{file_pb}", pen=f"0.5p,{color_pb}")
 
 # -----------------------------------------------------------------------------
             # Highlighte epicentral distance range used in this study
             for epi_dist, y in zip([90, 150], [-28, -88], strict=False):
                 # Plot circles
-                fig.plot(
-                    style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_coord
-                )
+                fig.plot(style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_epi)
                 # Add label for annotations limits of epicentral distance range
-                fig.text(
-                    x=center_coord["x"], y=y, text=f"{epi_dist}@.", font="9p,black"
-                )
+                fig.text(x=center_epi["x"], y=y, text=f"{epi_dist}@.", font="9p,black")
 
 # -----------------------------------------------------------------------------
             # Plot epicenters
@@ -169,7 +165,7 @@ with fig.subplot(
 # -----------------------------------------------------------------------------
             # Plot recording station
             # marker
-            fig.plot(style="i0.4", fill=color_sta, pen="0.6p,black", **center_coord)
+            fig.plot(style="i0.4", fill=color_sta, pen="0.6p,black", **center_epi)
             # label
             fig.text(
                 text=sta,
@@ -178,7 +174,7 @@ with fig.subplot(
                 fill="white@30",
                 pen=f"0.8p,{color_hl}",
                 clearance=clearance_std,
-                **center_coord,
+                **center_epi,
             )
 
 # -----------------------------------------------------------------------------

@@ -37,7 +37,7 @@ import pygmt as gmt
 # -----------------------------------------------------------------------------
 # Choose
 # -----------------------------------------------------------------------------
-status_station = "URG"  ## "BFO" | "URG" | "URGwithBFO"
+status_sta = "URG"  ## "BFO" | "URG" | "URGwithBFO"
 status_pp = "si"  ## "phase" | "phi" | "dt" | "si" | "baz"
 
 
@@ -163,23 +163,23 @@ for line in lines[4:]:  # skip header line(s)
     dict_file[key] = key
 sta_file.close()
 
-match status_station:
+match status_sta:
     case "URG":
-        stations = ["WLS", "STU", "ECH", "TMO44", "TMO07"]
+        sta_all = ["WLS", "STU", "ECH", "TMO44", "TMO07"]
         lon_sta = dict_lon["BFO"]
         lat_sta = dict_lat["TMO07"]
-        text_sta = status_station
+        text_sta = status_sta
     case "URGwithBFO":
-        stations = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
+        sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
         lon_sta = dict_lon["BFO"]
         lat_sta = dict_lat["TMO07"]
         text_sta = "URG & BFO"
     case _:
-        stations = [status_station]
-        lon_sta = dict_lon[status_station]
-        lat_sta = dict_lat[status_station]
-        text_sta = status_station
-
+        sta_all = [status_sta]
+        lon_sta = dict_lon[status_sta]
+        lat_sta = dict_lat[status_sta]
+        text_sta = status_sta
+    
 
 # %%
 # -----------------------------------------------------------------------------
@@ -207,8 +207,8 @@ for i_model in range(2, 9, 1):
 
 # -----------------------------------------------------------------------------
 # Plot ray paths (epicenter to station)
-for station in stations:
-    file_ray_same = f"{path_in}/rays/{dict_file[station]}_rays_swsm_"
+for sta in sta_all:
+    file_ray_same = f"{path_in}/rays/{dict_file[sta]}_rays_swsm_"
     file_ray_K_N = f"{file_ray_same}K_N_goodfair.txt"
     file_ray_K_NN = f"{file_ray_same}K_NN_goodfair.txt"
     file_ray_KK_N = f"{file_ray_same}KK_N_goodfair.txt"
@@ -220,35 +220,35 @@ for station in stations:
     try:
         fig.plot(data=file_ray_K_N, pen=f"1p,{color_ray_K_N}{alpha_ray}")
     except:
-        print(f"{dict_file[station]} no ray K_N")
+        print(f"{dict_file[sta]} no ray K_N")
     try:
         fig.plot(data=file_ray_KK_N, pen=f"1p,{color_ray_KK_N}{alpha_ray}")
     except:
-        print(f"{dict_file[station]} no ray KK_N")
+        print(f"{dict_file[sta]} no ray KK_N")
     try:
         fig.plot(data=file_ray_P_N, pen=f"1p,{color_ray_P_N}{alpha_ray}")
     except:
-        print(f"{dict_file[station]} no ray P_N")
+        print(f"{dict_file[sta]} no ray P_N")
     # non-null
     try:
         fig.plot(data=file_ray_K_NN, pen=f"1p,{color_ray_K_NN}{alpha_ray}")
     except:
-        print(f"{dict_file[station]} no ray K_NN")
+        print(f"{dict_file[sta]} no ray K_NN")
     try:
         fig.plot(data=file_ray_KK_NN, pen=f"1p,{color_ray_KK_NN}{alpha_ray}")
     except:
-        print(f"{dict_file[station]} no ray KK_NN")
+        print(f"{dict_file[sta]} no ray KK_NN")
     try:
         fig.plot(data=file_ray_P_NN, pen=f"1p,{color_ray_P_NN}{alpha_ray}")
     except:
-        print(f"{dict_file[station]} no ray P_NN")
+        print(f"{dict_file[sta]} no ray P_NN")
 
 # -----------------------------------------------------------------------------
 # Plot piercing points (iasp91)
 # >> separate loops for ray paths and piercing points
 # being ALL rays below ALL piercing points <<<
-for station in stations:
-    data_pp_same = f"{path_in}/pps/{dict_file[station]}_pp2700km_"
+for sta in sta_all:
+    data_pp_same = f"{path_in}/pps/{dict_file[sta]}_pp2700km_"
     data_K_N_pp = f"{data_pp_same}K_sp_N_goodfair_hd0km.txt"
     data_K_NN_pp = f"{data_pp_same}K_sp_NN_goodfair_hd0km.txt"
     data_KK_N_pp = f"{data_pp_same}KK_sp_N_goodfair_hd0km.txt"
@@ -294,7 +294,7 @@ for station in stations:
                 pen=f"{outline_width_pp},{color_pp_K}{alpha_pp}",
             )
         except:
-            print(f"{dict_file[station]} no pp K_N")
+            print(f"{dict_file[sta]} no pp K_N")
         try:
             fig.plot(
                 data=data_KK_N_pp,  # SKKS
@@ -303,7 +303,7 @@ for station in stations:
                 pen=f"{outline_width_pp},{color_pp_KK}{alpha_pp}",
             )
         except:
-            print(f"{dict_file[station]} no pp KK_N")
+            print(f"{dict_file[sta]} no pp KK_N")
         try:
             fig.plot(
                 data=data_P_N_pp,  # PKS
@@ -312,7 +312,7 @@ for station in stations:
                 pen=f"{outline_width_pp},{color_pp_P}{alpha_pp}",
             )
         except:
-            print(f"{dict_file[station]} no pp P_N")
+            print(f"{dict_file[sta]} no pp P_N")
         # non-null
         try:
             fig.plot(
@@ -322,7 +322,7 @@ for station in stations:
                 pen=f"{outline_width_pp},black{alpha_pp}",
             )
         except:
-            print(f"{dict_file[station]} no pp K_NN")
+            print(f"{dict_file[sta]} no pp K_NN")
         try:
             fig.plot(
                 data=data_KK_NN_pp,  # SKKS
@@ -331,7 +331,7 @@ for station in stations:
                 pen=f"{outline_width_pp},black{alpha_pp}",
             )
         except:
-            print(f"{dict_file[station]} no pp KK_NN")
+            print(f"{dict_file[sta]} no pp KK_NN")
         try:
             fig.plot(
                 data=data_P_NN_pp,  # PKS
@@ -340,7 +340,7 @@ for station in stations:
                 pen=f"{outline_width_pp},black{alpha_pp}",
             )
         except:
-            print(f"{dict_file[station]} no pp P_NN")
+            print(f"{dict_file[sta]} no pp P_NN")
 
     elif status_pp in ["phi", "dt", "si", "baz"]:
         # null
@@ -353,7 +353,7 @@ for station in stations:
                 incols=incols_pp,
             )
         except:
-            print(f"{dict_file[station]} no pp K_N")
+            print(f"{dict_file[sta]} no pp K_N")
         try:
             fig.plot(
                 data=data_KK_N_pp,
@@ -363,7 +363,7 @@ for station in stations:
                 incols=incols_pp,
             )
         except:
-            print(f"{dict_file[station]} no pp KK_N")
+            print(f"{dict_file[sta]} no pp KK_N")
         try:
             fig.plot(
                 data=data_P_N_pp,
@@ -373,7 +373,7 @@ for station in stations:
                 incols=incols_pp,
             )
         except:
-            print(f"{dict_file[station]} no pp P_N")
+            print(f"{dict_file[sta]} no pp P_N")
         # non-null
         try:
             fig.plot(
@@ -384,7 +384,7 @@ for station in stations:
                 incols=incols_pp,
             )
         except:
-            print(f"{dict_file[station]} no pp K_NN")
+            print(f"{dict_file[sta]} no pp K_NN")
         try:
             fig.plot(
                 data=data_KK_NN_pp,
@@ -394,7 +394,7 @@ for station in stations:
                 incols=incols_pp,
             )
         except:
-            print(f"{dict_file[station]} no pp KK_NN")
+            print(f"{dict_file[sta]} no pp KK_NN")
         try:
             fig.plot(
                 data=data_P_NN_pp,
@@ -404,7 +404,7 @@ for station in stations:
                 incols=incols_pp,
             )
         except:
-            print(f"{dict_file[station]} no pp P_NN")
+            print(f"{dict_file[sta]} no pp P_NN")
 
 # -----------------------------------------------------------------------------
 # Plot station symbol
@@ -454,7 +454,7 @@ fig.legend(
 
 # -----------------------------------------------------------------------------
 fig.show()
-fig_name = f"FGR2024_GJI_FigS22_{status_station}_{status_pp}"
+fig_name = f"FGR2024_GJI_FigS22_{status_sta}_{status_pp}"
 # for ext in ["png"]: #, "pdf", "eps"]:
 #     fig.savefig(fname=f"{path_out}/{fig_name}.{ext}", dpi=png_dpi)
 print(fig_name)

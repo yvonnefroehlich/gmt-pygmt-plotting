@@ -42,26 +42,24 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Towns
-file_towns_in = f"{path_in}/rhein_towns.dat"
-
-# Recording stations
-file_sta_in = f"{path_in}/stations_info.txt"
+file_towns = f"{path_in}/rhein_towns.dat"
 
 # Faults
-file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
-file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
+file_urg_normal = f"{path_in}/faults_URGnormal.geo"
+file_faults = f"{path_in}/faults_LLBB_TH_BLZ.geo"
 
 # Plate boundaries; Bird 2003
-file_pb_in = f"{path_in}/plate_boundaries_Bird_2003.txt"
+file_pb = f"{path_in}/plate_boundaries_Bird_2003.txt"
 
 # Epicenter distribution
-file_epi_in = f"{path_in}/epicenters"
+file_epi = f"{path_in}/epicenters"
 
 # Tectonic
-file_geo_in = f"{path_in}/rhein_geology_large.dat"
+file_geo = f"{path_in}/rhein_geology_large.dat"
 
 # Recording stations
-df_sta = pd.read_csv(file_sta_in, sep="\t", header=2)
+file_sta = f"{path_in}/stations_info.txt"
+df_sta = pd.read_csv(file_sta, sep="\t", header=2)
 sta_all = ["BFO", "WLS", "STU", "ECH", "44", "07"]
 
 # -----------------------------------------------------------------------------
@@ -76,7 +74,6 @@ lat_VVC = 50.533528
 # Recording station Stuttgart (STU)
 lon_STU = 9.194
 lat_STU = 48.771
-center_coord = {"x": lon_STU, "y": lat_STU}
 
 # -----------------------------------------------------------------------------
 # Colors
@@ -106,6 +103,7 @@ proj_study = f"G{(lon_min + lon_max) / 2}/{(lat_min + lat_max) / 2}/?"
 
 # inset epicenters: azimuthal epicentral distance projection
 proj_epi = f"E{lon_STU}/{lat_STU}/170/?"
+center_epi = {"x": lon_STU, "y": lat_STU}
 
 # -----------------------------------------------------------------------------
 # Legends, colorbar, scale
@@ -172,13 +170,13 @@ fig.coast(
 # -----------------------------------------------------------------------------
 # Faults
 fig.plot(
-    data=file_URGnormal_in,  # URG
+    data=file_urg_normal,  # URG
     style="f0.25i/0.2c+l+f+o0.5c",  # normal fault
     fill=color_URG,
     pen=f"1.2p,{color_URG}",
 )
 fig.plot(
-    data=file_faults_in,  # LLBB, HT, BLZ
+    data=file_faults,  # LLBB, HT, BLZ
     style="f0.25i/0.15c+r+t+o.5c",  # trust fault
     fill=color_URG,
     pen=f"1.2p,{color_URG}",
@@ -187,10 +185,10 @@ fig.plot(
 # -----------------------------------------------------------------------------
 # Towns
 # marker
-fig.plot(data=file_towns_in, style="s0.3c", fill="white", pen="1p,black")
+fig.plot(data=file_towns, style="s0.3c", fill="white", pen="1p,black")
 # labels
 fig.text(
-    textfiles=file_towns_in,
+    textfiles=file_towns,
     font=True,  # read from file
     angle=True,  # read from file
     justify=True,  # read from file
@@ -202,7 +200,7 @@ fig.text(
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=file_geo_in,
+    textfiles=file_geo,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
@@ -228,7 +226,7 @@ for sta in sta_all:
     )
 # labels
 fig.text(
-    textfiles=file_sta_in,
+    textfiles=file_sta,
     offset="0c/-0.65c",
     fill="white@30",
     font=font_sta,
@@ -375,15 +373,15 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
     fig.basemap(frame=0)
 
     # plate boundaries
-    fig.plot(data=file_pb_in, pen=f"0.5p,{color_pb}")
+    fig.plot(data=file_pb, pen=f"0.5p,{color_pb}")
 
 # -----------------------------------------------------------------------------
     # Mark epicentral distance range used in this study
     for epi_dist, y in zip([90, 150], [-28, -88], strict=False):
         # Plot circles
-        fig.plot(style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_coord)
+        fig.plot(style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_epi)
         # Add label for annotations limits of epicentral distance range
-        fig.text(x=center_coord["x"], y=y, text=f"{epi_dist}@.", font="9p,black")
+        fig.text(x=center_epi["x"], y=y, text=f"{epi_dist}@.", font="9p,black")
 
 # -----------------------------------------------------------------------------
     # Plot epicenters
@@ -410,7 +408,7 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
 # -----------------------------------------------------------------------------
     # Recording station
     # Marker
-    fig.plot(style="i0.47c", fill=color_sta, pen="0.6p,black", **center_coord)
+    fig.plot(style="i0.47c", fill=color_sta, pen="0.6p,black", **center_epi)
     # Label
     fig.text(
         text="STU",
@@ -419,7 +417,7 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
         fill="white@30",
         pen=f"0.8p,{color_hl}",
         clearance=clearance_std,
-        **center_coord,
+        **center_epi,
     )
 
 

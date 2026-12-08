@@ -53,18 +53,18 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Faults
-file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
-file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
+file_urg_normal = f"{path_in}/faults_URGnormal.geo"
+file_faults = f"{path_in}/faults_LLBB_TH_BLZ.geo"
 
 # Tectonic
-file_geo_in = f"{path_in}/rhein_geology_large.dat"
+file_geo = f"{path_in}/rhein_geology_large.dat"
 
 # Plate boundaries after Bird 2003
 file_pb = f"{path_in}/plate_boundaries_Bird_2003.txt"
 
 # Recording stations
-file_sta_in = f"{path_in}/stations_info.txt"
-df_sta = pd.read_csv(file_sta_in, sep="\t", header=2)
+file_sta = f"{path_in}/stations_info.txt"
+df_sta = pd.read_csv(file_sta, sep="\t", header=2)
 sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 # -----------------------------------------------------------------------------
@@ -194,13 +194,13 @@ fig.coast(resolution="f", borders=f"1/1p,{color_nb}")
 # -----------------------------------------------------------------------------
 # Faults
 fig.plot(
-    data=file_URGnormal_in,  # URG
+    data=file_urg_normal,  # URG
     style="f0.25i/0.2c+l+f+o0.5c",  # normal fault
     fill=color_URG,
     pen=f"1.2p,{color_URG}",
 )
 fig.plot(
-    data=file_faults_in,  # LLBB, HT, BLZ
+    data=file_faults,  # LLBB, HT, BLZ
     style="f0.25i/0.15c+r+t+o.5c",  # trust fault
     fill=color_URG,
     pen=f"1.2p,{color_URG}",
@@ -209,7 +209,7 @@ fig.plot(
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=file_geo_in,
+    textfiles=file_geo,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
