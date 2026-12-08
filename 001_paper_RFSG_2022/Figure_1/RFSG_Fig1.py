@@ -48,9 +48,9 @@ bfo_coords = {"x": bfo_lon, "y": bfo_lat}
 color_land = "217.6/217.6/217.6"
 color_water = "white"
 color_sta = "24/116/205"  # recording stations -> blue
-color_sks = "205/0/0"  # -> red
-color_skks = "238/118/0"  # -> orange
-color_pks = "yellow"
+color_SKS = "205/0/0"  # -> red
+color_SKKS = "238/118/0"  # -> orange
+color_PKS = "yellow"
 color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_epi = "gray40@20"
 
@@ -141,13 +141,13 @@ args_pp = {"incols": [2, 3], "style": "c0.25c", "pen": "0.8p,gray20"}
 # Plot single event pierce points
 fig.plot(
     data=f"{path_in}/BFO_SEA_pp410km_SKS_sp_hd0km.txt",
-    fill=f"{color_sks}@20",
+    fill=f"{color_SKS}@20",
     label="SKS+S0.25c",
     **args_pp,
 )
 fig.plot(
     data=f"{path_in}/BFO_SEA_pp410km_SKKS_sp_hd0km.txt",
-    fill=f"{color_skks}@20",
+    fill=f"{color_SKKS}@20",
     label="SKKS+S0.25c",
     **args_pp,
 )
@@ -155,17 +155,17 @@ fig.plot(
 # Plot pierce points of events used in the multi-event analysis (SIMW and WS)
 fig.plot(
     data=f"{path_in}/BFO_MEAred_pp410km_SKS_sp_hd0km.txt",
-    fill=f"{color_sks}@20",
+    fill=f"{color_SKS}@20",
     **args_pp,
 )
 fig.plot(
     data=f"{path_in}/BFO_MEAred_pp410km_SKKS_sp_hd0km.txt",
-    fill=f"{color_skks}@20",
+    fill=f"{color_SKKS}@20",
     **args_pp,
 )
 fig.plot(
     data=f"{path_in}/BFO_MEAred_pp410km_PKS_sp_hd0km.txt",
-    fill=f"{color_pks}@20",
+    fill=f"{color_PKS}@20",
     label="PKS+S0.25c",
     **args_pp,
 )

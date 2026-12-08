@@ -36,8 +36,8 @@ dpi_png = 360  # resolution in dpi of output figure for PNG format
 
 # -----------------------------------------------------------------------------
 # Coordinates of recording station Black Forest Observatory BFO
-lon_BFO = 8.330  # degrees East
-lat_BFO = 48.331  # degrees North
+lon_bfo = 8.330  # degrees East
+lat_bfo = 48.331  # degrees North
 
 # -----------------------------------------------------------------------------
 # Plate boundaries after Bird 2003
@@ -274,15 +274,15 @@ fig.show()
 # Recording station BFO
 # Add symbol
 fig.plot(
-    x=lon_BFO,
-    y=lat_BFO,
+    x=lon_bfo,
+    y=lat_bfo,
     style="i0.3c",  # inverse triangle
     fill=color_sta_symbol,  # before PyGMT 0.8.0 "color"
     pen="1p,black",
 )
 # Add station code
 fig.text(
-    x=lon_BFO,
+    x=lon_bfo,
     y=49.020,
     text="BFO",
     font=f"9p,Helvetica-Bold,{color_sta_label}",
