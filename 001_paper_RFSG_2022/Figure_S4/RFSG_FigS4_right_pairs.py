@@ -1,5 +1,5 @@
 # #############################################################################
-# Ritter et al. (2022), Seismol: Figure S4 right
+# Ritter et al. (2022), J of Seismol: Figure S4 right
 # SKS-SKKS pairs in the lowermost mantle related to SWSMs at BFO
 # -----------------------------------------------------------------------------
 # Ritter J R R, Fröhlich Y, Sanz-Alonso Y, Grund M (2022).

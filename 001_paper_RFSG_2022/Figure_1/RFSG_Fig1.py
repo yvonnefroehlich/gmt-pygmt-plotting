@@ -1,5 +1,5 @@
 # #############################################################################
-# Ritter et al. (2022), Seismol: Figure 1
+# Ritter et al. (2022), J of Seismol: Figure 1
 # Topographic map of the Upper Rhine Graben area with piercing points in the
 # upper mantle at 410 km depth for shear wave splitting measurements at the
 # Black Forest Observatory (BFO)
