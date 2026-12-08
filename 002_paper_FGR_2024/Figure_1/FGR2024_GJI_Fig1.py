@@ -12,10 +12,11 @@
 # - Created: -
 # - Updated: 2025/08/13 - Adjust for GitHub
 # - Updated: 2026/08/18 - Add Mercator projection for Central Europe inset
+# - Updated: 2026/12/08 - Code improvements
 # -----------------------------------------------------------------------------
 # Versions
-# - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+# - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
+# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
@@ -41,26 +42,26 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Towns
-file_twons_in = f"{path_in}/rhein_towns.dat"
+file_towns_in = f"{path_in}/rhein_towns.dat"
 
 # Recording stations
-file_station_in = f"{path_in}/stations_info.txt"
+file_sta_in = f"{path_in}/stations_info.txt"
 
 # Faults
 file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
 file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
 
 # Plate boundaries; Bird 2003
-file_plate_in = f"{path_in}/plate_boundaries_Bird_2003.txt"
+file_pb_in = f"{path_in}/plate_boundaries_Bird_2003.txt"
 
 # Epicenter distribution
 file_epi_in = f"{path_in}/epicenters"
 
 # Tectonic
-textfile_geology_in = f"{path_in}/rhein_geology_large.dat"
+file_geo_in = f"{path_in}/rhein_geology_large.dat"
 
 # Recording stations
-df_sta = pd.read_csv(file_station_in, sep="\t", header=2)
+df_sta = pd.read_csv(file_sta_in, sep="\t", header=2)
 stations = ["BFO", "WLS", "STU", "ECH", "44", "07"]
 
 # -----------------------------------------------------------------------------
@@ -186,10 +187,10 @@ fig.plot(
 # -----------------------------------------------------------------------------
 # Towns
 # marker
-fig.plot(data=file_twons_in, style="s0.3c", fill="white", pen="1p,black")
+fig.plot(data=file_towns_in, style="s0.3c", fill="white", pen="1p,black")
 # labels
 fig.text(
-    textfiles=file_twons_in,
+    textfiles=file_towns_in,
     font=True,  # read from file
     angle=True,  # read from file
     justify=True,  # read from file
@@ -201,7 +202,7 @@ fig.text(
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=textfile_geology_in,
+    textfiles=file_geo_in,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
@@ -227,7 +228,7 @@ for sta in stations:
     )
 # labels
 fig.text(
-    textfiles=file_station_in,
+    textfiles=file_sta_in,
     offset="0c/-0.65c",
     fill="white@30",
     font=font_sta,
@@ -292,7 +293,7 @@ with fig.inset(position="jTL+w5.2c+o-1.5c/-1.2c"):
         land=color_land,
         water=color_water,
     )
-    fig.basemap(frame="g")
+    fig.basemap(frame="g30")
 
     # rectangle at study area
     fig.plot(
@@ -301,7 +302,7 @@ with fig.inset(position="jTL+w5.2c+o-1.5c/-1.2c"):
         pen="0.5p,black",
         fill=color_hl,
     )
-    # WDC = [-77.0364, 38.8951] # AGU 2024, Washingtion D.C.
+    # WDC = [-77.0364, 38.8951] # AGU 2024, Washington D.C.
     # STL = [-90, 38]  # Anisotropy Workshop 2026 in St. Louis
     # town = WDC
     # URG = [8.0, 48.5]
@@ -371,11 +372,10 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
         land=color_land,
         water="white",
     )
-    # with gmt.config(MAP_FRAME_WIDTH="5p"):
-    fig.basemap(frame="f")
+    fig.basemap(frame=0)
 
     # plate boundaries
-    fig.plot(data=file_plate_in, pen=f"0.5p,{color_pb}")
+    fig.plot(data=file_pb_in, pen=f"0.5p,{color_pb}")
 
 # -----------------------------------------------------------------------------
     # Mark epicentral distance range used in this study
