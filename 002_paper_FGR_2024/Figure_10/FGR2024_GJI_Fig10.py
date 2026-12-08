@@ -11,10 +11,11 @@
 # History
 # - Created: -
 # - Updated: 2025/08/18 - Adjust for GitHub
+# - Updated: 2026/12/08 - Code improvements
 # -----------------------------------------------------------------------------
 # Versions
-# - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+# - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
+# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
