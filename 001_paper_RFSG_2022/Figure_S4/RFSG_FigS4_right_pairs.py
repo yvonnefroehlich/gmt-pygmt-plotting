@@ -166,22 +166,22 @@ fig.show()
 # -----------------------------------------------------------------------------
 # Plot the piercing points in 2700 km depth.
 # Externally and previously calculated after the iasp91 Earth model.
-data_same_pp_same = "data_FigS4_right_pairs/BFO_same_pp2700km_"
-data_same_K_N_pp = f"{data_same_pp_same}K_sp_N_all.txt"
-data_same_K_NN_pp = f"{data_same_pp_same}K_sp_NN_all.txt"
-data_same_KK_N_pp = f"{data_same_pp_same}KK_sp_N_all.txt"
-data_same_KK_NN_pp = f"{data_same_pp_same}KK_sp_NN_all.txt"
+file_same_pp_same = "data_FigS4_right_pairs/BFO_same_pp2700km_"
+file_same_K_N_pp = f"{file_same_pp_same}K_sp_N_all.txt"
+file_same_K_NN_pp = f"{file_same_pp_same}K_sp_NN_all.txt"
+file_same_KK_N_pp = f"{file_same_pp_same}KK_sp_N_all.txt"
+file_same_KK_NN_pp = f"{file_same_pp_same}KK_sp_NN_all.txt"
 
-data_disc_pp_same = "data_FigS4_right_pairs/BFO_disc_pp2700km_"
-data_disc_K_N_pp = f"{data_disc_pp_same}K_sp_N_all.txt"
-data_disc_K_NN_pp = f"{data_disc_pp_same}K_sp_NN_all.txt"
-data_disc_KK_N_pp = f"{data_disc_pp_same}KK_sp_N_all.txt"
-data_disc_KK_NN_pp = f"{data_disc_pp_same}KK_sp_NN_all.txt"
+file_disc_pp_same = "data_FigS4_right_pairs/BFO_disc_pp2700km_"
+file_disc_K_N_pp = f"{file_disc_pp_same}K_sp_N_all.txt"
+file_disc_K_NN_pp = f"{file_disc_pp_same}K_sp_NN_all.txt"
+file_disc_KK_N_pp = f"{file_disc_pp_same}KK_sp_N_all.txt"
+file_disc_KK_NN_pp = f"{file_disc_pp_same}KK_sp_NN_all.txt"
 
 # SAME both null
 # null, SKS
 fig.plot(
-    data=data_same_K_N_pp,
+    data=file_same_K_N_pp,
     style=f"C{marker_size_pp_nodisc}",  # circle
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_pp_K}",  # outline thickness and color
@@ -189,7 +189,7 @@ fig.plot(
 )
 # null, SKKS
 fig.plot(
-    data=data_same_KK_N_pp,
+    data=file_same_KK_N_pp,
     style=f"S{marker_size_pp_nodisc}",  # square
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_pp_KK}",
@@ -199,7 +199,7 @@ fig.plot(
 # SAME both split
 # split, SKS
 fig.plot(
-    data=data_same_K_NN_pp,
+    data=file_same_K_NN_pp,
     style=f"C{marker_size_pp_nodisc}",
     fill=color_pp_K,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -207,7 +207,7 @@ fig.plot(
 )
 # split, SKKS
 fig.plot(
-    data=data_same_KK_NN_pp,
+    data=file_same_KK_NN_pp,
     style=f"S{marker_size_pp_nodisc}",
     fill=color_pp_KK,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -217,7 +217,7 @@ fig.plot(
 # DISCREPANT null
 # null, SKS
 fig.plot(
-    data=data_disc_K_N_pp,
+    data=file_disc_K_N_pp,
     style=f"C{marker_size_pp_disc}",
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_SKS_disc}",
@@ -225,7 +225,7 @@ fig.plot(
 )
 # null, SKKS
 fig.plot(
-    data=data_disc_KK_N_pp,
+    data=file_disc_KK_N_pp,
     style=f"S{marker_size_pp_disc}",
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_SKKS_disc}",
@@ -235,7 +235,7 @@ fig.plot(
 # DISCREPANT split
 # split, SKS
 fig.plot(
-    data=data_disc_K_NN_pp,
+    data=file_disc_K_NN_pp,
     style="J",  # orientated rectangle
     fill="black",  # before PyGMT 0.8.0 "color"
     pen="0.05p,white",
@@ -243,7 +243,7 @@ fig.plot(
 )
 # split, SKKS
 fig.plot(
-    data=data_disc_KK_NN_pp,
+    data=file_disc_KK_NN_pp,
     style="J",
     fill="black",  # before PyGMT 0.8.0 "color"
     pen="0.05p,white",
@@ -251,7 +251,7 @@ fig.plot(
 )
 # split, SKS
 fig.plot(
-    data=data_disc_K_NN_pp,
+    data=file_disc_K_NN_pp,
     style=f"C{marker_size_pp_disc}",  # circle
     fill=color_SKS_disc,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -259,7 +259,7 @@ fig.plot(
 )
 # split, SKKS
 fig.plot(
-    data=data_disc_KK_NN_pp,
+    data=file_disc_KK_NN_pp,
     style=f"S{marker_size_pp_disc}",
     fill=color_SKKS_disc,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",

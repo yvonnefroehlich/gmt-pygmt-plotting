@@ -129,33 +129,33 @@ fig.show()
 # -----------------------------------------------------------------------------
 # Plot the (projected) ray paths.
 # The semi-transparency generates some kind of a ray density.
-file_raypath_same = "data_FigS4_left_swsm/BFO_rays_swsm_"
-file_raypath_K_N = f"{file_raypath_same}K_N_goodfair.txt"
-file_raypath_K_NN = f"{file_raypath_same}K_NN_goodfair.txt"
-file_raypath_KK_N = f"{file_raypath_same}KK_N_goodfair.txt"
-file_raypath_KK_NN = f"{file_raypath_same}KK_NN_goodfair.txt"
+file_ray_same = "data_FigS4_left_swsm/BFO_rays_swsm_"
+file_ray_K_N = f"{file_ray_same}K_N_goodfair.txt"
+file_ray_K_NN = f"{file_ray_same}K_NN_goodfair.txt"
+file_ray_KK_N = f"{file_ray_same}KK_N_goodfair.txt"
+file_ray_KK_NN = f"{file_ray_same}KK_NN_goodfair.txt"
 
 # null, SKS
 fig.plot(
-    data=file_raypath_K_N,
+    data=file_ray_K_N,
     pen=f"1p,{color_ray_K_N}{alpha_ray}",
     incols=incols_ray,  # order of input columns, zero-based indexing
 )
 # null, SKKS
 fig.plot(
-    data=file_raypath_KK_N,
+    data=file_ray_KK_N,
     pen=f"1p,{color_ray_KK_N}{alpha_ray}",
     incols=incols_ray,
 )
 # spit, SKS
 fig.plot(
-    data=file_raypath_K_NN,
+    data=file_ray_K_NN,
     pen=f"1p,{color_ray_K_NN}{alpha_ray}",
     incols=incols_ray,
 )
 # split, SKKS
 fig.plot(
-    data=file_raypath_KK_NN,
+    data=file_ray_KK_NN,
     pen=f"1p,{color_ray_KK_NN}{alpha_ray}",
     incols=incols_ray,
 )
@@ -167,38 +167,38 @@ fig.show()
 # -----------------------------------------------------------------------------
 # Plot the piercing points in 2700 km depth.
 # Externally and previously calculated after the iasp91 Earth model.
-data_pp_same = "data_FigS4_left_swsm/BFO_pp2700km_"
-data_K_N_pp = f"{data_pp_same}K_sp_N_goodfair.txt"
-data_K_NN_pp = f"{data_pp_same}K_sp_NN_goodfair.txt"
-data_KK_N_pp = f"{data_pp_same}KK_sp_N_goodfair.txt"
-data_KK_NN_pp = f"{data_pp_same}KK_sp_NN_goodfair.txt"
+file_pp_same = "data_FigS4_left_swsm/BFO_pp2700km_"
+file_pp_K_N = f"{file_pp_same}K_sp_N_goodfair.txt"
+file_pp_K_NN = f"{file_pp_same}K_sp_NN_goodfair.txt"
+file_pp_KK_N = f"{file_pp_same}KK_sp_N_goodfair.txt"
+file_pp_KK_NN = f"{file_pp_same}KK_sp_NN_goodfair.txt"
 
 gmt.makecpt(cmap="cmocean/phase", series=[-90, 90], cyclic=True)
 
 # null, SKS
 fig.plot(
-    data=data_K_N_pp,
+    data=file_pp_K_N,
     style=f"C{marker_size_pp}",  # circle
     fill=color_null,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",  # outline thickness and color
 )
 # null, SKKS
 fig.plot(
-    data=data_KK_N_pp,
+    data=file_pp_KK_N,
     style=f"S{marker_size_pp}",  # square
     fill=color_null,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
 )
 # split, SKS
 fig.plot(
-    data=data_K_NN_pp,
+    data=file_pp_K_NN,
     style=f"C{marker_size_pp}",
     cmap=True,  # color map
     pen=f"{outline_width_pp},black",
 )
 # split, SKKS
 fig.plot(
-    data=data_KK_NN_pp,
+    data=file_pp_KK_NN,
     style=f"S{marker_size_pp}",
     cmap=True,
     pen=f"{outline_width_pp},black",
