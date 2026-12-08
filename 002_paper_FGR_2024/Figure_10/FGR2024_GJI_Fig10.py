@@ -40,7 +40,7 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Towns
-file_twons = f"{path_in}/rhein_towns.txt"
+file_towns = f"{path_in}/rhein_towns.txt"
 
 # Faults
 file_urg_normal = f"{path_in}/faults_URGnormal.txt"
@@ -165,10 +165,10 @@ fig.plot(
 # -----------------------------------------------------------------------------
 # Towns
 # marker
-fig.plot(data=file_twons, style="s0.3c", fill="white", pen="1p,black")
+fig.plot(data=file_towns, style="s0.3c", fill="white", pen="1p,black")
 # labels
 fig.text(
-    textfiles=file_twons,
+    textfiles=file_towns,
     font=True,  # read from file
     angle=True,  # read from file
     justify=True,  # read from file
