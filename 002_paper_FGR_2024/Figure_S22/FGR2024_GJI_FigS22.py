@@ -18,7 +18,7 @@
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
+# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
@@ -453,7 +453,7 @@ fig.legend(
 )
 
 # -----------------------------------------------------------------------------
-fig.show(method="external")
+fig.show()
 fig_name = f"FGR2024_GJI_FigS22_{status_sta}_{status_pp}"
 # for ext in ["png"]: #, "pdf", "eps"]:
 #     fig.savefig(fname=f"{path_out}/{fig_name}.{ext}", dpi=png_dpi)
