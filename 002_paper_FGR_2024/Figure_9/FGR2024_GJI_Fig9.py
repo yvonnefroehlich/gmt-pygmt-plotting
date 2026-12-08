@@ -40,7 +40,7 @@ import pygmt as gmt
 # Choose
 # -----------------------------------------------------------------------------
 # Color-coding used for the piercing points
-status_pp = "baz"  ## "station" | "phi" | "dt" | "si" | "baz"
+status_pp = "phi"  ## "station" | "phi" | "dt" | "si" | "baz"
 # Use colorwheel for colormap of backazimuth (status_pp = "baz")
 status_cw = True  ## True | False
 
