@@ -46,15 +46,10 @@ dpi_png = 360
 font_label = "9p,Helvetica-Bold"
 rad_tot = 5.7  # radius
 
-# Recording stations
-file_sta = "stations_info.txt"
 # Plate boundaries; Bird 2003
 file_pb = "plate_boundaries_Bird_2003.txt"
 # Legend for moment magnitude
 leg_mag_file = "legend_gmt_magitude.txt"
-
-# Recording stations
-sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 # -----------------------------------------------------------------------------
 # Colors
@@ -85,14 +80,16 @@ dict_net = {}
 dict_lat = {}
 dict_lon = {}
 
-station_file = open(f"{path_in}/{file_sta}")
-lines = station_file.readlines()
+file_sta = open(f"{path_in}/stations_info.txt")
+lines = file_sta.readlines()
 for line in lines[1:]:  # skip header line(s)
     (net, key, lon, lat) = line.split()
     dict_net[key] = net
     dict_lon[key] = float(lon)
     dict_lat[key] = float(lat)
-station_file.close()
+file_sta.close()
+
+sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 
 # %%

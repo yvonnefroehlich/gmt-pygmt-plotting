@@ -154,14 +154,14 @@ dict_lat = {}
 dict_lon = {}
 dict_file = {}
 
-sta_file = open(f"{path_in}/stations_info.txt")
-lines = sta_file.readlines()
+file_sta = open(f"{path_in}/stations_info.txt")
+lines = file_sta.readlines()
 for line in lines[4:]:  # skip header line(s)
     (lon, lat, key) = line.split()
     dict_lon[key] = float(lon)
     dict_lat[key] = float(lat)
     dict_file[key] = key
-sta_file.close()
+file_sta.close()
 
 match status_sta:
     case "URG":
