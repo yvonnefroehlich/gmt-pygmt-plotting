@@ -46,12 +46,12 @@ file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
 file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
 
 # Tectonic
-textfile_geology_in = f"{path_in}/rhein_geology_small.dat"
+file_geo_in = f"{path_in}/rhein_geology_small.dat"
 
 # Recording stations
-file_station_in = f"{path_in}/stations_info.txt"
-df_sta = pd.read_csv(file_station_in, sep="\t", header=2)
-stations = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
+file_sta_in = f"{path_in}/stations_info.txt"
+df_sta = pd.read_csv(file_sta_in, sep="\t", header=2)
+sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 # -----------------------------------------------------------------------------
 # Kaiserstuhl Volcanic Complex (KVC)
@@ -179,7 +179,7 @@ fig.text(
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=textfile_geology_in,
+    textfiles=file_geo_in,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
@@ -226,8 +226,8 @@ with gmt.config(MAP_SCALE_HEIGHT="9p"):
 # -----------------------------------------------------------------------------
 # Stereoplots
 # -----------------------------------------------------------------------------
-for station in stations:
-    df_sta_temp = df_sta[df_sta["station"] == station]
+for sta in sta_all:
+    df_sta_temp = df_sta[df_sta["station"] == sta]
 
     # Not very elegant but works
     lon_df = df_sta_temp["longitude"]
@@ -242,22 +242,22 @@ for station in stations:
     # stereoplot to increase visibility
     fig.plot(x=lon_sta, y=lat_sta, fill="white@70", style=f"C{size_stereo}c")
 
-    # Plot semi-transporent yellow sector (pie wedge) to highlight nulls at BFO in the
-    # southwest [outer[/startdir/stopdir]][+i[inner]] in degrees counter-clockwise from
-    # horizontal
+    # Plot semi-transporent yellow sector (pie wedge) to highlight nulls at BFO 
+    # in the southwest [outer[/startdir/stopdir]][+i[inner]] in degrees
+    # counter-clockwise from horizontal
     args_stereo = {"x": lon_sta, "y": lat_sta, "fill": "gold@70"}
-    if station == "BFO":
+    if sta == "BFO":
         fig.plot(style=f"w{size_stereo}c/140/300", **args_stereo)
-    if station == "WLS":
+    if sta == "WLS":
         fig.plot(style=f"w{size_stereo}c/10/30", **args_stereo)
-    if station == "ECH":
+    if sta == "ECH":
         fig.plot(style=f"w{size_stereo}c/10/30", **args_stereo)
-    if station == "TMO07":
+    if sta == "TMO07":
         fig.plot(style=f"w{size_stereo}c/190/220", **args_stereo)
 
     # Stereoplots are perfect circles without any annotation, thus station coordinates
     # are used as mid point and the anchor point is set to MC
-    stereo_in = f"Stereo_{station}_goodfair_SC_single_Baz0to360_phase_noall_trans.eps"
+    stereo_in = f"Stereo_{sta}_goodfair_SC_single_Baz0to360_phase_noall_trans.eps"
     fig.image(
         imagefile=f"{path_in}/stereos/{stereo_in}",
         position=f"g{lon_sta}/{lat_sta}+jMC+w{size_stereo}c",
@@ -266,14 +266,14 @@ for station in stations:
 # -----------------------------------------------------------------------------
     # Recording stations
     size_sta = 0.5  # in centimeters
-    label_sta = station
-    if station in ["TMO44", "TMO07"]:
+    label_sta = sta
+    if sta in ["TMO44", "TMO07"]:
         size_sta = 0.4
-        label_sta = station[3:5]
+        label_sta = sta[3:5]
 
     offset_x_sta = 0  # in centimeters
     offset_y_sta = -1.4  # in centimeters
-    if station in ["WLS", "ECH"]:
+    if sta in ["WLS", "ECH"]:
         offset_x_sta = 0.4
         offset_y_sta = -0.6
 

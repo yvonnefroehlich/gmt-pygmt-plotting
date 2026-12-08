@@ -57,15 +57,15 @@ file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
 file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
 
 # Tectonic
-textfile_geology_in = f"{path_in}/rhein_geology_large.dat"
+file_geo_in = f"{path_in}/rhein_geology_large.dat"
 
 # Plate boundaries after Bird 2003
 file_pb = f"{path_in}/plate_boundaries_Bird_2003.txt"
 
 # Recording stations
-file_station_in = f"{path_in}/stations_info.txt"
-df_sta = pd.read_csv(file_station_in, sep="\t", header=2)
-stations = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
+file_sta_in = f"{path_in}/stations_info.txt"
+df_sta = pd.read_csv(file_sta_in, sep="\t", header=2)
+sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 # -----------------------------------------------------------------------------
 # Kaiserstuhl Volcanic Complex (KVC)
@@ -209,7 +209,7 @@ fig.plot(
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=textfile_geology_in,
+    textfiles=file_geo_in,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
@@ -256,16 +256,16 @@ with gmt.config(MAP_SCALE_HEIGHT="9p"):
 # -----------------------------------------------------------------------------
 # Piercing points
 # -----------------------------------------------------------------------------
-for station in stations:
+for sta in sta_all:
 # -----------------------------------------------------------------------------
     # Recording stations
-    df_sta_temp = df_sta[df_sta["station"] == station]
+    df_sta_temp = df_sta[df_sta["station"] == sta]
 
     size_sta = 0.5  # in centimeters
-    label_sta = station
-    if station in ["TMO44", "TMO07"]:
+    label_sta = sta
+    if sta in ["TMO44", "TMO07"]:
         size_sta = 0.4
-        label_sta = station[3:5]
+        label_sta = sta[3:5]
 
     if status_pp == "station":
         color_df = df_sta_temp["color"]
@@ -289,7 +289,7 @@ for station in stations:
 # -----------------------------------------------------------------------------
     # lon | lat | phi_SL | phi_GMT | dt | si | baz | thick
     data_pp_end = "goodfair_hd0km.txt"
-    data_path = f"{path_in}/pps/{station}_pp200km_"
+    data_path = f"{path_in}/pps/{sta}_pp200km_"
     data_K_N_pp = f"{data_path}K_sp_N_{data_pp_end}"
     data_K_NN_pp = f"{data_path}K_sp_NN_{data_pp_end}"
     data_KK_N_pp = f"{data_path}KK_sp_N_{data_pp_end}"
@@ -318,7 +318,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_NN_sta)
             except:
-                print(f"{station} no pp {phase}_NN")
+                print(f"{sta} no pp {phase}_NN")
         # null
         for data, phase in zip(
             [data_K_N_pp, data_KK_N_pp, data_P_N_pp], ["K", "KK", "P"], strict=False
@@ -326,7 +326,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_N_sta)
             except:
-                print(f"{station} no pp {phase}_N")
+                print(f"{sta} no pp {phase}_N")
 
 # -----------------------------------------------------------------------------
     elif status_pp != "station":  # color-coded by
@@ -368,7 +368,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_N_sp)
             except:
-                print(f"{station} no pp {phase}_N")
+                print(f"{sta} no pp {phase}_N")
         # non-null
         for data, phase in zip(
             [data_K_NN_pp, data_KK_NN_pp, data_P_NN_pp], ["K", "KK", "P"], strict=False
@@ -376,7 +376,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_NN_sp)
             except:
-                print(f"{station} no pp {phase}_NN")
+                print(f"{sta} no pp {phase}_NN")
 
 
 # %%

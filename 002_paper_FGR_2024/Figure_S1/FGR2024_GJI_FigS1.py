@@ -48,7 +48,7 @@ rad_tot = 5.7  # radius
 # Recording stations
 file_sta_in = "stations_info.txt"
 # Plate boundaries; Bird 2003
-file_plate_in = "plate_boundaries_Bird_2003.txt"
+file_pb_in = "plate_boundaries_Bird_2003.txt"
 # Legend for moment magnitude
 leg_mag_file = "legend_gmt_magitude.txt"
 
@@ -139,7 +139,7 @@ with fig.subplot(
             )
 
             # Plot plate boundaries
-            fig.plot(data=f"{path_in}/{file_plate_in}", pen=f"0.5p,{color_pb}")
+            fig.plot(data=f"{path_in}/{file_pb_in}", pen=f"0.5p,{color_pb}")
 
 # -----------------------------------------------------------------------------
             # Highlighte epicentral distance range used in this study

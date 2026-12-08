@@ -62,7 +62,7 @@ file_geo_in = f"{path_in}/rhein_geology_large.dat"
 
 # Recording stations
 df_sta = pd.read_csv(file_sta_in, sep="\t", header=2)
-stations = ["BFO", "WLS", "STU", "ECH", "44", "07"]
+sta_all = ["BFO", "WLS", "STU", "ECH", "44", "07"]
 
 # -----------------------------------------------------------------------------
 # Kaiserstuhl Volcanic Complex (KVC)
@@ -216,7 +216,7 @@ fig.text(
 # Recording stations
 
 # markers
-for sta in stations:
+for sta in sta_all:
     size_sta = 0.5  # in centimeters
     if sta in ["44", "07"]:
         style_sta = 0.4
