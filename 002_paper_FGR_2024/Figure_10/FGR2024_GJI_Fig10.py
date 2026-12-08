@@ -297,7 +297,7 @@ for station in stations:
 # Highlight subregions by labels and vectors
 # -----------------------------------------------------------------------------
 args_vector = {
-    "style": "0.4c+ba+ea+a30+h0",  # direction cc from horizontal, length in centimeters
+    "style": "v0.4c+ba+ea+a30+h0",  # direction cc from horizontal, length in centimeters
     "pen": f"2p,{color_hl}",
     "fill": color_hl,
 }
