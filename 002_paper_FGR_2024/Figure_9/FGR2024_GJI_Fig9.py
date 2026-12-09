@@ -453,7 +453,7 @@ if status_pp == "baz" and status_cw == True:
     lon_center = 8.330  # BFO
     lat_center = 48.331
 
-    with fig.inset(position= f"JLT+jLT+w{rad_tot}c+o0.1c", clearance=0.01):
+    with fig.inset(position= f"JLT+jLT+w{rad_tot}c+o0.1c"):
 
         # Azimuthal equidistant projection
         # - elon0/lat0[/horizon]/scale  OR
@@ -470,7 +470,6 @@ if status_pp == "baz" and status_cw == True:
             water="white",
             shorelines="1/0.1p,darkgray"
         )
-        fig.basemap(frame=0)
 
 # -----------------------------------------------------------------------------
         # Colorwheel via eps file externally created
@@ -486,7 +485,7 @@ if status_pp == "baz" and status_cw == True:
         # Epicentral distance range used in this study
         for epi, y in zip([90, 150], [-29, -88]):  # degrees
             # circles
-            fig.plot(x=lon_center, y=lat_center, style=f"E-{epi * 2}+d", pen="1p,gray50,4_2")
+            fig.plot(x=lon_center, y=lat_center, style=f"E-{epi * 2}+d", pen="1p,gray50,-")
             # annotations
             fig.text(x=lon_center, y=y, text=f"{epi}@.", font="10p,black")
 
