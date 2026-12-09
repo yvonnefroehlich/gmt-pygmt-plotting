@@ -29,6 +29,7 @@
 # - Updated: 2024/06/14 - Improve highlighting
 # - Updated: 2024/10/02 - Improve input parameters
 # - Updated: 2024/10/04 - Add option to plot ray paths
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.18.0 -> https://www.pygmt.org
@@ -257,14 +258,16 @@ def sws_lmm_deepdyn(
             x=lon_epi,
             y=lat_epi,
             style=f"c{(size_epi_max_add + size_epi_min_add) / 2}i",
-            pen=f"{(size_epi_max_add - size_epi_min_add) / 2}i,{color_epi2tag}@80",
+            pen=f"{(size_epi_max_add - size_epi_min_add) / 2}i,{color_epi2tag}",
+            transparency=80,
             # no_clip=True,
         )
         fig.plot(
             x=lon_epi,
             y=lat_epi,
             style=f"c{(size_epi_max + size_epi_min) / 2}i",
-            pen=f"{(size_epi_max - size_epi_min) / 2}i,{color_epi2tag}@80",
+            pen=f"{(size_epi_max - size_epi_min) / 2}i,{color_epi2tag}",
+            transparency=80,
             # no_clip=True,
         )
 
@@ -321,7 +324,8 @@ def sws_lmm_deepdyn(
                 fig.plot(
                     x=[lon_epi, df_sta["lon_degE"][i_sta]],
                     y=[lat_epi, df_sta["lat_degN"][i_sta]],
-                    pen=f"0.01p,{dic_col[key]}@95",
+                    pen=f"0.01p,{dic_col[key]}",
+                    transparency=95,
                 )
 
     # -------------------------------------------------------------------------

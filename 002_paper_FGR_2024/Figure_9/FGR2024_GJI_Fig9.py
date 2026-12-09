@@ -14,10 +14,12 @@
 # - Updated: 2025/08/13 - Adjust for GitHub
 # - Updated: 2025/08/18 - Add piercing point sketch
 # - Updated: 2025/08/25 - Add colorwheel for backazimuth colormap
+# - Updated: 2026/12/08 - Code improvements
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
-# - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+# - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
+# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne FrÃ¶hlich
@@ -53,28 +55,28 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Faults
-file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
-file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
+file_urg_normal = f"{path_in}/faults_URGnormal.txt"
+file_faults = f"{path_in}/faults_LLBB_TH_BLZ.txt"
 
 # Tectonic
-textfile_geology_in = f"{path_in}/rhein_geology_large.dat"
+file_geo = f"{path_in}/rhein_geology_large.txt"
 
 # Plate boundaries after Bird 2003
 file_pb = f"{path_in}/plate_boundaries_Bird_2003.txt"
 
 # Recording stations
-file_station_in = f"{path_in}/stations_info.txt"
-df_sta = pd.read_csv(file_station_in, sep="\t", header=2)
-stations = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
+file_sta = f"{path_in}/stations_info.txt"
+df_sta = pd.read_csv(file_sta, sep="\t", header=2)
+sta_all = ["BFO", "WLS", "STU", "ECH", "TMO44", "TMO07"]
 
 # -----------------------------------------------------------------------------
 # Kaiserstuhl Volcanic Complex (KVC)
-lon_KVC = 7.690556
-lat_KVC = 48.120833
+lon_kvc = 7.690556
+lat_kvc = 48.120833
 
 # Vogelsberg Volcanic Complex (VVC)
-lon_VVC = 9.242944
-lat_VVC = 50.533528
+lon_vvc = 9.242944
+lat_vvc = 50.533528
 
 # -----------------------------------------------------------------------------
 # Region and Projection
@@ -143,7 +145,7 @@ cb_baz_pos = cb_pp_pos
 color_land = "gray80"
 color_water = "steelblue"
 color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
-color_URG = "darkbrown"  # "sienna"
+color_urg = "darkbrown"  # "sienna"
 color_sta = "255/215/0"  # recording stations -> GMT gold
 color_hl = "255/90/0"  # highlight -> orange | URG paper
 color_nb = "black"  # national borders
@@ -194,28 +196,28 @@ fig.coast(resolution="f", borders=f"1/1p,{color_nb}")
 # -----------------------------------------------------------------------------
 # Faults
 fig.plot(
-    data=file_URGnormal_in,  # URG
+    data=file_urg_normal,  # URG
     style="f0.25i/0.2c+l+f+o0.5c",  # normal fault
-    fill=color_URG,
-    pen=f"1.2p,{color_URG}",
+    fill=color_urg,
+    pen=f"1.2p,{color_urg}",
 )
 fig.plot(
-    data=file_faults_in,  # LLBB, HT, BLZ
+    data=file_faults,  # LLBB, HT, BLZ
     style="f0.25i/0.15c+r+t+o.5c",  # trust fault
-    fill=color_URG,
-    pen=f"1.2p,{color_URG}",
+    fill=color_urg,
+    pen=f"1.2p,{color_urg}",
 )
 
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=textfile_geology_in,
+    textfiles=file_geo,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
     offset="0.3/0.05",
     fill="white@30",
-    pen=f"0.8p,{color_URG}",
+    pen=f"0.8p,{color_urg}",
     clearance=clearance_std,
 )
 
@@ -223,26 +225,26 @@ fig.text(
 # Volcanic Complexes
 # marker - self-defined symbol, read from file
 for lon, lat, size in zip(
-    [lon_KVC, lon_VVC], [lat_KVC, lat_VVC], [0.7, 1], strict=False
+    [lon_kvc, lon_vvc], [lat_kvc, lat_vvc], [0.7, 1], strict=False
 ):
     fig.plot(
         x=lon,
         y=lat,
         style=f"k{path_in}/volcano_sleeping.def/{size}c",
-        fill=color_URG,
+        fill=color_urg,
         pen="0.8p,black",
     )
 
 # label
 fig.text(
-    x=[lon_KVC, lon_VVC],
-    y=[lat_KVC, lat_VVC],
+    x=[lon_kvc, lon_vvc],
+    y=[lat_kvc, lat_vvc],
     text=["Kaiserstuhl VC", "Vogelsberg VC"],
     font="8p,Helvetica-Bold,black",
     offset="-0.7c/-0.7c",
     justify="TC",
     fill="white@30",
-    pen=f"0.8p,{color_URG}",
+    pen=f"0.8p,{color_urg}",
     clearance=clearance_std,
 )
 
@@ -256,16 +258,16 @@ with gmt.config(MAP_SCALE_HEIGHT="9p"):
 # -----------------------------------------------------------------------------
 # Piercing points
 # -----------------------------------------------------------------------------
-for station in stations:
+for sta in sta_all:
 # -----------------------------------------------------------------------------
     # Recording stations
-    df_sta_temp = df_sta[df_sta["station"] == station]
+    df_sta_temp = df_sta[df_sta["station"] == sta]
 
     size_sta = 0.5  # in centimeters
-    label_sta = station
-    if station in ["TMO44", "TMO07"]:
+    label_sta = sta
+    if sta in ["TMO44", "TMO07"]:
         size_sta = 0.4
-        label_sta = station[3:5]
+        label_sta = sta[3:5]
 
     if status_pp == "station":
         color_df = df_sta_temp["color"]
@@ -289,7 +291,7 @@ for station in stations:
 # -----------------------------------------------------------------------------
     # lon | lat | phi_SL | phi_GMT | dt | si | baz | thick
     data_pp_end = "goodfair_hd0km.txt"
-    data_path = f"{path_in}/pps/{station}_pp200km_"
+    data_path = f"{path_in}/pps/{sta}_pp200km_"
     data_K_N_pp = f"{data_path}K_sp_N_{data_pp_end}"
     data_K_NN_pp = f"{data_path}K_sp_NN_{data_pp_end}"
     data_KK_N_pp = f"{data_path}KK_sp_N_{data_pp_end}"
@@ -318,7 +320,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_NN_sta)
             except:
-                print(f"{station} no pp {phase}_NN")
+                print(f"{sta} no pp {phase}_NN")
         # null
         for data, phase in zip(
             [data_K_N_pp, data_KK_N_pp, data_P_N_pp], ["K", "KK", "P"], strict=False
@@ -326,7 +328,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_N_sta)
             except:
-                print(f"{station} no pp {phase}_N")
+                print(f"{sta} no pp {phase}_N")
 
 # -----------------------------------------------------------------------------
     elif status_pp != "station":  # color-coded by
@@ -368,7 +370,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_N_sp)
             except:
-                print(f"{station} no pp {phase}_N")
+                print(f"{sta} no pp {phase}_N")
         # non-null
         for data, phase in zip(
             [data_K_NN_pp, data_KK_NN_pp, data_P_NN_pp], ["K", "KK", "P"], strict=False
@@ -376,7 +378,7 @@ for station in stations:
             try:
                 fig.plot(data=data, **args_pp_NN_sp)
             except:
-                print(f"{station} no pp {phase}_NN")
+                print(f"{sta} no pp {phase}_NN")
 
 
 # %%
@@ -458,7 +460,7 @@ if status_pp == "baz" and status_cw == True:
         #   Elon0/lat0[/horizon]/width
         # - horizon max. distance to the projection center
         #   i.e. the visible portion of the rest of the world map
-        #   in degrees <= 180¡ (default 180¡)
+        #   in degrees <= 180 deg (default 180 deg)
         fig.basemap(region="g", projection=f"E{lon_center}/{lat_center}/170/?", frame=0)
 
         # Land and water masses and shorelines
@@ -494,7 +496,8 @@ if status_pp == "baz" and status_cw == True:
         for file_rays in ["NN", "N"]:
             fig.plot(
                 data=f"{path_in}/BFO_rays_swsm_{file_rays}_goodfair.txt",
-                pen="0.2p,gray25@70",
+                pen="0.2p,gray25",
+                transparency=70,
             )
         # non-nulls
         fig.plot(

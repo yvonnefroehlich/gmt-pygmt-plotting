@@ -1,5 +1,5 @@
 # #############################################################################
-# Ritter et al. (2022), Seismol: Figure S4 left
+# Ritter et al. (2022), J Seismol: Figure S4 left
 # Piercing points in the lowermost mantle related to SWSMs at BFO
 # -----------------------------------------------------------------------------
 # Ritter J R R, Fröhlich Y, Sanz-Alonso Y, Grund M (2022).
@@ -13,6 +13,8 @@
 # - Original Jupyter notebook
 #   https://github.com/yvonnefroehlich/gmt-pygmt-plotting/blob/main/001_paper_RFSG_2022/Figure_S4/RFSG_FigS4_left_swsm.ipynb
 # - Converted to Python script: 2026/03/20
+# - Updated: 2026/12/08 - Code improvements
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.18.0 -> https://www.pygmt.org
@@ -31,13 +33,12 @@ import pygmt as gmt
 # -----------------------------------------------------------------------------
 # General stuff
 # -----------------------------------------------------------------------------
-myfontsize = "9p"
 dpi_png = 360  # resolution in dpi of output figure for PNG format
 
 # -----------------------------------------------------------------------------
 # Coordinates of recording station Black Forest Observatory BFO
-lon_BFO = 8.330  # degrees East
-lat_BFO = 48.331  # degrees North
+lon_bfo = 8.330  # degrees East
+lat_bfo = 48.331  # degrees North
 
 # -----------------------------------------------------------------------------
 # Plate boundaries after Bird 2003
@@ -59,7 +60,7 @@ alpha_pp = "@30"  # transparency in percentage (0 equals opaque)
 
 # -----------------------------------------------------------------------------
 # Ray paths
-alpha_ray = "@97"
+alpha_ray = 97
 color_ray_K_N = "black"
 color_ray_K_NN = "black"
 color_ray_KK_N = "black"
@@ -129,34 +130,38 @@ fig.show()
 # -----------------------------------------------------------------------------
 # Plot the (projected) ray paths.
 # The semi-transparency generates some kind of a ray density.
-file_raypath_same = "data_FigS4_left_swsm/BFO_rays_swsm_"
-file_raypath_K_N = f"{file_raypath_same}K_N_goodfair.txt"
-file_raypath_K_NN = f"{file_raypath_same}K_NN_goodfair.txt"
-file_raypath_KK_N = f"{file_raypath_same}KK_N_goodfair.txt"
-file_raypath_KK_NN = f"{file_raypath_same}KK_NN_goodfair.txt"
+file_ray_same = "data_FigS4_left_swsm/BFO_rays_swsm_"
+file_ray_K_N = f"{file_ray_same}K_N_goodfair.txt"
+file_ray_K_NN = f"{file_ray_same}K_NN_goodfair.txt"
+file_ray_KK_N = f"{file_ray_same}KK_N_goodfair.txt"
+file_ray_KK_NN = f"{file_ray_same}KK_NN_goodfair.txt"
 
 # null, SKS
 fig.plot(
-    data=file_raypath_K_N,
-    pen=f"1p,{color_ray_K_N}{alpha_ray}",
+    data=file_ray_K_N,
+    pen=f"1p,{color_ray_K_N}",
+    transparency=alpha_ray,
     incols=incols_ray,  # order of input columns, zero-based indexing
 )
 # null, SKKS
 fig.plot(
-    data=file_raypath_KK_N,
-    pen=f"1p,{color_ray_KK_N}{alpha_ray}",
+    data=file_ray_KK_N,
+    pen=f"1p,{color_ray_KK_N}",
+    transparency=alpha_ray,
     incols=incols_ray,
 )
 # spit, SKS
 fig.plot(
-    data=file_raypath_K_NN,
-    pen=f"1p,{color_ray_K_NN}{alpha_ray}",
+    data=file_ray_K_NN,
+    pen=f"1p,{color_ray_K_NN}",
+    transparency=alpha_ray,
     incols=incols_ray,
 )
 # split, SKKS
 fig.plot(
-    data=file_raypath_KK_NN,
-    pen=f"1p,{color_ray_KK_NN}{alpha_ray}",
+    data=file_ray_KK_NN,
+    pen=f"1p,{color_ray_KK_NN}",
+    transparency=alpha_ray,
     incols=incols_ray,
 )
 
@@ -167,38 +172,38 @@ fig.show()
 # -----------------------------------------------------------------------------
 # Plot the piercing points in 2700 km depth.
 # Externally and previously calculated after the iasp91 Earth model.
-data_pp_same = "data_FigS4_left_swsm/BFO_pp2700km_"
-data_K_N_pp = f"{data_pp_same}K_sp_N_goodfair.txt"
-data_K_NN_pp = f"{data_pp_same}K_sp_NN_goodfair.txt"
-data_KK_N_pp = f"{data_pp_same}KK_sp_N_goodfair.txt"
-data_KK_NN_pp = f"{data_pp_same}KK_sp_NN_goodfair.txt"
+file_pp_same = "data_FigS4_left_swsm/BFO_pp2700km_"
+file_pp_K_N = f"{file_pp_same}K_sp_N_goodfair.txt"
+file_pp_K_NN = f"{file_pp_same}K_sp_NN_goodfair.txt"
+file_pp_KK_N = f"{file_pp_same}KK_sp_N_goodfair.txt"
+file_pp_KK_NN = f"{file_pp_same}KK_sp_NN_goodfair.txt"
 
 gmt.makecpt(cmap="cmocean/phase", series=[-90, 90], cyclic=True)
 
 # null, SKS
 fig.plot(
-    data=data_K_N_pp,
+    data=file_pp_K_N,
     style=f"C{marker_size_pp}",  # circle
     fill=color_null,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",  # outline thickness and color
 )
 # null, SKKS
 fig.plot(
-    data=data_KK_N_pp,
+    data=file_pp_KK_N,
     style=f"S{marker_size_pp}",  # square
     fill=color_null,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
 )
 # split, SKS
 fig.plot(
-    data=data_K_NN_pp,
+    data=file_pp_K_NN,
     style=f"C{marker_size_pp}",
     cmap=True,  # color map
     pen=f"{outline_width_pp},black",
 )
 # split, SKKS
 fig.plot(
-    data=data_KK_NN_pp,
+    data=file_pp_KK_NN,
     style=f"S{marker_size_pp}",
     cmap=True,
     pen=f"{outline_width_pp},black",
@@ -212,18 +217,18 @@ fig.show()
 # Recording station BFO
 # Add symbol
 fig.plot(
-    x=lon_BFO,
-    y=lat_BFO,
+    x=lon_bfo,
+    y=lat_bfo,
     style="i0.3c",  # inverse triangle
     fill=color_sta_symbol,  # before PyGMT 0.8.0 "color"
     pen="1p,black",
 )
 # Add station code
 fig.text(
-    x=lon_BFO,
+    x=lon_bfo,
     y=49.020,
     text="BFO",
-    font=f"{myfontsize},Helvetica-Bold,{color_sta_label}",
+    font=f"9p,Helvetica-Bold,{color_sta_label}",
     offset="0c/0.3c",  # x/y
     fill="white@30",
     clearance="+tO",  # rounded edges of box
@@ -233,7 +238,7 @@ fig.text(
 fig.text(
     position="TC",  # Top Center
     text="@@2700 km",  # @@ outputs @ sign in GMT
-    font=f"{myfontsize},Helvetica-Bold,{color_sta_label}",
+    font=f"9p,Helvetica-Bold,{color_sta_label}",
     fill="white@30",
 )
 
