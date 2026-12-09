@@ -12,10 +12,11 @@
 # - Created: -
 # - Updated: 2025/08/13 - Adjust for GitHub
 # - Updated: 2026/08/18 - Add Mercator projection for Central Europe inset
+# - Updated: 2026/12/08 - Code improvements
 # -----------------------------------------------------------------------------
 # Versions
-# - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
-# - GMT 6.5.0 - 6.6.0 -> https://www.generic-mapping-tools.org
+# - PyGMT 0.16.0 - 0.20.0 -> https://www.pygmt.org
+# - GMT 6.5.0 - 6.7.0 -> https://www.generic-mapping-tools.org
 # -----------------------------------------------------------------------------
 # Contact
 # - Author: Yvonne Fröhlich
@@ -41,48 +42,45 @@ dpi_png = 360
 
 # -----------------------------------------------------------------------------
 # Towns
-file_twons_in = f"{path_in}/rhein_towns.dat"
-
-# Recording stations
-file_station_in = f"{path_in}/stations_info.txt"
+file_towns = f"{path_in}/rhein_towns.txt"
 
 # Faults
-file_URGnormal_in = f"{path_in}/faults_URGnormal.geo"
-file_faults_in = f"{path_in}/faults_LLBB_TH_BLZ.geo"
+file_urg_normal = f"{path_in}/faults_URGnormal.txt"
+file_faults = f"{path_in}/faults_LLBB_TH_BLZ.txt"
 
 # Plate boundaries; Bird 2003
-file_plate_in = f"{path_in}/plate_boundaries_Bird_2003.txt"
+file_pb = f"{path_in}/plate_boundaries_Bird_2003.txt"
 
 # Epicenter distribution
-file_epi_in = f"{path_in}/epicenters"
+file_epi = f"{path_in}/epicenters"
 
 # Tectonic
-textfile_geology_in = f"{path_in}/rhein_geology_large.dat"
+file_geo = f"{path_in}/rhein_geology_large.txt"
 
 # Recording stations
-df_sta = pd.read_csv(file_station_in, sep="\t", header=2)
-stations = ["BFO", "WLS", "STU", "ECH", "44", "07"]
+file_sta = f"{path_in}/stations_info.txt"
+df_sta = pd.read_csv(file_sta, sep="\t", header=2)
+sta_all = ["BFO", "WLS", "STU", "ECH", "44", "07"]
 
 # -----------------------------------------------------------------------------
 # Kaiserstuhl Volcanic Complex (KVC)
-lon_KVC = 7.690556
-lat_KVC = 48.120833
+lon_kvc = 7.690556
+lat_kvc = 48.120833
 
 # Vogelsberg Volcanic Complex (VVC)
-lon_VVC = 9.242944
-lat_VVC = 50.533528
+lon_vvc = 9.242944
+lat_vvc = 50.533528
 
 # Recording station Stuttgart (STU)
-lon_STU = 9.194
-lat_STU = 48.771
-center_coord = {"x": lon_STU, "y": lat_STU}
+lon_stu = 9.194
+lat_stu = 48.771
 
 # -----------------------------------------------------------------------------
 # Colors
 color_land = "gray80"
 color_water = "steelblue"
 color_pb = "216.750/82.875/24.990"  # plate boundaries
-color_URG = "darkbrown"  # "sienna"
+color_urg = "darkbrown"  # "sienna"
 color_sta = "255/215/0"  # recording stations -> GMT gold
 color_hl = "255/90/0"  # highlight -> orange | URG paper
 color_rivers = "dodgerblue2"
@@ -104,7 +102,8 @@ proj_main = "M15c"
 proj_study = f"G{(lon_min + lon_max) / 2}/{(lat_min + lat_max) / 2}/?"
 
 # inset epicenters: azimuthal epicentral distance projection
-proj_epi = f"E{lon_STU}/{lat_STU}/170/?"
+proj_epi = f"E{lon_stu}/{lat_stu}/170/?"
+center_epi = {"x": lon_stu, "y": lat_stu}
 
 # -----------------------------------------------------------------------------
 # Legends, colorbar, scale
@@ -171,25 +170,25 @@ fig.coast(
 # -----------------------------------------------------------------------------
 # Faults
 fig.plot(
-    data=file_URGnormal_in,  # URG
+    data=file_urg_normal,  # URG
     style="f0.25i/0.2c+l+f+o0.5c",  # normal fault
-    fill=color_URG,
-    pen=f"1.2p,{color_URG}",
+    fill=color_urg,
+    pen=f"1.2p,{color_urg}",
 )
 fig.plot(
-    data=file_faults_in,  # LLBB, HT, BLZ
+    data=file_faults,  # LLBB, HT, BLZ
     style="f0.25i/0.15c+r+t+o.5c",  # trust fault
-    fill=color_URG,
-    pen=f"1.2p,{color_URG}",
+    fill=color_urg,
+    pen=f"1.2p,{color_urg}",
 )
 
 # -----------------------------------------------------------------------------
 # Towns
 # marker
-fig.plot(data=file_twons_in, style="s0.3c", fill="white", pen="1p,black")
+fig.plot(data=file_towns, style="s0.3c", fill="white", pen="1p,black")
 # labels
 fig.text(
-    textfiles=file_twons_in,
+    textfiles=file_towns,
     font=True,  # read from file
     angle=True,  # read from file
     justify=True,  # read from file
@@ -201,13 +200,13 @@ fig.text(
 # -----------------------------------------------------------------------------
 # Tectonic
 fig.text(
-    textfiles=textfile_geology_in,
+    textfiles=file_geo,
     font=True,  # fontsize,fonttyp,fontcolor
     angle=True,
     justify=True,
     offset="0.3/0.05",
     fill="white@30",
-    pen=f"0.8p,{color_URG}",
+    pen=f"0.8p,{color_urg}",
     clearance=clearance_std,
 )
 
@@ -215,7 +214,7 @@ fig.text(
 # Recording stations
 
 # markers
-for sta in stations:
+for sta in sta_all:
     size_sta = 0.5  # in centimeters
     if sta in ["44", "07"]:
         style_sta = 0.4
@@ -227,7 +226,7 @@ for sta in stations:
     )
 # labels
 fig.text(
-    textfiles=file_station_in,
+    textfiles=file_sta,
     offset="0c/-0.65c",
     fill="white@30",
     font=font_sta,
@@ -239,26 +238,26 @@ fig.text(
 # Volcanic Complexes
 # marker - self-defined symbol, read from file
 for lon, lat, size in zip(
-    [lon_KVC, lon_VVC], [lat_KVC, lat_VVC], [0.7, 1], strict=False
+    [lon_kvc, lon_vvc], [lat_kvc, lat_vvc], [0.7, 1], strict=False
 ):
     fig.plot(
         x=lon,
         y=lat,
         style=f"k{path_in}/volcano_sleeping.def/{size}c",
-        fill=color_URG,
+        fill=color_urg,
         pen="0.8p,black",
     )
 
 # label
 fig.text(
-    x=[lon_KVC, lon_VVC],
-    y=[lat_KVC, lat_VVC],
+    x=[lon_kvc, lon_vvc],
+    y=[lat_kvc, lat_vvc],
     text=["Kaiserstuhl VC", "Vogelsberg VC"],
     font="8p,Helvetica-Bold,black",
     offset="-0.7c/-0.7c",
     justify="TC",
     fill="white@30",
-    pen=f"0.8p,{color_URG}",
+    pen=f"0.8p,{color_urg}",
     clearance=clearance_std,
 )
 
@@ -292,7 +291,7 @@ with fig.inset(position="jTL+w5.2c+o-1.5c/-1.2c"):
         land=color_land,
         water=color_water,
     )
-    fig.basemap(frame="g")
+    fig.basemap(frame="g30")
 
     # rectangle at study area
     fig.plot(
@@ -301,7 +300,7 @@ with fig.inset(position="jTL+w5.2c+o-1.5c/-1.2c"):
         pen="0.5p,black",
         fill=color_hl,
     )
-    # WDC = [-77.0364, 38.8951] # AGU 2024, Washingtion D.C.
+    # WDC = [-77.0364, 38.8951] # AGU 2024, Washington D.C.
     # STL = [-90, 38]  # Anisotropy Workshop 2026 in St. Louis
     # town = WDC
     # URG = [8.0, 48.5]
@@ -371,19 +370,18 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
         land=color_land,
         water="white",
     )
-    # with gmt.config(MAP_FRAME_WIDTH="5p"):
-    fig.basemap(frame="f")
+    fig.basemap(frame=0)
 
     # plate boundaries
-    fig.plot(data=file_plate_in, pen=f"0.5p,{color_pb}")
+    fig.plot(data=file_pb, pen=f"0.5p,{color_pb}")
 
 # -----------------------------------------------------------------------------
     # Mark epicentral distance range used in this study
     for epi_dist, y in zip([90, 150], [-28, -88], strict=False):
         # Plot circles
-        fig.plot(style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_coord)
+        fig.plot(style=f"E-{epi_dist * 2}+d", pen="1p,gray50,4_2", **center_epi)
         # Add label for annotations limits of epicentral distance range
-        fig.text(x=center_coord["x"], y=y, text=f"{epi_dist}@.", font="9p,black")
+        fig.text(x=center_epi["x"], y=y, text=f"{epi_dist}@.", font="9p,black")
 
 # -----------------------------------------------------------------------------
     # Plot epicenters
@@ -410,7 +408,7 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
 # -----------------------------------------------------------------------------
     # Recording station
     # Marker
-    fig.plot(style="i0.47c", fill=color_sta, pen="0.6p,black", **center_coord)
+    fig.plot(style="i0.47c", fill=color_sta, pen="0.6p,black", **center_epi)
     # Label
     fig.text(
         text="STU",
@@ -419,7 +417,7 @@ with fig.inset(position="JMR+jMR+w6c+o-1.5c/-3.6"):
         fill="white@30",
         pen=f"0.8p,{color_hl}",
         clearance=clearance_std,
-        **center_coord,
+        **center_epi,
     )
 
 
