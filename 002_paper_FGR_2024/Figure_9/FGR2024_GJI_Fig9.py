@@ -462,6 +462,7 @@ if status_pp == "baz" and status_cw == True:
         #   i.e. the visible portion of the rest of the world map
         #   in degrees <= 180 deg (default 180 deg)
         fig.basemap(region="g", projection=f"E{lon_center}/{lat_center}/170/?", frame=0)
+
         # Land and water masses and shorelines
         fig.coast(
             area_thresh="50000",
