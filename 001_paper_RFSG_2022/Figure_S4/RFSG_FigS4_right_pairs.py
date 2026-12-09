@@ -1,5 +1,5 @@
 # #############################################################################
-# Ritter et al. (2022), Seismol: Figure S4 right
+# Ritter et al. (2022), J Seismol: Figure S4 right
 # SKS-SKKS pairs in the lowermost mantle related to SWSMs at BFO
 # -----------------------------------------------------------------------------
 # Ritter J R R, Fröhlich Y, Sanz-Alonso Y, Grund M (2022).
@@ -13,6 +13,7 @@
 # - Original Jupyter notebook
 #   https://github.com/yvonnefroehlich/gmt-pygmt-plotting/blob/main/001_paper_RFSG_2022/Figure_S4/RFSG_FigS4_right_pairs.ipynb
 # - Converted to Python script: 2026/03/20
+# - Updated: 2026/12/08 - Code improvements
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.18.0 -> https://www.pygmt.org
@@ -31,13 +32,12 @@ import pygmt as gmt
 # -----------------------------------------------------------------------------
 # General stuff
 # -----------------------------------------------------------------------------
-myfontsize = "9p"
 dpi_png = 360  # resolution in dpi of output figure for PNG format
 
 # -----------------------------------------------------------------------------
 # Coordinates of recording station Black Forest Observatory BFO
-lon_BFO = 8.330  # degrees East
-lat_BFO = 48.331  # degrees North
+lon_bfo = 8.330  # degrees East
+lat_bfo = 48.331  # degrees North
 
 # -----------------------------------------------------------------------------
 # Plate boundaries after Bird 2003
@@ -166,22 +166,22 @@ fig.show()
 # -----------------------------------------------------------------------------
 # Plot the piercing points in 2700 km depth.
 # Externally and previously calculated after the iasp91 Earth model.
-data_same_pp_same = "data_FigS4_right_pairs/BFO_same_pp2700km_"
-data_same_K_N_pp = f"{data_same_pp_same}K_sp_N_all.txt"
-data_same_K_NN_pp = f"{data_same_pp_same}K_sp_NN_all.txt"
-data_same_KK_N_pp = f"{data_same_pp_same}KK_sp_N_all.txt"
-data_same_KK_NN_pp = f"{data_same_pp_same}KK_sp_NN_all.txt"
+file_pp_same_same = "data_FigS4_right_pairs/BFO_same_pp2700km_"
+file_pp_same_K_N = f"{file_pp_same_same}K_sp_N_all.txt"
+file_pp_same_K_NN = f"{file_pp_same_same}K_sp_NN_all.txt"
+file_pp_same_KK_N = f"{file_pp_same_same}KK_sp_N_all.txt"
+file_pp_same_KK_NN = f"{file_pp_same_same}KK_sp_NN_all.txt"
 
-data_disc_pp_same = "data_FigS4_right_pairs/BFO_disc_pp2700km_"
-data_disc_K_N_pp = f"{data_disc_pp_same}K_sp_N_all.txt"
-data_disc_K_NN_pp = f"{data_disc_pp_same}K_sp_NN_all.txt"
-data_disc_KK_N_pp = f"{data_disc_pp_same}KK_sp_N_all.txt"
-data_disc_KK_NN_pp = f"{data_disc_pp_same}KK_sp_NN_all.txt"
+file_pp_disc_same = "data_FigS4_right_pairs/BFO_disc_pp2700km_"
+file_pp_disc_K_N = f"{file_pp_disc_same}K_sp_N_all.txt"
+file_pp_disc_K_NN = f"{file_pp_disc_same}K_sp_NN_all.txt"
+file_pp_disc_KK_N = f"{file_pp_disc_same}KK_sp_N_all.txt"
+file_pp_disc_KK_NN = f"{file_pp_disc_same}KK_sp_NN_all.txt"
 
 # SAME both null
 # null, SKS
 fig.plot(
-    data=data_same_K_N_pp,
+    data=file_pp_same_K_N,
     style=f"C{marker_size_pp_nodisc}",  # circle
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_pp_K}",  # outline thickness and color
@@ -189,7 +189,7 @@ fig.plot(
 )
 # null, SKKS
 fig.plot(
-    data=data_same_KK_N_pp,
+    data=file_pp_same_KK_N,
     style=f"S{marker_size_pp_nodisc}",  # square
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_pp_KK}",
@@ -199,7 +199,7 @@ fig.plot(
 # SAME both split
 # split, SKS
 fig.plot(
-    data=data_same_K_NN_pp,
+    data=file_pp_same_K_NN,
     style=f"C{marker_size_pp_nodisc}",
     fill=color_pp_K,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -207,7 +207,7 @@ fig.plot(
 )
 # split, SKKS
 fig.plot(
-    data=data_same_KK_NN_pp,
+    data=file_pp_same_KK_NN,
     style=f"S{marker_size_pp_nodisc}",
     fill=color_pp_KK,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -217,7 +217,7 @@ fig.plot(
 # DISCREPANT null
 # null, SKS
 fig.plot(
-    data=data_disc_K_N_pp,
+    data=file_pp_disc_K_N,
     style=f"C{marker_size_pp_disc}",
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_SKS_disc}",
@@ -225,7 +225,7 @@ fig.plot(
 )
 # null, SKKS
 fig.plot(
-    data=data_disc_KK_N_pp,
+    data=file_pp_disc_KK_N,
     style=f"S{marker_size_pp_disc}",
     fill=color_pp_N,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},{color_SKKS_disc}",
@@ -235,7 +235,7 @@ fig.plot(
 # DISCREPANT split
 # split, SKS
 fig.plot(
-    data=data_disc_K_NN_pp,
+    data=file_pp_disc_K_NN,
     style="J",  # orientated rectangle
     fill="black",  # before PyGMT 0.8.0 "color"
     pen="0.05p,white",
@@ -243,7 +243,7 @@ fig.plot(
 )
 # split, SKKS
 fig.plot(
-    data=data_disc_KK_NN_pp,
+    data=file_pp_disc_KK_NN,
     style="J",
     fill="black",  # before PyGMT 0.8.0 "color"
     pen="0.05p,white",
@@ -251,7 +251,7 @@ fig.plot(
 )
 # split, SKS
 fig.plot(
-    data=data_disc_K_NN_pp,
+    data=file_pp_disc_K_NN,
     style=f"C{marker_size_pp_disc}",  # circle
     fill=color_SKS_disc,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -259,7 +259,7 @@ fig.plot(
 )
 # split, SKKS
 fig.plot(
-    data=data_disc_KK_NN_pp,
+    data=file_pp_disc_KK_NN,
     style=f"S{marker_size_pp_disc}",
     fill=color_SKKS_disc,  # before PyGMT 0.8.0 "color"
     pen=f"{outline_width_pp},black",
@@ -274,15 +274,15 @@ fig.show()
 # Recording station BFO
 # Add symbol
 fig.plot(
-    x=lon_BFO,
-    y=lat_BFO,
+    x=lon_bfo,
+    y=lat_bfo,
     style="i0.3c",  # inverse triangle
     fill=color_sta_symbol,  # before PyGMT 0.8.0 "color"
     pen="1p,black",
 )
 # Add station code
 fig.text(
-    x=lon_BFO,
+    x=lon_bfo,
     y=49.020,
     text="BFO",
     font=f"9p,Helvetica-Bold,{color_sta_label}",

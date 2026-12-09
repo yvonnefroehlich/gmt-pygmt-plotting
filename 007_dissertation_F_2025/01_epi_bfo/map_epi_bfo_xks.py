@@ -18,6 +18,7 @@
 # History
 # - Created: 2025/05
 # - Updated: 2025/08/06 - Adjust code for GitHub
+# - Updated: 2026/12/08 - Adjust pen transparency
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
@@ -82,6 +83,8 @@ color_epi = "steelblue"
 color_SKS = "205/0/0"  # -> red
 color_SKKS = "238/118/0"  # -> orange
 
+pen_ray = "0.15p,black"
+alpha_ray = 80
 box_std = "+gwhite@30+p0.8p,gray50+r2p"
 clearance_std = "0.1c/0.1c+tO"
 
@@ -126,18 +129,19 @@ if proj == "epi":
 
 # -----------------------------------------------------------------------------
 # Plot rays
-pen_ray = "0.15p,black@80"
 for i_eq in range(len(df_split)):
     fig.plot(
         x=[df_split["lon_in_degE"][i_eq], lon_center],
         y=[df_split["lat_in_degN"][i_eq], lat_center],
         pen=pen_ray,
+        transparency=alpha_ray,
     )
 for i_eq in range(len(df_null)):
     fig.plot(
         x=[df_null["lon_in_degE"][i_eq], lon_center],
         y=[df_null["lat_in_degN"][i_eq], lat_center],
         pen=pen_ray,
+        transparency=alpha_ray,
     )
 
 # -----------------------------------------------------------------------------
