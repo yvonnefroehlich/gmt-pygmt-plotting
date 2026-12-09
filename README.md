@@ -9,7 +9,7 @@ is used.
 >[!NOTE]
 > * Scripts are available up on acceptance of the related publication.
 > * Updates regarding the new alias system and high-level methods will be made over time.
-> * No AI tools or agents are used to develope these contents.
+> * No AI tools or agents are used to develop these contents.
 
 
 ## Content
