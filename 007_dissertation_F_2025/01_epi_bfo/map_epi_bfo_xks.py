@@ -142,7 +142,7 @@ for i_eq in range(len(df_null)):
         y=[df_null["lat_in_degN"][i_eq], lat_center],
         pen=pen_ray,
         transparency=alpha_ray,
-)
+    )
 
 # -----------------------------------------------------------------------------
 # Plot epicenters
