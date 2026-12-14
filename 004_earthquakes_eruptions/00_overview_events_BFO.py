@@ -46,7 +46,7 @@ name_sta = "BFO"
 lon_sta = 8.33
 lat_sta = 48.33
 
-# Load list with events
+# Load file with events
 df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t")
 
 # Only events with separate map; index = event_id - 1
