@@ -8,7 +8,7 @@
 # - Updated: 2025/03/29 - Introduce dictionary for events
 # - Updated: 2025/07/31 - Polish code, highlight XKS epicentral distance range
 # - Updated: 2026/08/17 - Add list of earthquakes to overview plot
-# - Updated: 2026/12/14 - Convert dictionary to file
+# - Updated: 2026/12/14 - Convert dictionary of events to file
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
