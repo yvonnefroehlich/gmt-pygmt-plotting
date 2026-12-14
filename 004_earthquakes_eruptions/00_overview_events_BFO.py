@@ -28,7 +28,7 @@ import pygmt as gmt
 # General stuff
 # -----------------------------------------------------------------------------
 # >>> Adjust for your needs <<<
-add_list = True  # True | False
+add_list = False  # True | False
 dpi_png = 360  # Resolution of output PNG
 fig_name = "00_overview_events_BFO"  # Name of output figure
 if add_list == True:
@@ -49,9 +49,9 @@ lat_sta = 48.33
 # Load file with events
 df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t")
 
-# Only events with separate map; index = event_id - 1
+# Only events with separate map
 if add_list == False:
-    df_events = df_events[(df_events.index < 12) | (df_events.index == 13)]
+    df_events = df_events[df_events["separat_map"]==True]
 
 # -----------------------------------------------------------------------------
 # Colors
