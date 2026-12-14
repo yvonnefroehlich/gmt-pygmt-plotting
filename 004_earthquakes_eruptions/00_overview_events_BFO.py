@@ -28,7 +28,7 @@ import pygmt as gmt
 # General stuff
 # -----------------------------------------------------------------------------
 # >>> Adjust for your needs <<<
-add_list = False  # True | False
+add_list = True  # True | False
 dpi_png = 360  # Resolution of output PNG
 fig_name = "00_overview_events_BFO"  # Name of output figure
 if add_list == True:
@@ -178,8 +178,8 @@ fig.text(
     x=df_events["lon"],
     y=df_events["lat"],
     justify="MC",
-    offset="0c/-0.3c",
-    font="4.5p,1",
+    offset="0c/-0.33c",
+    font="5p,1",
     fill="white@30",
     pen=f"0.1p,{color_hl}",
     clearance="0.05c+tO",
