@@ -73,8 +73,8 @@ file_pb = "plate_boundaries_Bird_2003_MOD.txt"  # with specific segment headers
 
 # -----------------------------------------------------------------------------
 # Earthquake data from USGS FDSN service
-file_eq_colombia = "catalog_usgsfdsn_20160101to20261231_mw3p5to10_colombia"
-df_eq = df_eq_temp = pd.read_csv(f"{path_in}/{file_eq_colombia}.csv", sep="\t")
+file_eq = "catalog_usgsfdsn_20160101to20261231_mw3p5to10_colombia"
+df_eq =  pd.read_csv(f"{path_in}/{file_eq}.csv", sep="\t")
 
 # Sort descending by magnitude to avoid overplotting
 df_eq = df_eq.sort_values(by=["mag"], ascending=False)
@@ -91,7 +91,7 @@ fm_aki = {"strike": 226, "dip": 72, "rake": 33, "magnitude": 7.4, "depth": 116.1
 # Make map
 # -----------------------------------------------------------------------------
 fig = pygmt.Figure()
-fig.basemap(region=region, projection="M12c", frame=["WsNe", True])
+fig.basemap(region=region, projection="M12c", frame=["wsNE", "x+e", True])
 
 # -----------------------------------------------------------------------------
 # Elevation grid
@@ -159,7 +159,7 @@ fig.plot(
     cmap=True,
 )
 fig.colorbar(
-    frame="xa100f10+lhypocentral depth / km (events 2016 - 2026)",
+    frame="xa100f10+lHypocentral depth / km (Mw 3.5-10 | 2016-2026)",
     position="JBR+jMR+w5.5c+o0c/-0.85c+h+ml",
 )
 
