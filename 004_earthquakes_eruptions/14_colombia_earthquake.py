@@ -52,7 +52,6 @@ projection_ortho = f"G{center_str}/?"
 # -----------------------------------------------------------------------------
 # Colors
 color_hl = "255/90/0"  # -> orange
-# color_pb = "216.750/82.875/24.990"  # plate boundaries -> dark orange
 color_pb = "brown"  # plate boundaries
 color_water = "gray80"
 color_land = "bisque"
