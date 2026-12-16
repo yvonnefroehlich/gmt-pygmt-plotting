@@ -8,6 +8,7 @@
 # - Updated: 2025/03/29 - Introduce dictionary for events
 # - Updated: 2025/07/31 - Polish code, highlight XKS epicentral distance range
 # - Updated: 2026/08/17 - Add list of earthquakes to overview plot
+# - Updated: 2026/12/14 - Convert dictionary of events to file
 # -----------------------------------------------------------------------------
 # Versions
 # - PyGMT 0.16.0 - 0.18.0 -> https://www.pygmt.org
@@ -45,109 +46,12 @@ name_sta = "BFO"
 lon_sta = 8.33
 lat_sta = 48.33
 
-# -----------------------------------------------------------------------------
-# Set up dictionary of events
-df_events = pd.DataFrame(
-    {
-        "event_type": [
-            "eruption",
-            "eruption",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",  # swarm
-            "earthquake",  # doublet
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "earthquake",
-            "landslide",
-            "earthquake",
-            "earthquake",
-        ],
-        "location": [
-            "La Palma",
-            "Tonga",
-            "Esmeraldas",
-            "Turkey",
-            "Morocco",
-            "Japan",
-            "Taiwan",
-            "Myanmar",
-            "Kamtschatka",
-            "Afghanistan",
-            "Santorini",
-            "Venezuela",
-            "Japan",
-            "Colombia",
-            "Indonesia",
-            "Peru",
-            "Nepal",
-            "Panama",
-            "Rat Islands",
-        ],
-        "date": [
-            "2021/09/19 - 12/13",
-            "2022/01/15",
-            "2022/03/27",
-            "2023/02/06",
-            "2023/09/08",
-            "2024/01/01",
-            "2024/04/02",
-            "2025/03/28",
-            "2025/07/29",
-            "2025/08/31",
-            "2025/01/27 - 03/03",
-            "2026/06/24",
-            "2026/07/28",
-            "2026/08/10",
-            "2026/08/14",
-            "2026/08/20",
-            "2026/08/28",
-            "2026/10/09",
-            "2026/11/30",
-        ],
-        "lon": [
-            -17.84, -175.393, -79.611, 37.042, -8.391,
-            136.91, 121.562, 95.92, 160.324, 70.734,
-            25.43, -68.53, 130.722, -76.256, 121.352,
-            -73.524, 85.515, -80.769, 177.149,
-        ],
-        "lat": [
-            28.57, -20.545, -0.904, 37.166, 31.064,
-            37.23, 23.819, 22.01, 52.512, 34.519,
-            36.42, 10.46, 32.682, 4.860, 8.310,
-            -14.641, 28.271, 7.587, 51.769,
-        ],
-        "depth": [
-            "", " ", "19.0 km", "10-18 km", "26.0 km",
-            "10.0 km", "34.8 km", "10.0 km", "21.5 km", "8.0 km",
-            "< 20 km", "10.0 km", "10.0 km", "116.1 km", "10.0 km",
-            "99.0 km", " ", "12.6 km", "10.0 km",
-        ],
-        "magnitude": [
-            "volcano", "volcano", "Mw 5.8", "Mw 6.0-7.8", "Mw 6.9",
-            "Mw 7.5", "Mw 7.4", "Mw 7.7", "Mw 8.8", "Mw 6.0",
-            "Mw < 5.5", "Mw 7.2", "Mw 6.8", "Mw 7.4", "Mw 7.7",
-            "Mw 6.7", "landslide", "Mw 7.7", "Mw 7.4",
-        ],
-        "event_id": [
-            "01", "02", "03", "04", "05",
-            "06", "07", "08", "09", "10",
-            "11", "12", "13", "14", "15",
-            "16", "17", "18", "19",
-        ],
-    }
-)
+# Load file with events
+df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t", dtype={"event_id": str})
 
-# Only events with separate map; index = id-1
+# Only events with separate map
 if add_list == False:
-    df_events = df_events[(df_events.index < 12) | (df_events.index == 13)]
+    df_events = df_events[df_events["separat_map"]==True]
 
 # -----------------------------------------------------------------------------
 # Colors
@@ -274,7 +178,7 @@ fig.text(
     x=df_events["lon"],
     y=df_events["lat"],
     justify="MC",
-    offset="0c/-0.35c",
+    offset="0c/-0.33c",
     font="5p,1",
     fill="white@30",
     pen=f"0.1p,{color_hl}",
@@ -289,7 +193,7 @@ if add_list == True:
 
     for i_event in range(0, len(df_events)):
 
-        yoffset = -0.5 * (i_event + 1)
+        yoffset = -0.2 + (-0.5 * i_event)
 
         for text, xoffset, font in zip(
             ["event_id", "location", "magnitude", "depth", "date"],

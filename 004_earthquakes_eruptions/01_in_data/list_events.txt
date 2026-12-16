@@ -1,0 +1,21 @@
+event_type	location	date	lon	lat	depth	magnitude	event_id	separat_map
+eruption	La Palma	2021/09/19 - 12/13	-17.84	28.57	-	volcano	01	True
+eruption	Tonga	2022/01/15	-175.393	-20.545	-	volcano	02	True
+earthquake	Esmeraldas	2022/03/27	-79.611	-0.904	19.0 km	Mw 5.8	03	True
+earthquake	Turkey	2023/02/06	37.042	37.166	10-18 km	Mw 6.0-7.8	04	True
+earthquake	Morocco	2023/09/08	-8.391	31.064	26.0 km	Mw 6.9	05	True
+earthquake	Japan	2024/01/01	136.91	37.23	10.0 km	Mw 7.5	06	True
+earthquake	Taiwan	2024/04/02	121.562	23.819	34.8 km	Mw 7.4	07	True
+earthquake	Myanmar	2025/03/28	95.92	22.01	10.0 km	Mw 7.7	08	True
+earthquake	Kamtschatka	2025/07/29	160.324	52.512	21.5 km	Mw 8.8	09	True
+earthquake	Afghanistan	2025/08/31	70.734	34.519	8.0 km	Mw 6.0	10	True
+earthquake	Santorini	2025/01/27 - 03/03	25.43	36.42	< 20 km	Mw < 5.5	11	True
+earthquake	Venezuela	2026/06/24	-68.53	10.46	10.0 km	Mw 7.2	12	True
+earthquake	Japan	2026/07/28	130.722	32.682	10.0 km	Mw 6.8	13	False
+earthquake	Colombia	2026/08/10	-76.256	4.86	116.1 km	Mw 7.4	14	True
+earthquake	Indonesia	2026/08/14	121.352	8.31	10.0 km	Mw 7.7	15	False
+earthquake	Peru	2026/08/20	-73.524	-14.641	99.0 km	Mw 6.7	16	False
+landslide	Nepal	2026/08/28	85.515	28.271	-	landslide	17	False
+earthquake	Panama	2026/10/09	-80.769	7.587	12.6 km	Mw 7.7	18	False
+earthquake	Rat Islands	2026/11/30	177.149	51.769	10.0 km	Mw 7.4	19	False
+earthquake	China	2026/12/13	105.368	35.844	10.0 km	Mw 5.4	20	True
