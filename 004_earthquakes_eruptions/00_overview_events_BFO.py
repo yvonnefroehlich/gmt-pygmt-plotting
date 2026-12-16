@@ -47,11 +47,11 @@ lon_sta = 8.33
 lat_sta = 48.33
 
 # Load file with events
-df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t")
+df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t", dtype={"event_id": str})
 
-# Only events with separate map; index = event_id - 1
+# Only events with separate map
 if add_list == False:
-    df_events = df_events[(df_events.index < 12) | (df_events.index == 13)]
+    df_events = df_events[df_events["separat_map"]==True]
 
 # -----------------------------------------------------------------------------
 # Colors
@@ -178,8 +178,8 @@ fig.text(
     x=df_events["lon"],
     y=df_events["lat"],
     justify="MC",
-    offset="0c/-0.3c",
-    font="4.5p,1",
+    offset="0c/-0.33c",
+    font="5p,1",
     fill="white@30",
     pen=f"0.1p,{color_hl}",
     clearance="0.05c+tO",
