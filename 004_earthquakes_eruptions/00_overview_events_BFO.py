@@ -47,7 +47,7 @@ lon_sta = 8.33
 lat_sta = 48.33
 
 # Load file with events
-df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t")
+df_events = pd.read_csv(f"{path_in}/list_events.txt", sep="\t", dtype={"event_id": str})
 
 # Only events with separate map
 if add_list == False:
