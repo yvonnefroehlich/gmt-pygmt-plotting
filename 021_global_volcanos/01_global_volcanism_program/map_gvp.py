@@ -103,5 +103,5 @@ for region, projection, region_str in zip(
             fig.shift_origin(yshift="-h-2.5c")
     
     fig.show()
-    fig.savefig(fname=f"{path_out}/map_gvp_{region_str}_height.png", dpi=dpi_png)
+    fig.savefig(fname=f"{path_out}/map_gvp_{region_str}_elevation.png", dpi=dpi_png)
     print(region_str)
