@@ -29,7 +29,7 @@ import pandas as pd
 # -----------------------------------------------------------------------------
 path_in = "01_in_data"
 path_out = "02_out_figs"
-dpi_png = 720
+dpi_png = 360
 
 color_land ="gray95"
 color_water = "white"
@@ -48,12 +48,6 @@ file_pb = "plate_boundaries_Bird_2003.txt"
 df_volc_holo = pd.read_csv(f"{path_in}/GVP_Volcano_List_Holocene_202612150732.csv", sep=";", header=1)
 df_volc_plto = pd.read_csv(f"{path_in}/GVP_Volcano_List_Pleistocene_202612150733.csv", sep=";", header=1)
 
-for df_volc in [df_volc_holo, df_volc_plto]:
-    df_volc["Volcano Landform"] = df_volc["Volcano Landform"].astype(dtype="category")
-    volcano_landforms = list(df_volc["Volcano Landform"].cat.categories)
-    # print(volcano_landforms)
-# ['Caldera', 'Cluster', 'Composite', 'Minor', 'Minor (Basaltic)', 'Minor (Silicic)', 'Shield']
-
 
 # %%
 # -----------------------------------------------------------------------------
@@ -69,13 +63,10 @@ for region, projection, region_str in zip(
     symbol_size = 0.25  # centimeters
     if region in ["g", "d"]: symbol_size = 0.15
     
+# -----------------------------------------------------------------------------
     fig = pygmt.Figure()
     
-    for df_volc, color, era in zip(
-        [df_volc_holo, df_volc_plto],
-        ["brown", "darkbrown"],
-        ["Holocene", "Pleistocene"],
-    ):
+    for df_volc, era in zip([df_volc_holo, df_volc_plto], ["Holocene", "Pleistocene"]):
             
         fig.basemap(region=region, projection=projection, frame=0)
         fig.coast(shorelines=f"0.1p,{color_sl}", land=color_land, water=color_water)
@@ -93,15 +84,16 @@ for region, projection, region_str in zip(
         )
         
         # Era
-        fig.text(
-            text=era, font=f"10p,1,{color_hl}", position="TL", offset=(0.1, -0.2)
-        )
+        fig.text(text=era, font=f"10p,1,{color_hl}", position="TL", offset=(0.1, -0.2))
+
+        # Colorbar (only once)
         if era == "Holocene":
             fig.colorbar(cmap=True, label="Elevation / m", position="+o0/1.3c+ml+e0.4")
+            
         fig.basemap(frame=True)
         if era == "Holocene":
             fig.shift_origin(yshift="-h-2.5c")
     
     fig.show()
-    fig.savefig(fname=f"{path_out}/map_gvp_{region_str}_elevation.png", dpi=dpi_png)
+    # fig.savefig(fname=f"{path_out}/map_gvp_{region_str}_elevation.png", dpi=dpi_png)
     print(region_str)
