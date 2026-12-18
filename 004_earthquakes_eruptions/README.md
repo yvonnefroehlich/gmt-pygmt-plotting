@@ -18,5 +18,6 @@ _Recommended versions_: PyGMT 0.18.0 - 0.20.0, GMT 6.7.0
 | **[11_santorini_earthquakes.txt](../004_earthquakes_eruptions/11_santorini_earthquakes.md)**  | Santorini   | Mw < 5.5   | < 20  | 2025/01/27 - 03/03 | swarm        |
 | **[12_venezuela_earthquakes.py](../004_earthquakes_eruptions/12_venezuela_earthquakes.py)**   | Venezuela   | Mw 7.2     | 10.0  | 2026/01/24         | doublet: 22:04:34, 22:05:11 |
 | **[14_colombia_earthquake.py](../004_earthquakes_eruptions/14_colombia_earthquake.py)**       | Colombia    | Mw 7.4     | 116.1 | 2026/08/10         | 12:34:28     |
+| **[20_china_earthquake.py](../004_earthquakes_eruptions/20_china_earthquake.py)**             | China       | Mw 5.4     | 10.0  | 2026/12/13         | 21:13:20     |
 
 ![](../_images/github_maps_readme_004events.png)
