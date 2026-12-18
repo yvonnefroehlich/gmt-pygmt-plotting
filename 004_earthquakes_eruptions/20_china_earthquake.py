@@ -1,0 +1,207 @@
+# #############################################################################
+# China earthquake on 2026/12/13 at 21:13:20 (UTC)
+# https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t/executive
+# -----------------------------------------------------------------------------
+# History
+# - Created: 2026/12/14
+# -----------------------------------------------------------------------------
+# Versions
+# - PyGMT 0.20.0 -> https://www.pygmt.org
+# - GMT 6.7.0 -> https://www.generic-mapping-tools.org
+# -----------------------------------------------------------------------------
+# Contact
+# - Author: Yvonne Fröhlich
+# - ORCID: https://orcid.org/0000-0002-8566-0619
+# - GitHub: https://github.com/yvonnefroehlich/gmt-pygmt-plotting
+# #############################################################################
+
+
+import io
+
+import numpy as np
+import pandas as pd
+import pygmt
+from pygmt.params import Box, Position
+
+# %%
+# -----------------------------------------------------------------------------
+# General stuff
+# -----------------------------------------------------------------------------
+# >>> Adjust for your needs <<<
+fig_name = "20_china_earthquake"  # Name of output figure
+dpi_png = 360  # Resolution of output PNG
+grid_res = "03m"  # Resolution of elevation grid
+grid_reg = "g"  # Registration of elevation grid
+
+# -----------------------------------------------------------------------------
+# Paths
+path_in = "01_in_data"
+path_out = "02_out_figs"
+
+# -----------------------------------------------------------------------------
+# Define region and projections
+lon_min = 80  # degrees East
+lon_max = 118
+lat_min = 15  # degrees North
+lat_max = 45
+region = [lon_min, lon_max, lat_min, lat_max]
+center_str = f"{(lon_min + lon_max) / 2}/{(lat_min + lat_max) / 2}"
+projection_ortho = f"G{center_str}/?"
+
+# -----------------------------------------------------------------------------
+# Colors
+color_hl = "255/90/0"  # -> orange
+color_pb = "brown"  # plate boundaries
+color_water = "gray80"
+color_land = "bisque"
+color_sl = "gray50"  # shorelines
+
+# -----------------------------------------------------------------------------
+# Stuff for scale, legends, colorbars, and insets
+box_std = "+gwhite@30+p0.5p,gray30+r2p"
+clearance_std = "0.1c+tO"
+
+
+# %%
+# -----------------------------------------------------------------------------
+# Data
+# -----------------------------------------------------------------------------
+# Plate boundaries after Bird 2003 https://doi.org/10.1029/2001GC000252
+file_pb = "plate_boundaries_Bird_2003.txt"
+
+# -----------------------------------------------------------------------------
+# Earthquake data from USGS FDSN service
+file_eq = "catalog_usgsfdsn_20160101to20261231_mw3p5to10_china"
+df_eq = df_eq_temp = pd.read_csv(f"{path_in}/{file_eq}.csv", sep="\t")
+
+# Sort descending by magnitude to avoid overplotting
+df_eq = df_eq.sort_values(by=["mag"], ascending=False)
+
+# -----------------------------------------------------------------------------
+# China earthquake
+lon_epi = 105.368
+lat_epi = 35.844
+fm_aki = {"strike": 268, "dip": 61, "rake": 103, "magnitude": 5.4, "depth": 10}
+
+
+# %%
+# -----------------------------------------------------------------------------
+# Make map
+# -----------------------------------------------------------------------------
+fig = pygmt.Figure()
+fig.basemap(region=region, projection="M12c", frame=["wsNE", True])
+
+# -----------------------------------------------------------------------------
+# Elevation grid
+cmap_ele = "oleron"
+pygmt.makecpt(cmap=f"SCM/{cmap_ele}", series=[-100, 6000], transparency=30)
+fig.grdimage(
+    grid=f"@earth_relief_{grid_res}_{grid_reg}",
+    cmap=True,
+    shading=True,
+    transparency=30,
+)
+fig.colorbar(frame="x+lElevation / m", position="JBL+jML+w5.5c+o0c/-0.85c+h+ml")
+
+# -----------------------------------------------------------------------------
+# Plate boundaries
+fig.plot(data=f"{path_in}/{file_pb}", pen=f"1p,{color_pb},4_2")
+
+# -----------------------------------------------------------------------------
+# Length scale
+with pygmt.config(FONT="8p"):
+    fig.scalebar(
+        position=Position("BR", cstype="inside", offset=(0.7, 0.52)),
+        scale_loc=(lat_max + abs(lat_min)) / 2,
+        length="500k",
+        fancy=True,
+        label="km",
+        label_alignment="right",
+        box=Box(fill="white@50", pen="0.5p,gray30,solid", radius="2.5p"),
+    )
+
+# -----------------------------------------------------------------------------
+# Epicenters
+cmap_depth = "acton"
+pygmt.makecpt(cmap=f"SCM/{cmap_depth}", series=[0, 250], reverse=True)
+fig.plot(
+    x=df_eq["longitude"],
+    y=df_eq["latitude"],
+    size=np.exp(df_eq["mag"] / 1.7) * 0.008,
+    fill=df_eq["depth"],
+    style="cc",
+    pen="0.4p,black",
+    cmap=True,
+)
+fig.colorbar(
+    frame="xa100f10+lHypocentral depth / km (Mw 3.5-10 | 2016-2026)",
+    position="JBR+jMR+w5.5c+o0c/-0.85c+h+ml",
+)
+
+# Legend
+mags = [4.0, 5.0, 6.0, 7.0, 7.5]
+mag_leg = io.StringIO(
+    "\n".join(
+        f"S 0.3 c {np.exp(mag / 1.7) * 0.008:.2f} white@50 0.6p 0.8 Mw {mag}"
+        for mag in mags
+    )
+)
+with pygmt.config(FONT="7.5p,black"):
+    fig.legend(spec=mag_leg, box=box_std, position="jBR+jBR+w1.9c/1.9c+o0.1c/3c")
+
+# -----------------------------------------------------------------------------
+# Beachball
+fig.meca(
+    spec=fm_aki,
+    scale="1c",
+    longitude=lon_epi,
+    latitude=lat_epi,
+    plot_longitude=lon_epi + 3,
+    plot_latitude=lat_epi + 4,
+    offset="+p0.4p,black+sa0.4c",
+    compression_fill=color_hl,
+    extension_fill="white",
+    outline="0.8p,black",
+)
+
+for text, yoffset in zip(["2026 Dec 13", "Mw 5.4", "hd 10 km"], [1.1, 1.65, 2.2]):
+    fig.text(
+        text=text,
+        x=lon_epi + 8.5,
+        y=lat_epi + 6,
+        offset=(0, -yoffset),
+        justify="MC",
+        font="9p,1,black",
+        fill="white@15",
+        pen=f"0.7p,{color_hl}",
+        clearance=clearance_std,
+    )
+
+# -----------------------------------------------------------------------------
+# Inset map
+with fig.inset(position="jBL+w3c+o0.05c", clearance=0.1):
+    pygmt.config(MAP_GRID_PEN="0.01p,gray30")
+    fig.basemap(region="g", projection=projection_ortho, frame=0)
+    fig.coast(
+        area_thresh="50000",
+        resolution="c",
+        shorelines=color_sl,
+        land=color_land,
+        water=color_water,
+    )
+    # Plot rectangle at study area
+    fig.plot(
+        data=[[lon_min, lat_min, lon_max, lat_max]],
+        style="r+s",
+        pen=f"1p,{color_hl}",
+    )
+    # Mark epicenter
+    fig.plot(x=lon_epi, y=lat_epi, style="a0.17c", fill=color_hl, pen="0.01p,black")
+
+    fig.basemap(frame="g30")
+
+# -----------------------------------------------------------------------------
+fig.show()
+fig_name = f"{fig_name}_{cmap_ele}_{cmap_depth}"
+# fig.savefig(fname=f"{path_out}/{fig_name}.png", dpi=dpi_png)
+print(fig_name)
