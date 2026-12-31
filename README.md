@@ -118,7 +118,7 @@ _Please note_: Specific references are given in the single scripts.
   PyGMT: Bridging Python and the Generic Mapping Tools for Geospatial Visualization and Analysis.
   *Geochemistry, Geophysics, Geosystems*, 27(7), e2026GC013105.
   https://doi.org/10.1029/2026GC013105.
-- [**_Tian D, Leong W J, Fröhlich Y, Grund M, Schlitzer W, Jones M, Toney L, Yao J, Tong J-H, Mage Y, Materna K, Belem A, Newton T, Anant A, Ziebarth M, Quinn J, He X, Uieda L, Wessel P (2024)_**](https://doi.org/10.5281/zenodo.19398871).
+- [**_Tian D, Leong W J, Fröhlich Y, Grund M, Schlitzer W, Jones M, Yao J, He X, Toney L, Tong J-H, Magen Y, Materna K, Belem A, Newton T, Anant A, Ziebarth M, Quinn J, Uieda L, Wessel P (2024)_**](https://doi.org/10.5281/zenodo.19398871).
   PyGMT: A Python interface for the Generic Mapping Tools, version 0.20.0.
   *Zenodo*. https://doi.org/10.5281/zenodo.24271916 (0.20.0), https://doi.org/10.5281/zenodo.3781524 (all versions / latest version).
 - [**_Wessel P, Smith W H F, Scharroo R, Luis J F, Wobbe F (2013)_**](https://doi.org/10.1002/2013EO450001).
